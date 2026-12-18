@@ -46,7 +46,7 @@ const Hero = async () => {
             currentLocale={locale}
           />
           <LocalizedClientLink
-            href="/products/runner-x1"
+            href="/products/moul-sbardila-baskets"
             className="text-ui-fg-interactive hover:underline text-small-regular"
           >
             {strings.viewProduct}

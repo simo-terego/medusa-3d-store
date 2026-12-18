@@ -16,7 +16,7 @@ export const isFrench = (locale?: string | null) =>
 
 const strings = {
   ar: {
-    storeName: "WAW — واو",
+    storeName: "Casa Jemla — كازا جملة",
     menu: "القائمة",
     home: "الرئيسية",
     store: "المتجر",
@@ -27,10 +27,10 @@ const strings = {
     searchError: "ما قدرناش نقلبو على المنتجات",
     searching: "كنقلبو…",
     noResults: "ما لقينا حتى منتج على",
-    heroTitle: "سبرديلات وحوايج ما شفتيهمش من قبل",
+    heroTitle: "منتجات حقيقية بثمن الجملة",
     heroSubtitle: "شوف السبرديلة بـ3D، بدّل اللون، وطلب بالدفع عند الاستلام",
     shopNow: "شوف المنتجات",
-    hero3dTitle: "سبرديلة رانر X1 — جرّب 3D",
+    hero3dTitle: "سبرديلة مول سبرديلة — جرّب 3D",
     hero3dText: "دوّرها بيدك، قرّب وبعّد، وبدّل اللون: أسود ليلي، شاطئ، ولا ستريت.",
     viewProduct: "شوف صفحة السبرديلة",
     viewAll: "شوف الكل",
@@ -65,7 +65,7 @@ const strings = {
     colorStreet: "ستريت",
   },
   fr: {
-    storeName: "WAW",
+    storeName: "Casa Jemla",
     menu: "Menu",
     home: "Accueil",
     store: "Boutique",
@@ -79,7 +79,7 @@ const strings = {
     heroTitle: "Sneakers et streetwear comme jamais vus",
     heroSubtitle: "Voyez la sneaker en 3D, changez de couleur, commandez en paiement à la livraison",
     shopNow: "Voir les produits",
-    hero3dTitle: "Sneakers Runner X1 — essayez la 3D",
+    hero3dTitle: "Baskets Moul Sbardila — essayez la 3D",
     hero3dText: "Faites-la pivoter, zoomez, et changez de couleur : noir minuit, plage ou street.",
     viewProduct: "Voir la page de la sneaker",
     viewAll: "Tout voir",

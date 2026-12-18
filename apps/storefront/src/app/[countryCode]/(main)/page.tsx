@@ -19,7 +19,7 @@ export async function generateMetadata(props: {
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
 
   return {
-    title: "WAW — سبرديلات وحوايج بـ3D",
+    title: "Casa Jemla — سبرديلات وحوايج بـ3D",
     description:
       "سبرديلات وستريت وير: شوف السبرديلة بـ3D وبدّل اللون قبل ما تطلب. الدفع عند الاستلام.",
     alternates: {

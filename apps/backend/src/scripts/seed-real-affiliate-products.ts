@@ -1,0 +1,309 @@
+/**
+ * Real Moroccan COD affiliate products (public supplier offers, 2026-12-18).
+ * Sources: Affipartner programmes (Moul Sbardila, BROXE, Ktof Style) and
+ * Shoe Partner / Simac (shoepartner.ma). Supplier cost + source are kept in
+ * product metadata. Fulfilment requires Simo's seller account approval on
+ * the platform; until then these are catalogue listings in the prototype.
+ * Demo fashion products are set to draft. Idempotent.
+ *
+ *   npx medusa exec ./src/scripts/seed-real-affiliate-products.ts
+ */
+import {
+  createCollectionsWorkflow,
+  createInventoryLevelsWorkflow,
+  createProductCategoriesWorkflow,
+  createProductOptionsWorkflow,
+  createProductsWorkflow,
+  updateCollectionsWorkflow,
+  updateProductsWorkflow,
+} from "@medusajs/medusa/core-flows"
+import {
+  ContainerRegistrationKeys,
+  MedusaError,
+  Modules,
+  ProductStatus,
+} from "@medusajs/framework/utils"
+import type { ExecArgs } from "@medusajs/framework/types"
+
+const FR_LOCALE = "fr-FR"
+const COLLECTION_HANDLE = "new-drop"
+const DEMO_HANDLES = [
+  "runner-x1", "air-flex", "street-low", "retro-high", "trail-grip",
+  "court-white", "neon-pulse", "urban-knit", "oversize-hoodie",
+  "graphic-tee", "cargo-pants", "denim-jacket", "bomber-jacket",
+  "sweatshirt", "jogger", "street-cap",
+]
+const CATEGORIES: Record<string, string> = {
+  "سبرديلات": "Sneakers",
+  "أحذية جلد": "Chaussures en cuir",
+  "حوايج": "Vêtements",
+  "ملابس نسائية": "Mode femme",
+}
+
+type Def = {
+  handle: string; category: string; price: number; cost: string
+  supplier: string; source: string; sizes: string[]; colors: string[]
+  sizeOption: string; colorOption?: string; thumbnail: string; images: string[]; model3d?: boolean
+  ar: { title: string; description: string }
+  fr: { title: string; description: string }
+}
+
+const PRODUCTS: Def[] = [
+  { handle: "moul-sbardila-baskets", category: "سبرديلات", price: 219, cost: "90",
+    supplier: "Moul Sbardila (Fès) via Affipartner",
+    source: "https://sbardila.affipartner.com/",
+    sizes: ["40", "41", "42", "43", "44", "45"], colors: ["أسود", "أبيض", "أحمر"],
+    sizeOption: "المقاس", thumbnail: "/products/moul-sbardila-baskets.svg",
+    images: ["/products/moul-sbardila-baskets.svg"], model3d: true,
+    ar: { title: "سبرديلة مول سبرديلة — فاس", description: "باسكيت قصيرة مصنوعة في فاس، مقاسات 40–45. شوفها بـ3D وبدّل اللون قبل ما تطلب. الدفع عند الاستلام." },
+    fr: { title: "Baskets Moul Sbardila — Fès", description: "Baskets basses fabriquées à Fès, pointures 40–45. Voyez-les en 3D et changez de couleur avant de commander. Paiement à la livraison." } },
+  { handle: "simac-sabot-femme", category: "أحذية جلد", price: 249, cost: "110",
+    supplier: "Simac / Shoe Partner (Fès)",
+    source: "https://www.shoepartner.ma/",
+    sizes: ["37", "38", "39", "40", "41"], colors: ["بيج", "أسود", "بني"],
+    sizeOption: "مقاس نسائي", colorOption: "لون الجلد",
+    thumbnail: "https://www.shoepartner.ma/sp-home/img/femme-1.webp",
+    images: [
+      "https://www.shoepartner.ma/sp-home/img/femme-1.webp",
+      "https://www.shoepartner.ma/sp-home/img/femme-pied.webp",
+      "https://www.shoepartner.ma/sp-home/img/femme-semelle.webp",
+    ],
+    ar: { title: "صابو طبي نسائي Simac — جلد فاس", description: "جلد طبيعي ونعل طبي من البولي يوريثان، كيمسك الرجل وكيخفف كل خطوة. مقاسات 37–41. الدفع عند الاستلام." },
+    fr: { title: "Sabot médical femme Simac — cuir de Fès", description: "Cuir naturel et semelle médicale en polyuréthane. Pointures 37–41. Paiement à la livraison." } },
+  { handle: "simac-sabot-homme", category: "أحذية جلد", price: 279, cost: "140",
+    supplier: "Simac / Shoe Partner (Fès)",
+    source: "https://www.shoepartner.ma/",
+    sizes: ["40", "41", "42", "43", "44", "45"], colors: ["أسود", "بني", "بيج"],
+    sizeOption: "المقاس", colorOption: "لون الجلد",
+    thumbnail: "https://www.shoepartner.ma/sp-home/img/homme-1.webp",
+    images: [
+      "https://www.shoepartner.ma/sp-home/img/homme-1.webp",
+      "https://www.shoepartner.ma/sp-home/img/homme-2.webp",
+      "https://www.shoepartner.ma/sp-home/img/homme-semelle.webp",
+    ],
+    ar: { title: "صابو رجالي كلاسيك Simac — جلد فاس", description: "جلد طبيعي، إبزيم معدني ونعل بولي يوريثان. للدار والخدمة والمدينة. مقاسات 40–45. الدفع عند الاستلام." },
+    fr: { title: "Sabot homme classique Simac — cuir de Fès", description: "Cuir naturel, boucle métal, semelle en polyuréthane crantée. Pointures 40–45. Paiement à la livraison." } },
+  { handle: "broxe-polo", category: "حوايج", price: 349, cost: "90-200",
+    supplier: "BROXE (Casablanca, Oulfa) via Affipartner",
+    source: "https://affipartner.com/fr/businesses/",
+    sizes: ["S", "M", "L", "XL"], colors: ["أسود", "أبيض", "أزرق"],
+    sizeOption: "المقاس", thumbnail: "/products/broxe-polo.svg",
+    images: ["/products/broxe-polo.svg"],
+    ar: { title: "بولو بريميوم BROXE", description: "بولو رجالي بريميوم مصنوع في الدار البيضاء. الدفع عند الاستلام." },
+    fr: { title: "Polo premium BROXE", description: "Polo homme premium fabriqué à Casablanca. Paiement à la livraison." } },
+  { handle: "broxe-survetement", category: "حوايج", price: 399, cost: "90-200",
+    supplier: "BROXE (Casablanca, Oulfa) via Affipartner",
+    source: "https://affipartner.com/fr/businesses/",
+    sizes: ["S", "M", "L", "XL"], colors: ["أسود", "بيج", "أزرق"],
+    sizeOption: "المقاس", thumbnail: "/products/broxe-survetement.svg",
+    images: ["/products/broxe-survetement.svg"],
+    ar: { title: "سيرفيت بريميوم BROXE", description: "سيرفيت رجالي بريميوم مصنوع في الدار البيضاء، راحة وستايل. الدفع عند الاستلام." },
+    fr: { title: "Survêtement premium BROXE", description: "Survêtement homme premium fabriqué à Casablanca. Paiement à la livraison." } },
+  { handle: "ktof-ensemble-femme", category: "ملابس نسائية", price: 199, cost: "75",
+    supplier: "Ktof Style قطوف ستايل (Fès) via Affipartner",
+    source: "https://affipartner.com/fr/businesses/",
+    sizes: ["S", "M", "L", "XL"], colors: ["أحمر", "بيج", "أزرق"],
+    sizeOption: "المقاس", thumbnail: "/products/ktof-ensemble-femme.svg",
+    images: ["/products/ktof-ensemble-femme.svg"],
+    ar: { title: "أونسامبل صيفي نسائي — قطوف ستايل", description: "أونسامبل صيفي مخيط في فاس، خفيف ومريح. الدفع عند الاستلام." },
+    fr: { title: "Ensemble d'été femme — Ktof Style", description: "Ensemble d'été cousu à Fès, léger et confortable. Paiement à la livraison." } },
+]
+
+export default async function seedRealAffiliateProducts({ container }: ExecArgs) {
+  const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const translationService: any = container.resolve(Modules.TRANSLATION)
+  const storeService: any = container.resolve(Modules.STORE)
+
+  const { data: stores } = await query.graph({ entity: "store", fields: ["id"] })
+  if (!stores[0]) throw new MedusaError(MedusaError.Types.NOT_FOUND, "No store found.")
+  await storeService.updateStores(stores[0].id, {
+    name: "Casa Jemla — كازا جملة",
+    supported_locales: [{ locale_code: "ar-MA" }, { locale_code: FR_LOCALE }],
+  })
+
+  const { data: salesChannels } = await query.graph({ entity: "sales_channel", fields: ["id"] })
+  const { data: shippingProfiles } = await query.graph({ entity: "shipping_profile", fields: ["id"] })
+  const { data: stockLocations } = await query.graph({ entity: "stock_location", fields: ["id"] })
+  if (!salesChannels[0] || !shippingProfiles[0]) {
+    throw new MedusaError(MedusaError.Types.NOT_FOUND, "Run the initial seed first.")
+  }
+
+  let { data: categories } = await query.graph({
+    entity: "product_category", fields: ["id", "name"],
+  })
+  const missingCats = Object.keys(CATEGORIES).filter(
+    (name) => !categories.some((c: any) => c.name === name)
+  )
+  if (missingCats.length) {
+    await createProductCategoriesWorkflow(container).run({
+      input: { product_categories: missingCats.map((name) => ({ name, is_active: true })) },
+    })
+    ;({ data: categories } = await query.graph({
+      entity: "product_category", fields: ["id", "name"],
+    }))
+  }
+  const categoryId = (name: string) =>
+    categories.find((c: any) => c.name === name)!.id
+
+  let { data: options } = await query.graph({
+    entity: "product_option",
+    fields: ["id", "title", "values.value"],
+    filters: { is_exclusive: false },
+  })
+  const wanted = [
+    { title: "المقاس", values: ["40", "41", "42", "43", "44", "45", "S", "M", "L", "XL"] },
+    { title: "مقاس نسائي", values: ["37", "38", "39", "40", "41"] },
+    { title: "اللون", values: ["أسود", "أبيض", "أحمر", "بيج", "أزرق"] },
+    { title: "لون الجلد", values: ["أسود", "بني", "بيج"] },
+  ]
+  const missingOptions = wanted.filter(
+    (o) => !options.some((e: any) => e.title === o.title)
+  )
+  if (missingOptions.length) {
+    await createProductOptionsWorkflow(container).run({
+      input: { product_options: missingOptions },
+    })
+    ;({ data: options } = await query.graph({
+      entity: "product_option",
+      fields: ["id", "title", "values.value"],
+      filters: { is_exclusive: false },
+    }))
+  }
+  const optionByTitle = (title: string) =>
+    options.find((o: any) => o.title === title)
+
+  const { data: existingCollections } = await query.graph({
+    entity: "product_collection", fields: ["id", "title", "handle"],
+  })
+  let collection: any = existingCollections.find(
+    (c: any) => c.handle === COLLECTION_HANDLE
+  )
+  if (!collection) {
+    const { result } = await createCollectionsWorkflow(container).run({
+      input: { collections: [{ title: "منتجات حقيقية — أفلييت COD", handle: COLLECTION_HANDLE }] },
+    })
+    collection = result[0]
+  } else if (collection.title !== "منتجات حقيقية — أفلييت COD") {
+    await updateCollectionsWorkflow(container).run({
+      input: { selector: { id: collection.id }, update: { title: "منتجات حقيقية — أفلييت COD" } } as any,
+    })
+  }
+
+  const { data: existingProducts } = await query.graph({
+    entity: "product", fields: ["id", "handle", "status", "collection_id", "thumbnail"],
+  })
+  const demoPublished = existingProducts.filter(
+    (p: any) => DEMO_HANDLES.includes(p.handle) && p.status === "published"
+  )
+  if (demoPublished.length) {
+    await updateProductsWorkflow(container).run({
+      input: {
+        products: demoPublished.map((p: any) => ({ id: p.id, status: ProductStatus.DRAFT })),
+      } as any,
+    })
+    logger.info(`Set ${demoPublished.length} demo product(s) to draft`)
+  }
+
+  const existingByHandle = new Map(existingProducts.map((p: any) => [p.handle, p]))
+  const missing = PRODUCTS.filter((p) => !existingByHandle.has(p.handle))
+  if (missing.length) {
+    await createProductsWorkflow(container).run({
+      input: {
+        products: missing.map((p) => ({
+          title: p.ar.title,
+          handle: p.handle,
+          description: p.ar.description,
+          thumbnail: p.thumbnail,
+          images: p.images.map((url) => ({ url })),
+          category_ids: [categoryId(p.category)],
+          collection_id: collection.id,
+          weight: 700,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfiles[0].id,
+          metadata: {
+            supplier: p.supplier,
+            supplier_cost_mad: p.cost,
+            source_url: p.source,
+            affiliate_platform: "Affipartner / Shoe Partner",
+            ...(p.model3d ? { model_3d_url: "/models/sneaker.glb" } : {}),
+          },
+          options: [
+            { id: optionByTitle(p.sizeOption)!.id },
+            { id: optionByTitle(p.colorOption ?? "اللون")!.id },
+          ],
+          variants: p.colors.flatMap((color) =>
+            p.sizes.map((size) => ({
+              title: `${color} / ${size}`,
+              sku: `${p.handle.toUpperCase()}-${color}-${size}`,
+              options: { [p.sizeOption]: size, [p.colorOption ?? "اللون"]: color },
+              prices: [{ amount: p.price, currency_code: "mad" }],
+            }))
+          ),
+          sales_channels: [{ id: salesChannels[0].id }],
+        })) as any,
+      },
+    })
+    logger.info(`Created ${missing.length} real affiliate product(s)`)
+  }
+
+  const { data: allProducts } = await query.graph({
+    entity: "product", fields: ["id", "handle", "collection_id"],
+  })
+  const catalogue = allProducts.filter((p: any) =>
+    PRODUCTS.some((def) => def.handle === p.handle)
+  )
+
+  if (stockLocations[0]) {
+    const { data: inventoryItems } = await query.graph({
+      entity: "inventory_item", fields: ["id", "location_levels.location_id"],
+    })
+    const withoutLevel = inventoryItems.filter(
+      (item: any) => !item.location_levels?.length
+    )
+    if (withoutLevel.length) {
+      await createInventoryLevelsWorkflow(container).run({
+        input: {
+          inventory_levels: withoutLevel.map((item: any) => ({
+            inventory_item_id: item.id,
+            location_id: stockLocations[0].id,
+            stocked_quantity: 50,
+          })),
+        },
+      })
+      logger.info(`Stocked ${withoutLevel.length} inventory item(s) x50`)
+    }
+  }
+
+  const upsertTranslation = async (
+    reference: string, referenceId: string, translations: Record<string, string>
+  ) => {
+    const existing = await translationService.listTranslations({
+      reference, reference_id: referenceId, locale_code: FR_LOCALE,
+    })
+    if (existing.length) {
+      await translationService.updateTranslations({ id: existing[0].id, translations })
+    } else {
+      await translationService.createTranslations({
+        reference, reference_id: referenceId, locale_code: FR_LOCALE, translations,
+      })
+    }
+  }
+  for (const def of PRODUCTS) {
+    const product = catalogue.find((p: any) => p.handle === def.handle)
+    if (product) {
+      await upsertTranslation("product", product.id, {
+        title: def.fr.title, description: def.fr.description,
+      })
+    }
+  }
+  for (const [arName, frName] of Object.entries(CATEGORIES)) {
+    const category = categories.find((c: any) => c.name === arName)
+    if (category) await upsertTranslation("product_category", category.id, { name: frName })
+  }
+  await upsertTranslation("product_collection", collection.id, {
+    title: "Produits réels — affiliation COD",
+  })
+
+  logger.info(`Done: ${catalogue.length} real affiliate products published`)
+}
