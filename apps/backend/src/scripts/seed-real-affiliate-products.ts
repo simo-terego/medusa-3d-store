@@ -61,7 +61,7 @@ const PRODUCTS: Def[] = [
     source: "https://sbardila.affipartner.com/",
     sizes: ["40", "41", "42", "43", "44", "45"], colors: ["أسود", "أبيض", "أحمر"],
     sizeOption: "المقاس", thumbnail: "/products/moul-sbardila-noire.png",
-    images: ["/products/moul-sbardila-noire.png", "/products/moul-sbardila-blanche.png"], model3d: true,
+    images: ["/products/moul-sbardila-noire.png", "/products/moul-sbardila-noire-2.png", "/products/moul-sbardila-noire-3.png", "/products/moul-sbardila-blanche.png", "/products/moul-sbardila-blanche-2.png", "/products/moul-sbardila-blanche-3.png"], model3d: true,
     ar: { title: "سبرديلة مول سبرديلة — فاس", description: "باسكيت قصيرة مصنوعة في فاس، مقاسات 40–45. شوفها بـ3D وبدّل اللون قبل ما تطلب. الدفع عند الاستلام." },
     fr: { title: "Baskets Moul Sbardila — Fès", description: "Baskets basses fabriquées à Fès, pointures 40–45. Voyez-les en 3D et changez de couleur avant de commander. Paiement à la livraison." } },
   { handle: "simac-sabot-femme", category: "أحذية جلد", price: 249, cost: "110",
