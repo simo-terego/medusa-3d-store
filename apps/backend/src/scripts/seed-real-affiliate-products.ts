@@ -230,7 +230,7 @@ const PRODUCTS: Def[] = [
     supplier: "COD Club (affiliate COD Maroc)",
     source: "https://www.codclub.ma/p/505eaa03aa",
     sizes: ["قياس واحد"], colors: ["ذهبي وفضي"],
-    sizeOption: "النوع", colorOption: "اللون",
+    sizeOption: "النوع", colorOption: "لون الساعة",
     thumbnail: "/products/watch-gold-silver.png", images: ["/products/watch-gold-silver.png"],
     ar: { title: "ساعة رجالية ذهبي وفضي", description: "ساعة رجالية أنيقة باللونين الذهبي والفضي، كتكمل أي لبسة. الدفع عند الاستلام والتوصيل لجميع المدن." },
     fr: { title: "Montre homme dorée et argentée", description: "Montre homme élégante dorée et argentée. Paiement à la livraison, partout au Maroc." } },
