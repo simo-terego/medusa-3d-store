@@ -1,29 +1,13 @@
 import { HttpTypes } from "@medusajs/types"
 import Input from "@modules/common/components/input"
 import React, { useState } from "react"
-import { COD_ZONES } from "@lib/cod"
+import { COD_CITIES, COD_ZONES, FREE_SHIPPING_THRESHOLD_MAD } from "@lib/cod"
 import { useLocaleStrings, useStoreLocale } from "@lib/hooks/use-locale-strings"
 
 /**
  * Short Morocco COD checkout form: name, phone, city, address/quartier,
  * optional note. No email/account/company/postal code required.
  */
-const CITIES: { city: string; zone: string }[] = [
-  { city: "الدار البيضاء", zone: "casablanca" },
-  { city: "المحمدية", zone: "casablanca" },
-  { city: "الرباط", zone: "big-cities" },
-  { city: "سلا", zone: "big-cities" },
-  { city: "مراكش", zone: "big-cities" },
-  { city: "أكادير", zone: "big-cities" },
-  { city: "فاس", zone: "big-cities" },
-  { city: "مكناس", zone: "big-cities" },
-  { city: "طنجة", zone: "north" },
-  { city: "تطوان", zone: "north" },
-  { city: "وجدة", zone: "north" },
-  { city: "العيون", zone: "south" },
-  { city: "الداخلة", zone: "south" },
-  { city: "مدينة أخرى", zone: "big-cities" },
-]
 
 const ShippingAddress = ({
   cart,
@@ -51,7 +35,7 @@ const ShippingAddress = ({
   const strings = useLocaleStrings()
   const locale = useStoreLocale()
   const zone = COD_ZONES.find(
-    (z) => z.code === CITIES.find((c) => c.city === formData["shipping_address.city"])?.zone
+    (z) => z.code === COD_CITIES.find((c) => c.city === formData["shipping_address.city"])?.zone
   )
 
   return (
@@ -89,7 +73,7 @@ const ShippingAddress = ({
           data-testid="shipping-city-input"
           className="h-11 rounded-rounded border border-ui-border-base bg-ui-bg-field px-3"
         >
-          {CITIES.map((c) => (
+          {COD_CITIES.map((c) => (
             <option key={c.city} value={c.city}>
               {c.city} — {strings.shipping}{" "}
               {COD_ZONES.find((z) => z.code === c.zone)?.feeMad} {locale === "ar" ? "درهم" : "DH"}
@@ -98,8 +82,7 @@ const ShippingAddress = ({
         </select>
         {zone && (
           <span className="text-ui-fg-subtle">
-            {strings.shipping}: {zone.feeMad}{" "}
-            {locale === "ar" ? "درهم" : "DH"} · {strings.codDeliveryNote}
+            {(cart?.item_subtotal ?? 0) > FREE_SHIPPING_THRESHOLD_MAD ? `${strings.shipping}: ${strings.freeShipping}` : `${strings.shipping}: ${zone.feeMad} ${locale === "ar" ? "درهم" : "DH"}`} · {strings.codDeliveryNote}
           </span>
         )}
       </label>

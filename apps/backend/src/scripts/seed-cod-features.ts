@@ -2,12 +2,16 @@
  * COD features ported from cod/Bagisto — idempotent.
  *   npx medusa exec ./src/scripts/seed-cod-features.ts
  * Creates zone shipping options (Casa 20 / big cities 35 / north 40 /
- * south 45 MAD) if missing. Existing options/products untouched.
+ * south 45 MAD) and the automatic free-shipping promotion
+ * (item subtotal > 300 MAD => shipping 0) if missing.
  */
-import { createShippingOptionsWorkflow } from "@medusajs/medusa/core-flows"
+import {
+  createPromotionsWorkflow,
+  createShippingOptionsWorkflow,
+} from "@medusajs/medusa/core-flows"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import type { ExecArgs } from "@medusajs/framework/types"
-import { COD_ZONES } from "../lib/cod-config"
+import { COD_ZONES, FREE_SHIPPING_THRESHOLD_MAD } from "../lib/cod-config"
 
 export default async function seedCodFeatures({ container }: ExecArgs) {
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
@@ -47,10 +51,52 @@ export default async function seedCodFeatures({ container }: ExecArgs) {
       ],
     })
   )
-  if (!toCreate.length) {
-    logger.info("COD zone shipping options already exist — nothing to do.")
+  if (toCreate.length) {
+    await createShippingOptionsWorkflow(container).run({
+      input: toCreate as any,
+    })
+    logger.info(`Created ${toCreate.length} COD zone shipping options.`)
+  } else {
+    logger.info("COD zone shipping options already exist.")
+  }
+
+  // Real free shipping: automatic promotion, 100% off shipping methods
+  // when item subtotal > 300 MAD. Cart/order totals reflect 0 shipping.
+  const { data: promos } = await query.graph({
+    entity: "promotion",
+    fields: ["id", "code"],
+  })
+  if (promos.some((p: any) => p.code === "FREESHIP300")) {
+    logger.info("Free-shipping promotion already exists.")
     return
   }
-  await createShippingOptionsWorkflow(container).run({ input: toCreate as any })
-  logger.info(`Created ${toCreate.length} COD zone shipping options.`)
+  await createPromotionsWorkflow(container).run({
+    input: {
+      promotionsData: [
+        {
+          code: "FREESHIP300",
+          type: "standard",
+          status: "active",
+          is_automatic: true,
+          application_method: {
+            type: "percentage",
+            target_type: "shipping_methods",
+            allocation: "each",
+            value: 100,
+            currency_code: "mad",
+          },
+          rules: [
+            {
+              attribute: "item_subtotal",
+              operator: "gt",
+              values: [String(FREE_SHIPPING_THRESHOLD_MAD)],
+            },
+          ],
+        } as any,
+      ],
+    },
+  })
+  logger.info(
+    `Created automatic free-shipping promotion (item_subtotal > ${FREE_SHIPPING_THRESHOLD_MAD} MAD).`
+  )
 }

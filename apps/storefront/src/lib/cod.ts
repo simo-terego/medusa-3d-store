@@ -6,6 +6,27 @@ export const COD_ZONES = [
   { code: "south", feeMad: 45, ar: "الجنوب", fr: "Sud", en: "South" },
 ] as const
 export const FREE_SHIPPING_THRESHOLD_MAD = 300
+/** Checkout cities -> COD zone. Unknown city defaults to big-cities (35). */
+export const COD_CITIES: { city: string; zone: string }[] = [
+  { city: "الدار البيضاء", zone: "casablanca" },
+  { city: "المحمدية", zone: "casablanca" },
+  { city: "الرباط", zone: "big-cities" },
+  { city: "سلا", zone: "big-cities" },
+  { city: "مراكش", zone: "big-cities" },
+  { city: "أكادير", zone: "big-cities" },
+  { city: "فاس", zone: "big-cities" },
+  { city: "مكناس", zone: "big-cities" },
+  { city: "طنجة", zone: "north" },
+  { city: "تطوان", zone: "north" },
+  { city: "وجدة", zone: "north" },
+  { city: "العيون", zone: "south" },
+  { city: "الداخلة", zone: "south" },
+  { city: "مدينة أخرى", zone: "big-cities" },
+]
+export const zoneForCity = (city?: string | null) =>
+  COD_ZONES.find(
+    (z) => z.code === COD_CITIES.find((c) => c.city === city)?.zone
+  ) ?? COD_ZONES[1]
 export const LOYALTY_EARN_MAD_PER_POINT = 10 // 1 point / 10 MAD delivered
 export const LOYALTY_POINTS_PER_10_MAD = 100 // 100 points = 10 MAD
 export const loyaltyPointsFor = (totalMad: number) =>
