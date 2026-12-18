@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Jemla — كازا جملة | نموذج التصميم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--panel:#141414;--panel2:#1c1c1c;--line:#2a2a2a;--txt:#fff;--mut:#a3a3a3;--neon:#ccff00;--neon-d:#0a0a0a;--cyan:#00e5ff;--r:18px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Cairo',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.latin{font-family:'Space Grotesk','Cairo',sans-serif}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{font-size:30px;font-weight:900;letter-spacing:.5px}.logo b{color:var(--neon)}
+nav{display:flex;gap:20px;color:var(--mut);font-weight:700;margin-inline-start:auto}
+nav a:hover{color:var(--neon)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);padding:6px 14px;font-family:inherit;font-weight:800;cursor:pointer}
+.lang button.on{background:var(--neon);color:var(--neon-d)}
+.cart{background:var(--neon);color:var(--neon-d);font-weight:900;border-radius:999px;padding:8px 18px}
+.strip{background:var(--neon);color:#0a0a0a;text-align:center;font-weight:900;padding:7px 10px;font-size:15px}
+/* hero */
+.hero{position:relative;padding:56px 0 70px;background:radial-gradient(700px 420px at 78% 30%,rgba(204,255,0,.16),transparent 60%),radial-gradient(500px 300px at 10% 90%,rgba(0,229,255,.08),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center}
+.kicker{color:var(--neon);font-weight:900;letter-spacing:1px}
+h1{font-size:clamp(44px,7vw,84px);font-weight:900;line-height:1.08}
+h1 .neon{color:var(--neon);text-shadow:0 0 34px rgba(204,255,0,.55)}
+.sub{color:var(--mut);font-size:19px;margin:16px 0 26px;max-width:480px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{background:var(--neon);color:var(--neon-d);font-weight:900;font-size:18px;border:0;border-radius:999px;padding:15px 34px;cursor:pointer;box-shadow:0 0 28px rgba(204,255,0,.35)}
+.btn.ghost{background:none;color:#fff;border:2px solid var(--line);box-shadow:none}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px}
+.badge b{color:var(--neon)}
+/* 3D stage */
+.stage{position:relative;background:linear-gradient(160deg,#181818,#0d0d0d);border:1px solid var(--line);border-radius:28px;min-height:480px;display:grid;place-items:center;overflow:hidden}
+.stage::before{content:"CASA JEMLA";position:absolute;font-family:'Space Grotesk';font-weight:700;font-size:clamp(52px,9vw,104px);white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(204,255,0,.22);letter-spacing:6px}
+.stage .glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(204,255,0,.35),transparent 65%);filter:blur(10px)}
+.stage svg{width:min(88%,560px);position:relative;filter:drop-shadow(0 34px 34px rgba(0,0,0,.7));transform:rotate(-7deg)}
+.stage model-viewer{width:100%;height:480px;position:relative;--poster-color:transparent}
+.play{position:absolute;bottom:22px;inset-inline-start:22px;z-index:3}
+.hint{position:absolute;top:18px;inset-inline-start:20px;color:var(--mut);font-weight:800;font-size:14px;z-index:3}
+.price-tag{position:absolute;top:18px;inset-inline-end:20px;background:var(--neon);color:#0a0a0a;font-weight:900;border-radius:14px;padding:8px 16px;font-size:20px;z-index:3;transform:rotate(-3deg)}
+/* sections */
+section{padding:64px 0 10px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
+h2{font-size:clamp(30px,4.5vw,46px);font-weight:900}h2 .neon{color:var(--neon)}
+.sec-head p{color:var(--mut);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.2s}
+.card:hover{border-color:var(--neon);transform:translateY(-4px)}
+.card .vis{height:190px;display:grid;place-items:center;background:radial-gradient(240px 150px at 50% 60%,rgba(204,255,0,.14),transparent 70%),var(--panel2)}
+.card .vis svg{width:78%;transform:rotate(-8deg)}
+.card .vis .tee{font-size:84px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.6))}
+.card .body{padding:16px}
+.card h3{font-size:18px;font-weight:900}
+.card .meta{color:var(--mut);font-size:14px;font-weight:700}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.price{font-size:21px;font-weight:900;color:var(--neon)}
+.price s{color:var(--mut);font-size:15px;font-weight:700}
+.add{background:#fff;color:#0a0a0a;border:0;border-radius:999px;font-family:inherit;font-weight:900;padding:9px 20px;cursor:pointer}
+.add:hover{background:var(--neon)}
+.tag3d{background:rgba(204,255,0,.14);color:var(--neon);border:1px solid rgba(204,255,0,.4);font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px}
+/* product page mock */
+.pdp{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:start}
+.pdp .stage{min-height:560px}.pdp .stage model-viewer{height:560px}
+.pdp h2{font-size:clamp(34px,5vw,54px);line-height:1.15}
+.pdp .price{font-size:36px;margin:10px 0}
+.lbl{font-weight:900;margin:22px 0 10px}
+.swatches{display:flex;gap:12px}
+.sw{border:2px solid var(--line);background:var(--panel);color:#fff;border-radius:14px;padding:10px 18px;font-family:inherit;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:9px}
+.sw i{width:20px;height:20px;border-radius:50%;display:inline-block}
+.sw.on{border-color:var(--neon);color:var(--neon)}
+.sizes{display:flex;gap:10px;flex-wrap:wrap}
+.size{width:56px;height:52px;border:2px solid var(--line);background:var(--panel);color:#fff;border-radius:14px;font-family:'Space Grotesk';font-weight:700;font-size:17px;cursor:pointer}
+.size.on{background:var(--neon);color:#0a0a0a;border-color:var(--neon)}
+.size.out{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+.order{width:100%;margin-top:28px;font-size:21px;padding:18px}
+.wa{width:100%;margin-top:12px;background:#12351f;color:#4be07a;border:2px solid #1e5c36;border-radius:999px;font-family:inherit;font-weight:900;font-size:17px;padding:14px;cursor:pointer}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.trust div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:800;font-size:14px}
+.trust b{display:block;color:var(--neon);font-size:22px}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 34px;color:var(--mut)}
+.fgrid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .logo{color:#fff}
+.note{border:1px dashed rgba(204,255,0,.5);border-radius:14px;padding:14px 18px;color:var(--mut);font-weight:700;margin-top:34px}
+.note b{color:var(--neon)}
+@media(max-width:900px){.hero-grid,.pdp{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}.stage{min-height:380px}.stage model-viewer{height:380px}.pdp .stage{min-height:420px}.pdp .stage model-viewer{height:420px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card .vis{height:140px}h1{font-size:46px}}
+</style>
+</head>
+<body>
+<div class="strip" data-ar="🚚 توصيل لجميع مدن المغرب · الدفع عند الاستلام · تبديل المقاس ساهل" data-fr="🚚 Livraison partout au Maroc · Paiement à la livraison · Échange de taille facile">🚚 توصيل لجميع مدن المغرب · الدفع عند الاستلام · تبديل المقاس ساهل</div>
+<header><div class="wrap hbar">
+  <a class="logo latin" href="#">Casa Jemla<b>.</b> <span style="font-family:Cairo">كازا جملة</span></a>
+  <nav>
+    <a href="#shop" data-ar="السبرديلات" data-fr="Sneakers">السبرديلات</a>
+    <a href="#shop" data-ar="الحوايج" data-fr="Streetwear">الحوايج</a>
+    <a href="#pdp" data-ar="شوف 3D" data-fr="Voir en 3D">شوف 3D</a>
+    <a href="#" data-ar="تتبع الطلب" data-fr="Suivi">تتبع الطلب</a>
+  </nav>
+  <div class="lang"><button class="on" onclick="setLang('ar',this)">العربية</button><button onclick="setLang('fr',this)">Français</button></div>
+  <a class="cart" href="#pdp">🛒 <span data-ar="السلة" data-fr="Panier">السلة</span> · 0</a>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="kicker" data-ar="ستريت وير مغربي · إصدار محدود" data-fr="Streetwear marocain · Édition limitée">ستريت وير مغربي · إصدار محدود</p>
+    <h1><span data-ar="شوفها" data-fr="Regarde-la">شوفها</span> <span class="neon">3D</span><br><span data-ar="قبل ما توصلك." data-fr="avant qu'elle arrive.">قبل ما توصلك.</span></h1>
+    <p class="sub" data-ar="سبرديلات وحوايج بثمن الجملة. دور المنتج بيدك، بدّل اللون، وخلّص غير ملي توصلك للدار." data-fr="Sneakers et streetwear au prix de gros. Tourne le produit, change la couleur, paie seulement à la livraison.">سبرديلات وحوايج بثمن الجملة. دور المنتج بيدك، بدّل اللون، وخلّص غير ملي توصلك للدار.</p>
+    <div class="cta">
+      <button class="btn" onclick="load3D('heroStage')" data-ar="▶ شوف 3D" data-fr="▶ Voir en 3D">▶ شوف 3D</button>
+      <a class="btn ghost" href="#shop" data-ar="تسوق دابا" data-fr="Acheter">تسوق دابا</a>
+    </div>
+    <div class="badges">
+      <span class="badge">💵 <b>COD</b> <span data-ar="الدفع عند الاستلام" data-fr="Paiement à la livraison">الدفع عند الاستلام</span></span>
+      <span class="badge">🚚 <span data-ar="توصيل 24–48 ساعة" data-fr="Livraison 24–48h">توصيل 24–48 ساعة</span></span>
+      <span class="badge">↩️ <span data-ar="تبديل المقاس" data-fr="Échange de taille">تبديل المقاس</span></span>
+    </div>
+  </div>
+  <div class="stage" id="heroStage">
+    <div class="glow"></div><span class="hint" data-ar="اسحب باش تدور · زوم بصبعيك" data-fr="Glisse pour tourner · pince pour zoomer">اسحب باش تدور · زوم بصبعيك</span>
+    <span class="price-tag">499 درهم</span>
+    <svg viewBox="0 0 600 280" aria-label="sneaker"><path d="M40 210 C120 205 190 195 260 150 L330 105 C360 86 395 92 420 118 L455 152 C500 168 545 178 565 195 C578 206 575 224 558 226 L70 232 C45 232 28 212 40 210Z" fill="#1f1f1f" stroke="#ccff00" stroke-width="5"/><path d="M40 226 L565 218 L565 240 C565 252 552 258 535 258 L75 258 C50 258 38 244 40 226Z" fill="#ccff00"/><path d="M285 140 L345 100 M310 152 L368 114 M338 164 L392 128" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M120 205 C200 190 300 200 430 185" stroke="#00e5ff" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+    <button class="btn play" onclick="load3D('heroStage')" data-ar="▶ شغّل 3D" data-fr="▶ Lancer la 3D">▶ شغّل 3D</button>
+  </div>
+</div></div>
+
+<section id="shop"><div class="wrap">
+  <div class="sec-head"><h2><span data-ar="الأكثر" data-fr="Les plus">الأكثر</span> <span class="neon" data-ar="مبيعاً" data-fr="vendus">مبيعاً</span></h2><p data-ar="أثمنة بالدرهم · الدفع عند الاستلام" data-fr="Prix en MAD · Paiement à la livraison">أثمنة بالدرهم · الدفع عند الاستلام</p></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="pdp"><div class="wrap">
+  <div class="sec-head"><h2><span data-ar="صفحة" data-fr="Page">صفحة</span> <span class="neon" data-ar="المنتج" data-fr="produit">المنتج</span></h2><p data-ar="نموذج: هكذا غادي تبان صفحة كل سبرديلة" data-fr="Maquette de la page produit">نموذج: هكذا غادي تبان صفحة كل سبرديلة</p></div>
+  <div class="pdp">
+    <div class="stage" id="pdpStage">
+      <div class="glow"></div><span class="hint" data-ar="3D كبير · دور، زوم، جرّب AR في الهاتف" data-fr="Grande 3D · tourne, zoome, essaie l'AR">3D كبير · دور، زوم، جرّب AR في الهاتف</span>
+      <span class="price-tag">-29%</span>
+      <svg viewBox="0 0 600 280" aria-label="sneaker"><path d="M40 210 C120 205 190 195 260 150 L330 105 C360 86 395 92 420 118 L455 152 C500 168 545 178 565 195 C578 206 575 224 558 226 L70 232 C45 232 28 212 40 210Z" fill="#1f1f1f" stroke="#ccff00" stroke-width="5"/><path d="M40 226 L565 218 L565 240 C565 252 552 258 535 258 L75 258 C50 258 38 244 40 226Z" fill="#ccff00"/><path d="M285 140 L345 100 M310 152 L368 114 M338 164 L392 128" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>
+      <button class="btn play" onclick="load3D('pdpStage')" data-ar="▶ شغّل 3D" data-fr="▶ Lancer la 3D">▶ شغّل 3D</button>
+    </div>
+    <div>
+      <span class="tag3d">3D + AR</span>
+      <h2 data-ar="سبرديلة كازا جملة رنر" data-fr="Sneaker Casa Jemla Runner">سبرديلة كازا جملة رنر</h2>
+      <p style="color:var(--mut);font-weight:700" data-ar="خفيفة، مريحة للنهار كامل، وستايل كيبان من بعيد." data-fr="Légère, confortable toute la journée, un style qui se voit de loin.">خفيفة، مريحة للنهار كامل، وستايل كيبان من بعيد.</p>
+      <p class="price">499 درهم <s>699 درهم</s></p>
+      <p class="lbl" data-ar="اللون:" data-fr="Couleur :">اللون:</p>
+      <div class="swatches">
+        <button class="sw on" onclick="pick(this)"><i style="background:#1b2a4a"></i><span data-ar="منتصف الليل" data-fr="Midnight">منتصف الليل</span></button>
+        <button class="sw" onclick="pick(this)"><i style="background:#e8d8b0"></i><span data-ar="الشاطئ" data-fr="Beach">الشاطئ</span></button>
+        <button class="sw" onclick="pick(this)"><i style="background:#ccff00"></i><span data-ar="الشارع" data-fr="Street">الشارع</span></button>
+      </div>
+      <p class="lbl" data-ar="المقاس:" data-fr="Taille :">المقاس:</p>
+      <div class="sizes">
+        <button class="size" onclick="pick(this)">40</button><button class="size" onclick="pick(this)">41</button>
+        <button class="size on" onclick="pick(this)">42</button><button class="size" onclick="pick(this)">43</button>
+        <button class="size out">44</button><button class="size" onclick="pick(this)">45</button>
+      </div>
+      <button class="btn order" data-ar="اطلب دابا · خلّص ملي توصلك 💵" data-fr="Commander · Paie à la livraison 💵">اطلب دابا · خلّص ملي توصلك 💵</button>
+      <button class="wa" data-ar="💬 اطلب بالواتساب" data-fr="💬 Commander sur WhatsApp">💬 اطلب بالواتساب</button>
+      <div class="trust">
+        <div><b>24–48h</b><span data-ar="التوصيل" data-fr="Livraison">التوصيل</span></div>
+        <div><b>COD</b><span data-ar="الدفع عند الاستلام" data-fr="Paiement à la livraison">الدفع عند الاستلام</span></div>
+        <div><b>7 أيام</b><span data-ar="تبديل المقاس" data-fr="Échange taille">تبديل المقاس</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note"><b>ملاحظة النموذج:</b> الصور هنا رسومات مؤقتة. في المتجر الحقيقي: صور منتجات حقيقية WebP + نموذج 3D مضغوط (Draco) كيتحمّل غير ملي الزبون يضغط «شوف 3D» — باش الصفحة تبقى خفيفة وسريعة.</p>
+</div></section>
+
+<footer><div class="wrap fgrid">
+  <div><p class="logo latin">Casa Jemla<b style="color:var(--neon)">.</b> كازا جملة</p><p data-ar="سبرديلات وستريت وير للمغرب. الدفع عند الاستلام." data-fr="Sneakers et streetwear pour le Maroc. Paiement à la livraison.">سبرديلات وستريت وير للمغرب. الدفع عند الاستلام.</p></div>
+  <div><p><b style="color:#fff" data-ar="المتجر" data-fr="Boutique">المتجر</b></p><p data-ar="السبرديلات · الحوايج · العروض" data-fr="Sneakers · Streetwear · Promos">السبرديلات · الحوايج · العروض</p></div>
+  <div><p><b style="color:#fff" data-ar="المساعدة" data-fr="Aide">المساعدة</b></p><p data-ar="التوصيل · التبديل · تتبع الطلب · واتساب" data-fr="Livraison · Échange · Suivi · WhatsApp">التوصيل · التبديل · تتبع الطلب · واتساب</p></div>
+</div></footer>
+
+<script>
+const products=[
+ {n:'سبرديلة كازا جملة رنر',fr:'Casa Jemla Runner',p:499,old:699,m:'مقاسات 40–45',tag:'3D',shoe:1},
+ {n:'سبرديلة كازا جملة إير',fr:'Casa Jemla Air',p:549,old:749,m:'مقاسات 40–45',tag:'3D',shoe:1},
+ {n:'هودي كازا جملة أسود',fr:'Hoodie Casa Jemla Noir',p:299,old:399,m:'S – XL',tag:'جديد',tee:'🧥'},
+ {n:'تيشيرت كازا جملة نيون',fr:'T-shirt Casa Jemla Néon',p:179,old:249,m:'S – XL',tag:'جديد',tee:'👕'},
+ {n:'سبرديلة كازا جملة ستريت',fr:'Casa Jemla Street',p:449,old:599,m:'مقاسات 40–45',tag:'3D',shoe:1},
+ {n:'سروال كارغو كازا جملة',fr:'Cargo Casa Jemla',p:329,old:429,m:'30 – 38',tag:'',tee:'👖'},
+ {n:'كاسكيطة كازا جملة',fr:'Casquette Casa Jemla',p:129,old:179,m:'مقاس واحد',tag:'',tee:'🧢'},
+ {n:'سبرديلة كازا جملة نايت',fr:'Casa Jemla Night',p:599,old:799,m:'مقاسات 40–45',tag:'3D',shoe:1}];
+const shoeSVG='<svg viewBox="0 0 600 280"><path d="M40 210 C120 205 190 195 260 150 L330 105 C360 86 395 92 420 118 L455 152 C500 168 545 178 565 195 C578 206 575 224 558 226 L70 232 C45 232 28 212 40 210Z" fill="#232323" stroke="#ccff00" stroke-width="6"/><path d="M40 226 L565 218 L565 240 C565 252 552 258 535 258 L75 258 C50 258 38 244 40 226Z" fill="#ccff00"/><path d="M285 140 L345 100 M310 152 L368 114" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>';
+document.getElementById('grid').innerHTML=products.map(x=>`
+ <article class="card"><div class="vis">${x.shoe?shoeSVG:`<span class="tee">${x.tee}</span>`}</div>
+ <div class="body"><h3>${x.n} ${x.tag?`<span class="tag3d">${x.tag}</span>`:''}</h3>
+ <p class="meta">${x.m}</p><div class="row"><span class="price">${x.p} درهم <s>${x.old}</s></span>
+ <button class="add">زيد للسلة</button></div></div></article>`).join('');
+function pick(el){el.parentElement.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));el.classList.add('on')}
+function setLang(l,btn){
+ document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+ document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=e.dataset[l]);}
+/* Lazy 3D: model-viewer + GLB load ONLY on click (light/fast rule) */
+let mvLoaded=false;
+function load3D(id){
+ const stage=document.getElementById(id);
+ if(stage.querySelector('model-viewer'))return;
+ const start=()=>{
+   stage.querySelectorAll('svg,.play').forEach(e=>e.remove());
+   const mv=document.createElement('model-viewer');
+   mv.setAttribute('src','https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/MaterialsVariantsShoe/glTF-Binary/MaterialsVariantsShoe.glb');
+   mv.setAttribute('camera-controls','');mv.setAttribute('auto-rotate','');
+   mv.setAttribute('ar','');mv.setAttribute('shadow-intensity','1');
+   mv.setAttribute('alt','Casa Jemla sneaker 3D');
+   stage.appendChild(mv);};
+ if(mvLoaded){start();return}
+ const s=document.createElement('script');s.type='module';
+ s.src='https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+ s.onload=()=>{mvLoaded=true;start()};
+ s.onerror=()=>alert('3D يحتاج اتصال بالإنترنت في هذا النموذج');
+ document.head.appendChild(s);}
+</script>
+</body>
+</html>

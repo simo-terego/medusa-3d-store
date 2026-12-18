@@ -152,7 +152,7 @@ const AccountNav = ({
                   {strings.orders}
                 </AccountNavLink>
               </li>
-              <li className="text-[#a3a3a3]">
+              <li className="text-[#d4d4d4] hover:text-[#ccff00]">
                 <button
                   type="button"
                   onClick={handleLogout}
@@ -188,8 +188,8 @@ const AccountNavLink = ({
   return (
     <LocalizedClientLink
       href={href}
-      className={clx("text-ui-fg-subtle hover:text-ui-fg-base", {
-        "text-ui-fg-base font-semibold": active,
+      className={clx("text-[#d4d4d4] hover:text-[#ccff00]", {
+        "text-[#ccff00] font-semibold": active,
       })}
       data-testid={dataTestId}
     >
