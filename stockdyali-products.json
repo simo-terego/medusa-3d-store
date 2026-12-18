@@ -1,6 +1,6 @@
 {
   "source": "Stock Dyali belara shop, verified 2026-12-18",
-  "note": "photos/folder/video ids pending signed-in browser collection except Tiger video + 3 folders",
+  "note": "8/31 collected+published 2026-12-18 (photos: Stock Dyali first + Drive thumbnails from public folder); 23 pending browser collection, same seed publishes them",
   "products": [
     {
       "name_ar": "تايغر بيجامة",
@@ -16,9 +16,21 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "تايغر بيجامة — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
+      "colors": [
+        "DEMI MANCHE",
+        "MANCHE"
+      ],
+      "description_ar": "بيجاما أنيقة مزينة بجلد النمر، تمنح إطلالة عصرية ومميزة. خامة عالية الجودة، خفيفة ومريحة للارتداء اليومي، متوفرة بمقاسات متعددة تناسب جميع الأذواق.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1RQUOOy-dzaCi2mSCrBUvBKzHe_aY5p9d&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1x_smRWPiGyZaTBw6RtZ8wWoRUFD6DfMh&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1NjMSw08yrE5JCPeyopGV75322WNa2g1Z&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1WD47VvcEpCXsapNOAcxqODcUX_Qt8HBg&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1hn2VR7FxekHGPsJXCfxv-2r3vEGq8Cub&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1GdPz5GJla_M0jSkM1FhugJ9WWbiuXoM5&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1EPBlEQPGwLtnW8epKZhtkagpu24-3Yip&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1YOD8jd0UNNJtuso4jxBkzLLarahSIAAd&sz=w1000"
+      ],
       "drive_folder_id": "10hY8OpqWb2XitY26i5zJrAsoUwj2HgYT",
       "drive_video_id": "12mWU59PWiGee1OOHgxvoKDGORwuO8Z-L",
       "video_public": true
@@ -37,12 +49,25 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "فيلارو جاكيت — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
+      "colors": [
+        "أسود",
+        "بلومرين",
+        "رمادي"
+      ],
+      "description_ar": "جاكيت VELARO أنيق وعصري، مصمم ليمنحك الدفء والأناقة في نفس الوقت. يتميز بقماشه الفاخر المقاوم للماء، وبطانة دافئة من الفرو الصناعي تمنح راحة وحماية مثالية في الأجواء الباردة.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1hd4fEPRELCaUcMJo4RkJc8sAJkvKe_HW&sz=w1000",
+        "https://drive.google.com/thumbnail?id=15ZAY4IDp9aYmvV1kVygZAco14CBeB4n8&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1vQVSgJ901XnO3Kadvgn_9ORE7Yc1FrMG&sz=w1000",
+        "https://drive.google.com/thumbnail?id=16K144y2KZh9S9f728DZs0B8WSh4EVrLI&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1iQDAKdm-ih1IS-CxFOnUgo3nQi42BtRz&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1pVXHwYwxOyCknVQz7pq3Zu31gNetmycx&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1WAbn0diULLEV2Fn91l_2y1Imy9beIxK8&sz=w1000",
+        "https://drive.google.com/thumbnail?id=11uus4gTsxo8t6gFzgdZtM662cjcqVnih&sz=w1000"
+      ],
       "drive_folder_id": "1-eUI_HfCLOMV9wS-GDa5jaByLZRbNGhd",
-      "drive_video_id": null,
-      "video_public": null
+      "drive_video_id": "1MyxCKvRI_4hKTKZQ6wD-NfK8oGm70WLX",
+      "video_public": true
     },
     {
       "name_ar": "ترانش سكاي",
@@ -58,12 +83,25 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "ترانش سكاي — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
+      "colors": [
+        "أسود",
+        "بلومرين",
+        "بني"
+      ],
+      "description_ar": "ترانش أنيق من الجلد الصناعي (سكاي)، دافئ ومبطن من الداخل، متوفر بـ 3 ألوان وعدة مقاسات",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1MUDZ_vCoaXux5Q4GQaUbK7LHCWSHwkgr&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1JoijtPKiUelkEb9ZPsnbYr-xmxpYla3a&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1ZRQdbQxLoQL5RUGg4oF6fC-LiNcl_kor&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1up1Bk59ojgVdt-3zWT4rfSQkOWLiqdAB&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1gSdDh3s7FtQNQysFl9ZbNlaIe7O-jl_F&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1WFKy_alnvp2lvCo4A6M9TPsbE91Sg8XJ&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1Ugrov_QWK5yR_wcuWGcFKcewhSA7RbES&sz=w1000",
+        "https://drive.google.com/thumbnail?id=19158ydNAmGaGFO3wnLwOxZpz7uZc_6J8&sz=w1000"
+      ],
       "drive_folder_id": "15IVpDt7wZJ-PmqMkK_M4D2-x6pzmVuRy",
-      "drive_video_id": null,
-      "video_public": null
+      "drive_video_id": "18wlTEQIeiIEMPN6VM345g30AaLven1Ql",
+      "video_public": true
     },
     {
       "name_ar": "مونطو ألكسندرا",
@@ -79,12 +117,28 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "مونطو ألكسندرا — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج",
+        "أسود",
+        "رمادي",
+        "غرونة",
+        "بني",
+        "زيتي"
+      ],
+      "description_ar": "مانطو ALESSANDRA – أناقة ورقي في كل إطلالة! تصميم أنيق وعصري، مصمم خصيصاً للمرأة المحجبة وغير المحجبة.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1dktHGwRvUx9ELMPgl_tegcZs9VsbDgOU&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1iANcaCrY-2F3LtnIx1R3OUHNHzYzzebR&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1mjsWKoAowD8-O4OygGAGLiFSSf1nD7gd&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1TQF0TxiRDbpqOSkA5D-Qhu9Q-xzV_7rU&sz=w1000",
+        "https://drive.google.com/thumbnail?id=13F6SD67_ryWLQtlMn8KogoRr-Ay05ssB&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1HfinU7w21Qsx63n4ICVwB1StrZIX0qYm&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1k-_hN6bfZH-0osyrZXrnyrJzOaKbtYs1&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1lclFKlxYYHbVwsFDeWpU4Mu0bYlkoRpN&sz=w1000"
+      ],
+      "drive_folder_id": "1-DnVfftkD1xNXXPGy5nlw9Cj-CyqLQj-",
+      "drive_video_id": "1cjMKddlU0RhvgYKTLzl5SffPkq2q5deo",
+      "video_public": true
     },
     {
       "name_ar": "ترنش فيرا",
@@ -100,12 +154,27 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "ترنش فيرا — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج",
+        "أسود",
+        "غرونة",
+        "بني",
+        "زيتي"
+      ],
+      "description_ar": "Trench Véra – ترنش أنيق بتفاصيل راقية! تصميم عصري يجمع بين الأناقة والراحة، مثالي لإطلالة محتشمة وأنيقة في كل وقت.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=19kW__YoFp7kVmsXNl1BiY_k1pNZ2oUP9&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1tpbGgnuDqtBv02sy04P_2DXjZ2SDEIv7&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1rMqbirxlc0KexDTCtNdE-HH1Vv5ytob3&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1PrKJzADc3_ajcz4BI--q0I1fMyTdZXOe&sz=w1000",
+        "https://drive.google.com/thumbnail?id=11sgHaYtUZJbGrlGRCPL6zAwU2YVqVoCm&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1qE6x28wtoKTF3L6AwWcpPWRnpT3SQVkd&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1P5DIDQ0bDfdTqqif4MzwPyGVW5OIt-8q&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1EAZysLsRfkB2fWrZ1rnaWcCuUes6mlZn&sz=w1000"
+      ],
+      "drive_folder_id": "13Shj0Dt7v0pRLgBwRsHbeIVYR5biRB-A",
+      "drive_video_id": "1hvUWB9Xk7D77ptyluwX0hpBWrZ2WNC4V",
+      "video_public": true
     },
     {
       "name_ar": "ترنش أليسيا",
@@ -121,12 +190,27 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "ترنش أليسيا — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج",
+        "أسود",
+        "غرونة",
+        "بني",
+        "زيتي"
+      ],
+      "description_ar": "Trench Alessia – ترنش أنيق بتفاصيل راقية! تصميم عصري يجمع بين الأناقة والراحة، مثالي لإطلالة محتشمة وأنيقة في كل وقت.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1XTMzjBT_U5pBGhwcjm_Z29KRJ24QhiZk&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1lMNv2uyCVCxqmlpdw_5XdFqBtfKVjAyM&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1NL0YKS_FnDqr_nvkEUJ7Na7M4RWpGafL&sz=w1000",
+        "https://drive.google.com/thumbnail?id=138uYQC6281BzXEQPuIKtTImKHjIQPjvM&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1jrl5jC8Gkm_GPU4sIGdjlX8bNR1EpiUh&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1Wnd8K3vkWFzwa1MS7UVC96NzcZKMaKMF&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1f68k_n5DNR5wVAAi7mSDBF4H1elBk47m&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1KHQppDmNU3dWS8LajqjlU3_xH2C_Q5zL&sz=w1000"
+      ],
+      "drive_folder_id": "1sXMpo28G2s6iHkZtBTsaOpYd7eB_IU1J",
+      "drive_video_id": "1vNVod4BMnKhg-Fu2h1h86P6u1DuqKpb9",
+      "video_public": true
     },
     {
       "name_ar": "أونسومبل رياضي",
@@ -142,12 +226,25 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "أونسومبل رياضي — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "أسود",
+        "بلومرين",
+        "أبيض"
+      ],
+      "description_ar": "طقم رياضي أنيق ومريح، مصمم ليمنحك حرية الحركة وإطلالة عصرية في نفس الوقت. خامة عالية الجودة تمنحك راحة طوال اليوم، مثالي للرياضة، التنقل أو الإطلالات اليومية الكاجوال.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=15temaJAVJvrEe3I9JktAp-yjXxfxm1oL&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1lfc0hz5EIizztUaWkf5O8Hf7zeEPAgy5&sz=w1000",
+        "https://drive.google.com/thumbnail?id=16p1VV4kPldnreoAJsPC_fv_REIqiKp_f&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1fMv6-9xZGJVMFWqWuQYzhoo9r0X5qYkR&sz=w1000",
+        "https://drive.google.com/thumbnail?id=173ntbJYbMkX9pFQ2174yQXJAb9NLb4OF&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1zZfGkhrxpmZNWSIrw3tdI6jzovrJSv1H&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1yyh3W6R80Mwldr9GdTNLoicjzkNe7NXk&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1_MQ3FFFh8A-v_0O-ziPHg3hXvqu5ZBK0&sz=w1000"
+      ],
+      "drive_folder_id": "1qqHzk4Kq1cY4chDF5Fe9VwJvniv4ZFNB",
+      "drive_video_id": "1vgERm5OEGhg-UBy5HU5ioNw4cEp8w1A7",
+      "video_public": true
     },
     {
       "name_ar": "أونسومبل كوين",
@@ -163,12 +260,31 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "أونسومبل كوين — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج مفتوح",
+        "بيج مغلوق",
+        "أسود",
+        "جينز",
+        "أزرق",
+        "رمادي",
+        "غرونة",
+        "بني",
+        "زيتي"
+      ],
+      "description_ar": "الراحة والأناقة في طقم واحد! اكتشفي Ensemble Queen – طقم أنيق بتفاصيل ناعمة وخامة فاخرة تمنحك إطلالة راقية ومريحة في كل وقت.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1X312WR4lTccairgVn3XHR06bmpN_Q8p5&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1ZBdg5nXRWy6GCGajnyM1UTfNZ0TFupnz&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1ttXFeHIyLnUZyGdbxKeTzTIfIYVOCNxx&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1bHZmvGVE45aUq7Od2pKs7pL1ESzeRY-o&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1uypkzJjgKVS7aXvLgDX62r98KSwEvv54&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1uABDqlYIXToohDFbMwPjy0Ganof1_k7P&sz=w1000",
+        "https://drive.google.com/thumbnail?id=11DGAXri5Wv8o9xw4d-8ti4tQMpCRsXgU&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1LxBfzRdDzsK8tNSDOVMiu4TgmlzYzXHD&sz=w1000"
+      ],
+      "drive_folder_id": "1QUkkkA0hdlZ_u2KPuqID6sVGWBjpqqXO",
+      "drive_video_id": "1WKiA3rIZcKEsYW44RigMFCsOQ7prJWDl",
+      "video_public": true
     },
     {
       "name_ar": "غوب إفورا صولد",
