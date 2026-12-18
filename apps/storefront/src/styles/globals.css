@@ -35,9 +35,9 @@
   select:-webkit-autofill,
   select:-webkit-autofill:hover,
   select:-webkit-autofill:focus {
-    border: 1px solid #212121;
-    -webkit-text-fill-color: #212121;
-    -webkit-box-shadow: 0 0 0px 1000px #fff inset;
+    border: 1px solid #2a2a2a;
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0px 1000px #141414 inset;
     transition: background-color 5000s ease-in-out 0s;
   }
 
@@ -157,3 +157,9 @@ html, body { background: #0a0a0a; color: #ffffff; }
 ::selection { background: #ccff00; color: #0a0a0a; }
 a:hover { color: #ccff00; }
 header { background: #0a0a0a !important; border-color: #2a2a2a !important; }
+
+/* Dark consistency safety net: no white panels anywhere (Simo: "alwan mkharb9a") */
+input, select, textarea { background-color: #141414; color: #ffffff; border-color: #2a2a2a; }
+input::placeholder, textarea::placeholder { color: #737373; }
+select option { background-color: #141414; color: #ffffff; }
+footer { background: #0a0a0a !important; border-color: #2a2a2a !important; }

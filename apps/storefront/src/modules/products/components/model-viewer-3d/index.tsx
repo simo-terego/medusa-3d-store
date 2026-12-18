@@ -112,7 +112,7 @@ export default function ModelViewer3D({
                 "flex items-center gap-2 px-3 py-2 rounded-full border text-sm transition-colors " +
                 (variant === c.code
                   ? "bg-[#141414] text-white border-[#0b1e3a]"
-                  : "bg-white text-ui-fg-base border-ui-border-base hover:border-ui-fg-base")
+                  : "bg-[#141414] text-ui-fg-base border-ui-border-base hover:border-ui-fg-base")
               }
             >
               <span
