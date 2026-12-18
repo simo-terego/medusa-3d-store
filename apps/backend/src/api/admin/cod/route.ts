@@ -9,7 +9,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const productModule: any = req.scope.resolve(Modules.PRODUCT)
   const orders = await orderModule.listOrders({}, { take: 200, order: { created_at: "DESC" }, relations: ["shipping_address", "items", "summary"] }).catch(() => [])
   const carts = await cartModule.listCarts({}, { take: 100, order: { created_at: "DESC" }, relations: ["items"] }).catch(() => [])
-  const products = await productModule.listProducts({}, { take: 200, relations: ["images", "variants", "variants.prices"] }).catch(() => [])
+  const products = await productModule.listProducts({}, { take: 200, relations: ["images", "variants.prices"] }).catch(() => [])
 
   const stageCounts: Record<string, number> = Object.fromEntries(CONFIRMATION_STAGES.map(s => [s, 0]))
   let deliveredTotal = 0, deliveredShipping = 0, commissionTotal = 0, pendingCash = 0
