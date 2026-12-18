@@ -15,6 +15,7 @@ import {
 } from "./cookies"
 import { getRegion } from "./regions"
 import { getLocale } from "./locale-actions"
+import { COD_ZONES, zoneForCity } from "@lib/cod"
 
 /**
  * Retrieves a cart by its ID. If no ID is provided, it will use the cart ID from the cookies.
@@ -394,6 +395,128 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
   redirect(
     `/ma/checkout?step=delivery`
   )
+}
+
+const COD_ERRORS = {
+  ar: {
+    fill: "عمّر الاسم والهاتف والمدينة والعنوان",
+    phone: "دخل رقم هاتف مغربي صحيح: 06 أو 07 + 8 أرقام",
+    generic: "وقع مشكل، عاود المحاولة ولا طلبنا في واتساب",
+  },
+  fr: {
+    fill: "Remplissez nom, téléphone, ville et adresse",
+    phone: "Entrez un numéro marocain valide : 06 ou 07 + 8 chiffres",
+    generic: "Un problème est survenu, réessayez ou commandez sur WhatsApp",
+  },
+  en: {
+    fill: "Fill in name, phone, city and address",
+    phone: "Enter a valid Moroccan number: 06 or 07 + 8 digits",
+    generic: "Something went wrong, try again or order on WhatsApp",
+  },
+} as const
+
+/**
+ * One-step COD checkout: form -> thank-you page. Sets addresses, auto
+ * shipping zone by city, COD (manual) payment session, completes order.
+ */
+export async function placeCodOrder(currentState: unknown, formData: FormData) {
+  const localeRaw = String(formData.get("locale") || "ar")
+  const errors =
+    COD_ERRORS[localeRaw as keyof typeof COD_ERRORS] ?? COD_ERRORS.ar
+  try {
+    const cartId = await getCartId()
+    if (!cartId) return errors.generic
+
+    const fullName = String(
+      formData.get("shipping_address.first_name") || ""
+    ).trim()
+    const phone = String(formData.get("shipping_address.phone") || "")
+      .replace(/[\s-]/g, "")
+      .replace(/^(\+212|00212)/, "0")
+    const city = String(formData.get("shipping_address.city") || "").trim()
+    const address = String(
+      formData.get("shipping_address.address_1") || ""
+    ).trim()
+    if (!fullName || !city || !address) return errors.fill
+    if (!/^0[67]\d{8}$/.test(phone)) return errors.phone
+
+    const shippingAddress = {
+      first_name: fullName.split(" ")[0] || fullName,
+      last_name: fullName.split(" ").slice(1).join(" ") || "-",
+      address_1: address,
+      address_2: String(formData.get("note") || "").trim(),
+      company: "",
+      postal_code: "20000",
+      city,
+      country_code: "ma",
+      province: "",
+      phone,
+    }
+    await updateCart({
+      shipping_address: shippingAddress,
+      billing_address: shippingAddress,
+      email: String(formData.get("email") || "") || `guest-${phone}@casajemla.ma`,
+    } as any)
+
+    // Auto shipping: zone option matching the city (unknown -> big cities).
+    const headers = { ...(await getAuthHeaders()) }
+    const zone = zoneForCity(city)
+    const { shipping_options } = await sdk.client.fetch<{
+      shipping_options: HttpTypes.StoreCartShippingOption[]
+    }>("/store/shipping-options", {
+      method: "GET",
+      query: { cart_id: cartId },
+      headers,
+    })
+    const methods = (shipping_options ?? []).filter(
+      (sm) =>
+        (sm as unknown as { service_zone?: { fulfillment_set?: { type?: string } } })
+          .service_zone?.fulfillment_set?.type !== "pickup"
+    )
+    const optionZone = (option: HttpTypes.StoreCartShippingOption) => {
+      const raw = `${option.name ?? ""} ${(option as { type?: { code?: string; label?: string } }).type?.code ?? ""}`.toLowerCase()
+      return (
+        COD_ZONES.find((z) => raw.includes(z.code)) ||
+        COD_ZONES.find((z) => z.feeMad === option.amount)
+      )
+    }
+    const target =
+      methods.find((m) => optionZone(m)?.code === zone.code) ??
+      methods.find((m) => m.amount === zone.feeMad) ??
+      methods[0]
+    if (!target) return errors.generic
+    await setShippingMethod({ cartId, shippingMethodId: target.id })
+
+    // COD payment session (manual provider), no payment step shown.
+    const cart = await retrieveCart()
+    if (!cart) return errors.generic
+    const { payment_providers } = await sdk.client.fetch<{
+      payment_providers: { id: string }[]
+    }>("/store/payment-providers", {
+      method: "GET",
+      query: { region_id: cart.region?.id ?? "" },
+      headers,
+    })
+    const provider =
+      payment_providers?.find((p) => p.id.startsWith("pp_system_default")) ??
+      payment_providers?.find((p) => !p.id.startsWith("pp_stripe_")) ??
+      payment_providers?.[0]
+    if (!provider) return errors.generic
+    const active = cart.payment_collection?.payment_sessions?.find(
+      (s) => s.status === "pending" && s.provider_id === provider.id
+    )
+    if (!active) {
+      await initiatePaymentSession(cart, { provider_id: provider.id })
+    }
+  } catch (e: any) {
+    if (e?.digest?.startsWith?.("NEXT_REDIRECT")) throw e
+    return errors.generic
+  }
+  // Redirects to the thank-you page on success.
+  await placeOrder().catch((e: any) => {
+    if (e?.digest?.startsWith?.("NEXT_REDIRECT")) throw e
+  })
+  return errors.generic
 }
 
 /**

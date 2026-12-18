@@ -1,6 +1,4 @@
 import { retrieveCart } from "@lib/data/cart"
-import { retrieveCustomer } from "@lib/data/customer"
-import PaymentWrapper from "@modules/checkout/components/payment-wrapper"
 import CheckoutForm from "@modules/checkout/templates/checkout-form"
 import CheckoutSummary from "@modules/checkout/templates/checkout-summary"
 import { Metadata } from "next"
@@ -17,13 +15,9 @@ export default async function Checkout() {
     return notFound()
   }
 
-  const customer = await retrieveCustomer()
-
   return (
     <div className="grid grid-cols-1 small:grid-cols-[1fr_416px] content-container gap-x-40 py-12 bg-[#121216] text-[#f2f2f2]">
-      <PaymentWrapper cart={cart}>
-        <CheckoutForm cart={cart} customer={customer} />
-      </PaymentWrapper>
+      <CheckoutForm cart={cart} customer={null} />
       <CheckoutSummary cart={cart} />
     </div>
   )

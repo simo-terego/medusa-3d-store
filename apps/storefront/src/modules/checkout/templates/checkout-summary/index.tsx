@@ -2,7 +2,6 @@ import { Heading } from "@modules/common/components/ui"
 
 import ItemsPreviewTemplate from "@modules/cart/templates/preview"
 import DiscountCode from "@modules/checkout/components/discount-code"
-import CartTotals from "@modules/common/components/cart-totals"
 import Divider from "@modules/common/components/divider"
 import { HttpTypes } from "@medusajs/types"
 import { getLocale } from "@lib/data/locale-actions"
@@ -21,7 +20,6 @@ const CheckoutSummary = async ({ cart }: { cart: HttpTypes.StoreCart }) => {
           {strings.inYourCart}
         </Heading>
         <Divider className="my-6" />
-        <CartTotals totals={cart} />
         <ItemsPreviewTemplate cart={cart} />
         <div className="my-6">
           <DiscountCode cart={cart} />
