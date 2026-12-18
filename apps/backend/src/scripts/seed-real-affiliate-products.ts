@@ -288,6 +288,7 @@ export default async function seedRealAffiliateProducts({ container }: ExecArgs)
     { title: "لون الملابس", values: ["أسود", "أبيض", "أزرق", "رمادي", "بيج", "أخضر"] },
     { title: "النوع", values: ["قياس واحد"] },
     { title: "الاختيار", values: ["افتراضي"] },
+    { title: "لون الساعة", values: ["ذهبي وفضي", "أسود", "فضي", "ذهبي"] },
   ]
   const missingOptions = wanted.filter(
     (o) => !options.some((e: any) => e.title === o.title)
