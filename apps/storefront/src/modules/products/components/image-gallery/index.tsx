@@ -52,6 +52,15 @@ const ImageGallery = ({
   const [origin, setOrigin] = useState("50% 50%")
   const touchX = useRef<number | null>(null)
   const thumbsRef = useRef<HTMLDivElement>(null)
+  const mountedRef = useRef(false)
+
+  // First photo is always the default view: reset when the product/variant
+  // image set changes, never land on the video or 3D slide.
+  const slidesKey = slides.map((s) => s.id).join("|")
+  useEffect(() => {
+    setIndex(0)
+    setZoom(false)
+  }, [slidesKey])
 
   // Variant change can shrink the image list: never point past the end.
   const safeIndex = Math.min(index, Math.max(slides.length - 1, 0))
@@ -66,8 +75,13 @@ const ImageGallery = ({
     [slides.length]
   )
 
-  // Keep the active thumbnail visible in its carousel.
+  // Keep the active thumbnail visible in its carousel (not on first mount,
+  // so the page never jumps on load).
   useEffect(() => {
+    if (!mountedRef.current) {
+      mountedRef.current = true
+      return
+    }
     const el = thumbsRef.current?.children[safeIndex] as
       | HTMLElement
       | undefined
@@ -83,10 +97,15 @@ const ImageGallery = ({
   const firstImageUrl = slides.find((s) => s.kind === "image")?.url
 
   return (
-    <div dir="ltr" className="flex flex-col small:flex-row gap-3 px-4 small:px-0">
+    <div dir="ltr" className="flex w-full min-w-0 flex-col small:flex-row gap-3 px-4 small:px-0">
       {/* Main stage */}
       <div
-        className="relative order-1 small:order-2 flex-1 aspect-square small:aspect-[4/5] overflow-hidden rounded-2xl bg-[#1a1a20] border border-[#30303a] select-none"
+        className={
+          "relative order-1 small:order-2 min-w-0 flex-1 aspect-square small:max-h-[640px] overflow-hidden rounded-2xl border border-[#30303a] select-none " +
+          (current.kind === "image" || current.kind === "model3d"
+            ? "bg-white"
+            : "bg-[#1a1a20]")
+        }
         data-testid="product-gallery"
         tabIndex={0}
         onKeyDown={(e) => {
@@ -122,7 +141,7 @@ const ImageGallery = ({
             fill
             priority={safeIndex === 0}
             sizes="(max-width: 768px) 100vw, 700px"
-            className="object-cover transition-transform duration-200"
+            className="object-contain transition-transform duration-200"
             style={{
               transform: zoom ? "scale(1.7)" : "scale(1)",
               transformOrigin: origin,
@@ -139,13 +158,25 @@ const ImageGallery = ({
           </div>
         )}
         {current.kind === "model3d" && (
-          <div className="absolute inset-0 overflow-y-auto p-3 flex flex-col justify-center">
+          <>
+            {/* Product photo stays visible behind a small corner 3D button;
+                the viewer only takes over after an explicit click. */}
+            {firstImageUrl && (
+              <Image
+                src={firstImageUrl}
+                alt={title}
+                fill
+                sizes="(max-width: 768px) 100vw, 700px"
+                className="object-contain"
+              />
+            )}
             <ModelViewer3D
               src={current.src}
               alt={title}
               currentLocale={currentLocale}
+              compact
             />
-          </div>
+          </>
         )}
 
         {slides.length > 1 && (
@@ -177,7 +208,7 @@ const ImageGallery = ({
       {slides.length > 1 && (
         <div
           ref={thumbsRef}
-          className="order-2 small:order-1 flex small:flex-col gap-2 overflow-x-auto small:overflow-x-visible small:overflow-y-auto small:max-h-[640px] pb-1 small:pb-0 small:pr-1"
+          className="order-2 small:order-1 flex shrink-0 small:flex-col gap-2 overflow-x-auto small:overflow-x-visible small:overflow-y-auto small:max-h-[640px] pb-1 small:pb-0 small:pr-1"
           data-testid="product-gallery-thumbs"
         >
           {slides.map((slide, i) => (
@@ -185,7 +216,6 @@ const ImageGallery = ({
               key={slide.id}
               type="button"
               onClick={() => go(i)}
-              onMouseEnter={() => go(i)}
               aria-label={
                 slide.kind === "video"
                   ? strings.watchVideo

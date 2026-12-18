@@ -14,10 +14,14 @@ export default function ModelViewer3D({
   src,
   alt,
   currentLocale,
+  compact = false,
 }: {
   src: string
   alt: string
   currentLocale?: string | null
+  /** Gallery mode: small corner pill over the product photo, viewer
+      overlays the stage only after the click. */
+  compact?: boolean
 }) {
   const strings = t(currentLocale)
   const [open, setOpen] = useState(false)
@@ -79,7 +83,11 @@ export default function ModelViewer3D({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="w-full py-4 rounded-2xl bg-[#ccff00] text-black font-bold text-lg hover:bg-[#d9ff4d] shadow-[0_0_30px_rgba(204,255,0,0.35)] transition-colors"
+        className={
+          compact
+            ? "absolute bottom-3 left-3 z-20 rounded-full bg-[#ccff00] px-4 py-2 text-sm font-black text-black shadow-[0_0_20px_rgba(204,255,0,0.45)] transition-colors hover:bg-[#d9ff4d]"
+            : "w-full py-4 rounded-2xl bg-[#ccff00] text-black font-bold text-lg hover:bg-[#d9ff4d] shadow-[0_0_30px_rgba(204,255,0,0.35)] transition-colors"
+        }
         data-testid="open-3d-viewer"
       >
         {strings.view3d}
@@ -88,7 +96,14 @@ export default function ModelViewer3D({
   }
 
   return (
-    <div dir={isFrench(currentLocale) ? "ltr" : "rtl"}>
+    <div
+      dir={isFrench(currentLocale) ? "ltr" : "rtl"}
+      className={
+        compact
+          ? "absolute inset-0 z-20 overflow-y-auto bg-[#121216] p-3"
+          : undefined
+      }
+    >
       {/* The host stays empty in React: model-viewer is appended imperatively,
           so React must never own children inside it (removeChild error). */}
       <div className="relative">

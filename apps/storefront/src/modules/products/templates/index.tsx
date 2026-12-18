@@ -37,7 +37,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = async ({
           <ProductInfo product={product} />
           <ProductTabs product={product} locale={locale} />
         </div>
-        <div className="block w-full relative">
+        <div className="block w-full min-w-0 flex-1 relative">
           {/* Gallery includes video + 3D as extra slides (lazy on click) */}
           <VariantImageGallery product={product} currentLocale={locale} />
         </div>
