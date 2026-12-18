@@ -63,7 +63,7 @@ export default function ModelViewer3D({
       el.style.width = "100%"
       el.style.height = "480px"
       el.style.background =
-        "linear-gradient(180deg,#0b1e3a 0%,#123 60%,#f5f0e8 130%)"
+        "radial-gradient(circle at 50% 40%, #1c1c1c 0%, #0a0a0a 70%)"
       el.style.borderRadius = "16px"
       viewerRef.current = el as HTMLElement & { variantName?: string }
       hostRef.current.replaceChildren(el)
@@ -79,7 +79,7 @@ export default function ModelViewer3D({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="w-full py-4 rounded-2xl bg-[#0b1e3a] text-white font-bold text-lg hover:bg-[#12305e] transition-colors"
+        className="w-full py-4 rounded-2xl bg-[#ccff00] text-black font-bold text-lg hover:bg-[#d9ff4d] shadow-[0_0_30px_rgba(204,255,0,0.35)] transition-colors"
         data-testid="open-3d-viewer"
       >
         {strings.view3d}
@@ -94,7 +94,7 @@ export default function ModelViewer3D({
       <div className="relative">
         <div ref={hostRef} data-testid="model-viewer-host" />
         {!ready && (
-          <div className="h-[480px] flex items-center justify-center rounded-2xl bg-[#0b1e3a] text-white">
+          <div className="h-[480px] flex items-center justify-center rounded-2xl bg-[#141414] text-white">
             {strings.loading3d}
           </div>
         )}
@@ -111,7 +111,7 @@ export default function ModelViewer3D({
               className={
                 "flex items-center gap-2 px-3 py-2 rounded-full border text-sm transition-colors " +
                 (variant === c.code
-                  ? "bg-[#0b1e3a] text-white border-[#0b1e3a]"
+                  ? "bg-[#141414] text-white border-[#0b1e3a]"
                   : "bg-white text-ui-fg-base border-ui-border-base hover:border-ui-fg-base")
               }
             >
