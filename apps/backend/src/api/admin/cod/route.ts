@@ -1,5 +1,5 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-import { Modules } from "@medusajs/framework/utils"
+import { Modules, ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { COD_ZONES, FREE_SHIPPING_THRESHOLD_MAD, LOYALTY, CONFIRMATION_STAGES } from "../../../lib/cod-config"
 
 /** COD admin API (like cod/Bagisto): pipeline, cash ledger, abandoned carts, product helpers. */
@@ -9,7 +9,17 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const productModule: any = req.scope.resolve(Modules.PRODUCT)
   const orders = await orderModule.listOrders({}, { take: 200, order: { created_at: "DESC" }, relations: ["shipping_address", "items", "summary"] }).catch(() => [])
   const carts = await cartModule.listCarts({}, { take: 100, order: { created_at: "DESC" }, relations: ["items"] }).catch(() => [])
-  const products = await productModule.listProducts({}, { take: 200, relations: ["images", "variants.prices"] }).catch(() => [])
+  const products = await productModule.listProducts({}, { take: 200, relations: ["images"] }).catch(() => [])
+  // Prices live in the pricing module link: fetch via query graph.
+  const priceByProduct: Record<string, number> = {}
+  try {
+    const query: any = req.scope.resolve(ContainerRegistrationKeys.QUERY)
+    const { data } = await query.graph({ entity: "product", fields: ["id", "variants.prices.amount", "variants.prices.currency_code"], pagination: { take: 200 } })
+    for (const prod of data || []) {
+      const amounts = (prod.variants || []).flatMap((v: any) => (v.prices || []).filter((x: any) => x.currency_code === "mad").map((x: any) => Number(x.amount)))
+      if (amounts.length) priceByProduct[prod.id] = Math.min(...amounts)
+    }
+  } catch { /* prices optional in admin */ }
 
   const stageCounts: Record<string, number> = Object.fromEntries(CONFIRMATION_STAGES.map(s => [s, 0]))
   let deliveredTotal = 0, deliveredShipping = 0, commissionTotal = 0, pendingCash = 0
@@ -31,8 +41,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const productRows = products.map((p: any) => {
     const commission = Number(p.metadata?.commission_mad || p.metadata?.commission || 0)
     if (p.status === "published") commissionTotal += 0 // per-sale, shown per product
-    const prices = (p.variants||[]).flatMap((v:any)=>(v.prices||[]).filter((x:any)=>x.currency_code==="mad").map((x:any)=>Number(x.amount)))
-    const price = prices.length ? Math.min(...prices) : null
+    const price = priceByProduct[p.id] ?? null
     const cost = p.metadata?.cost_mad != null ? Number(p.metadata.cost_mad) : null
     return { id: p.id, title: p.title, status: p.status, photos: p.images?.length || 0, price_mad: price,
       margin_mad: price != null && cost != null ? price - cost : (commission || null),
