@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#795548"/>
+      <stop offset="1" stop-color="#FFCC80"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3">
+    <path d="M400 90 L650 340 L400 590 L150 340 Z"/>
+    <path d="M400 180 L560 340 L400 500 L240 340 Z"/>
+    <circle cx="400" cy="340" r="150"/>
+    <path d="M90 850 Q400 700 710 850" />
+    <path d="M90 920 Q400 770 710 920" />
+  </g>
+  <text x="400" y="430" font-size="230" text-anchor="middle">🪑</text>
+  <text x="400" y="760" font-family="sans-serif" font-size="44" font-weight="700" fill="#ffffff" text-anchor="middle">Moroccan 3D Store</text>
+</svg>

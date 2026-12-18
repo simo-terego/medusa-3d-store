@@ -201,6 +201,8 @@ export default async function seedMoroccanProducts({ container }: ExecArgs) {
           title: p.ar.title,
           handle: p.handle,
           description: p.ar.description,
+          thumbnail: `/products/${p.handle}.svg`,
+          images: [{ url: `/products/${p.handle}.svg` }],
           category_ids: [categoryId(p.category)],
           collection_id: collection.id,
           weight: 400,
@@ -230,24 +232,30 @@ export default async function seedMoroccanProducts({ container }: ExecArgs) {
   // Assign every catalogue product to the collection (homepage rail).
   const { data: allProducts } = await query.graph({
     entity: "product",
-    fields: ["id", "handle", "collection_id"],
+    fields: ["id", "handle", "collection_id", "thumbnail"],
   })
   const catalogue = allProducts.filter((p: any) =>
     PRODUCTS.some((def) => def.handle === p.handle)
   )
-  const unassigned = catalogue.filter(
-    (p: any) => p.collection_id !== collection.id
+  const needsUpdate = catalogue.filter(
+    (p: any) =>
+      p.collection_id !== collection.id ||
+      p.thumbnail !== `/products/${p.handle}.svg`
   )
-  if (unassigned.length) {
+  if (needsUpdate.length) {
     await updateProductsWorkflow(container).run({
       input: {
-        products: unassigned.map((p: any) => ({
+        products: needsUpdate.map((p: any) => ({
           id: p.id,
           collection_id: collection.id,
+          thumbnail: `/products/${p.handle}.svg`,
+          images: [{ url: `/products/${p.handle}.svg` }],
         })),
       } as any,
     })
-    logger.info(`Assigned ${unassigned.length} product(s) to the collection`)
+    logger.info(
+      `Updated ${needsUpdate.length} product(s): collection + thumbnail`
+    )
   }
 
   // Inventory for variants that have none yet.

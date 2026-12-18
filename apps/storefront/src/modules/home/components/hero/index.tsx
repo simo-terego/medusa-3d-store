@@ -1,15 +1,17 @@
 import { getLocale } from "@lib/data/locale-actions"
 import { t } from "@lib/i18n"
-import { Button, Heading } from "@modules/common/components/ui"
+import { Button, Heading, Text } from "@modules/common/components/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import ModelViewer3D from "@modules/products/components/model-viewer-3d"
 
 const Hero = async () => {
-  const strings = t(await getLocale())
+  const locale = await getLocale()
+  const strings = t(locale)
 
   return (
-    <div className="h-[75vh] w-full border-b border-ui-border-base relative bg-ui-bg-subtle">
-      <div className="absolute inset-0 z-10 flex flex-col justify-center items-center text-center small:p-32 gap-6 px-6">
-        <span>
+    <div className="w-full border-b border-ui-border-base relative bg-ui-bg-subtle">
+      <div className="content-container grid small:grid-cols-2 gap-10 items-center py-16 small:py-24">
+        <div className="flex flex-col gap-6">
           <Heading
             level="h1"
             className="text-3xl leading-10 text-ui-fg-base font-normal"
@@ -22,10 +24,34 @@ const Hero = async () => {
           >
             {strings.heroSubtitle}
           </Heading>
-        </span>
-        <LocalizedClientLink href="/store">
-          <Button variant="secondary">{strings.shopNow}</Button>
-        </LocalizedClientLink>
+          <div>
+            <LocalizedClientLink href="/store">
+              <Button variant="secondary">{strings.shopNow}</Button>
+            </LocalizedClientLink>
+          </div>
+        </div>
+
+        <div className="rounded-3xl border border-ui-border-base bg-white p-6 shadow-sm flex flex-col gap-4">
+          <div>
+            <Heading level="h2" className="text-2xl text-ui-fg-base">
+              {strings.hero3dTitle}
+            </Heading>
+            <Text className="text-ui-fg-subtle mt-2">
+              {strings.hero3dText}
+            </Text>
+          </div>
+          <ModelViewer3D
+            src="/models/DamagedHelmet.glb"
+            alt={strings.hero3dTitle}
+            currentLocale={locale}
+          />
+          <LocalizedClientLink
+            href="/products/tagine-3d"
+            className="text-ui-fg-interactive hover:underline text-small-regular"
+          >
+            {strings.viewProduct}
+          </LocalizedClientLink>
+        </div>
       </div>
     </div>
   )
