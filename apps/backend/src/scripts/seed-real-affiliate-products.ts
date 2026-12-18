@@ -95,7 +95,7 @@ const PRODUCTS: Def[] = [
     source: "https://affipartner.com/fr/businesses/",
     sizes: ["S", "M", "L", "XL"], colors: ["أسود", "أبيض", "أزرق"],
     sizeOption: "المقاس", thumbnail: "/products/broxe-polo.webp",
-    images: ["/products/broxe-polo.webp"],
+    images: ["/products/broxe-polo-1.webp", "/products/broxe-polo-2.webp", "/products/broxe-polo-3.webp", "/products/broxe-polo-4.webp", "/products/broxe-polo-5.webp"],
     ar: { title: "بولو بريميوم BROXE", description: "بولو رجالي بريميوم مصنوع في الدار البيضاء. الدفع عند الاستلام." },
     fr: { title: "Polo premium BROXE", description: "Polo homme premium fabriqué à Casablanca. Paiement à la livraison." } },
   { handle: "broxe-survetement", category: "حوايج", price: 399, cost: "90-200",
@@ -103,7 +103,7 @@ const PRODUCTS: Def[] = [
     source: "https://affipartner.com/fr/businesses/",
     sizes: ["S", "M", "L", "XL"], colors: ["أسود", "بيج", "أزرق"],
     sizeOption: "المقاس", thumbnail: "/products/broxe-survetement.webp",
-    images: ["/products/broxe-survetement.webp"],
+    images: ["/products/broxe-survet-1.webp", "/products/broxe-survet-2.webp", "/products/broxe-survet-3.webp", "/products/broxe-survet-4.webp", "/products/broxe-survet-5.webp"],
     ar: { title: "سيرفيت بريميوم BROXE", description: "سيرفيت رجالي بريميوم مصنوع في الدار البيضاء، راحة وستايل. الدفع عند الاستلام." },
     fr: { title: "Survêtement premium BROXE", description: "Survêtement homme premium fabriqué à Casablanca. Paiement à la livraison." } },
   { handle: "ktof-ensemble-femme", category: "ملابس نسائية", price: 199, cost: "75",
@@ -157,7 +157,7 @@ const PRODUCTS: Def[] = [
     sizes: ["S", "M", "L", "XL"], colors: ["أخضر", "رمادي", "أسود"],
     sizeOption: "المقاس", colorOption: "لون الملابس",
     thumbnail: "/products/codoutfit-hoodie-menthe.webp",
-    images: ["/products/codoutfit-hoodie-menthe.webp", "/products/codoutfit-hoodie-noir.webp"],
+    images: ["/products/codoutfit-hoodie-menthe.webp", "/products/codoutfit-hoodie-menthe-face.webp", "/products/codoutfit-hoodie-menthe-dos.webp", "/products/codoutfit-hoodie-noir.webp", "/products/codoutfit-hoodie-noir-face.webp", "/products/codoutfit-hoodie-noir-dos.webp", "/products/codoutfit-hoodie-gris.webp", "/products/codoutfit-hoodie-gris-dos.webp"],
     ar: { title: "باك 3 هوديات Essentials", description: "3 هوديات أوفرسايز: أخضر نعناعي، رمادي وأسود. الدفع عند الاستلام." },
     fr: { title: "Pack 3 hoodies Essentials", description: "3 hoodies oversize : vert menthe, gris et noir. Paiement à la livraison." } },
   { handle: "codoutfit-veste-stwd", category: "حوايج", price: 299, cost: "a-confirmer",
@@ -231,7 +231,7 @@ const PRODUCTS: Def[] = [
     source: "https://www.codclub.ma/p/505eaa03aa",
     sizes: ["قياس واحد"], colors: ["ذهبي وفضي"],
     sizeOption: "النوع", colorOption: "لون الساعة",
-    thumbnail: "/products/watch-gold-silver.png", images: ["/products/watch-gold-silver.png"],
+    thumbnail: "/products/watch-gold-silver.png", images: ["/products/watch-gold-silver.png", "/products/watch-gold-silver-2.jpg", "/products/watch-gold-silver-3.jpg", "/products/watch-gold-silver-4.jpg", "/products/watch-gold-silver-5.jpg"],
     ar: { title: "ساعة رجالية ذهبي وفضي", description: "ساعة رجالية أنيقة باللونين الذهبي والفضي، كتكمل أي لبسة. الدفع عند الاستلام والتوصيل لجميع المدن." },
     fr: { title: "Montre homme dorée et argentée", description: "Montre homme élégante dorée et argentée. Paiement à la livraison, partout au Maroc." } },
 ]
@@ -381,13 +381,13 @@ export default async function seedRealAffiliateProducts({ container }: ExecArgs)
   }
 
   const { data: allProducts } = await query.graph({
-    entity: "product", fields: ["id", "handle", "collection_id", "thumbnail", "status"],
+    entity: "product", fields: ["id", "handle", "collection_id", "thumbnail", "status", "images.url"],
   })
   const toSync = PRODUCTS.map((def) => {
     const existing = allProducts.find((p: any) => p.handle === def.handle)
     if (!existing) return null
     const wantedStatus = NO_PHOTO_HANDLES.includes(def.handle) ? "draft" : "published"
-    if (existing.thumbnail === def.thumbnail && existing.status === wantedStatus) return null
+    if (existing.thumbnail === def.thumbnail && existing.status === wantedStatus && (existing.images?.length ?? 0) === def.images.length) return null
     return {
       id: existing.id,
       thumbnail: def.thumbnail,
