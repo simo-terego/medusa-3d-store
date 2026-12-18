@@ -44,6 +44,7 @@ const CATEGORIES: Record<string, string> = {
   "حوايج": "Vêtements",
   "ملابس نسائية": "Mode femme",
   "منتجات رابحة": "Produits gagnants",
+  "ساعات": "Montres",
 }
 
 type Def = {
@@ -225,6 +226,14 @@ const PRODUCTS: Def[] = [
     thumbnail: "/products/tg-wireless-vacuum.jpg", images: ["/products/tg-wireless-vacuum.jpg"],
     ar: { title: "مكنسة لاسلكية صغيرة", description: "مكنسة لاسلكية خفيفة للسيارة والدار، بلا خيوط وبلا تعب. الدفع عند الاستلام." },
     fr: { title: "Mini aspirateur sans fil", description: "Aspirateur sans fil léger pour la voiture et la maison. Paiement à la livraison." } },
+  { handle: "watch-gold-silver", category: "ساعات", price: 215, cost: "a-confirmer",
+    supplier: "COD Club (affiliate COD Maroc)",
+    source: "https://www.codclub.ma/p/505eaa03aa",
+    sizes: ["قياس واحد"], colors: ["ذهبي وفضي"],
+    sizeOption: "النوع", colorOption: "اللون",
+    thumbnail: "/products/watch-gold-silver.png", images: ["/products/watch-gold-silver.png"],
+    ar: { title: "ساعة رجالية ذهبي وفضي", description: "ساعة رجالية أنيقة باللونين الذهبي والفضي، كتكمل أي لبسة. الدفع عند الاستلام والتوصيل لجميع المدن." },
+    fr: { title: "Montre homme dorée et argentée", description: "Montre homme élégante dorée et argentée. Paiement à la livraison, partout au Maroc." } },
 ]
 
 export default async function seedRealAffiliateProducts({ container }: ExecArgs) {
