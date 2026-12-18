@@ -5,7 +5,6 @@ import { useIntersection } from "@lib/hooks/use-in-view"
 import { notifyCartUpdated } from "@lib/util/cart-events"
 import { isVariantInStock } from "@lib/util/inventory"
 import { HttpTypes } from "@medusajs/types"
-import { Button } from "@modules/common/components/ui"
 import Divider from "@modules/common/components/divider"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
 import { isEqual } from "lodash"
@@ -50,6 +49,8 @@ export default function ProductActions({
   )
   const [isUrlVariantApplied, setIsUrlVariantApplied] = useState(false)
   const [isAdding, setIsAdding] = useState(false)
+  const [isBuying, setIsBuying] = useState(false)
+  const [added, setAdded] = useState(false)
   const countryCode = useParams().countryCode as string
 
   const selectedVariant = useMemo(() => {
@@ -120,18 +121,42 @@ export default function ProductActions({
 
   // add the selected variant to the cart
   const handleAddToCart = async () => {
-    if (!selectedVariant?.id) return null
+    if (!selectedVariant?.id) return false
 
     setIsAdding(true)
+    try {
+      await addToCart({
+        variantId: selectedVariant.id,
+        quantity: 1,
+        countryCode,
+      })
+      notifyCartUpdated()
+      setAdded(true)
+      setTimeout(() => setAdded(false), 2000)
+      return true
+    } catch {
+      return false
+    } finally {
+      setIsAdding(false)
+    }
+  }
 
-    await addToCart({
-      variantId: selectedVariant.id,
-      quantity: 1,
-      countryCode,
-    })
-    notifyCartUpdated()
-
-    setIsAdding(false)
+  // Buy now: add the selected variant, then straight to the
+  // one-step COD checkout form.
+  const handleBuyNow = async () => {
+    if (!selectedVariant?.id) return
+    setIsBuying(true)
+    try {
+      await addToCart({
+        variantId: selectedVariant.id,
+        quantity: 1,
+        countryCode,
+      })
+      notifyCartUpdated()
+      router.push(`/${countryCode}/checkout`)
+    } catch {
+      setIsBuying(false)
+    }
   }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -194,26 +219,53 @@ export default function ProductActions({
             </p>
           )}
 
-          <Button
-            type="submit"
-            disabled={
-              !inStock ||
-              !selectedVariant ||
-              !!disabled ||
-              isAdding ||
-              !isValidVariant
-            }
-            variant="primary"
-            className="w-full h-10"
-            isLoading={isAdding}
-            data-testid="add-product-button"
-          >
-            {!selectedVariant
-              ? strings.selectVariant
-              : !inStock || !isValidVariant
-              ? strings.outOfStock
-              : strings.addToCart}
-          </Button>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="submit"
+              disabled={
+                !inStock ||
+                !selectedVariant ||
+                !!disabled ||
+                isAdding ||
+                isBuying ||
+                !isValidVariant
+              }
+              className="w-full h-11 px-2 rounded-md text-sm font-semibold border border-[#ccff00] text-[#ccff00] bg-transparent hover:bg-[#ccff00]/10 transition disabled:opacity-40 disabled:cursor-not-allowed"
+              data-testid="add-product-button"
+            >
+              {!selectedVariant
+                ? strings.selectVariant
+                : !inStock || !isValidVariant
+                ? strings.outOfStock
+                : isAdding
+                ? "…"
+                : added
+                ? strings.addedToCart
+                : strings.addToCart}
+            </button>
+            <button
+              type="button"
+              onClick={handleBuyNow}
+              disabled={
+                !inStock ||
+                !selectedVariant ||
+                !!disabled ||
+                isAdding ||
+                isBuying ||
+                !isValidVariant
+              }
+              className="w-full h-11 px-2 rounded-md text-sm font-semibold bg-[#ccff00] text-[#121216] hover:brightness-110 transition disabled:opacity-40 disabled:cursor-not-allowed"
+              data-testid="buy-now-button"
+            >
+              {!selectedVariant
+                ? strings.selectVariant
+                : !inStock || !isValidVariant
+                ? strings.outOfStock
+                : isBuying
+                ? "…"
+                : strings.buyNow}
+            </button>
+          </div>
         </form>
         <MobileActions
           product={product}
@@ -222,7 +274,10 @@ export default function ProductActions({
           updateOptions={setOptionValue}
           inStock={inStock}
           handleAddToCart={handleAddToCart}
+          handleBuyNow={handleBuyNow}
           isAdding={isAdding}
+          isBuying={isBuying}
+          added={added}
           show={!inView}
           optionsDisabled={!!disabled || isAdding}
           currentLocale={currentLocale}

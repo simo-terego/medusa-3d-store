@@ -19,7 +19,10 @@ type MobileActionsProps = {
   updateOptions: (title: string, value: string) => void
   inStock?: boolean
   handleAddToCart: () => void
+  handleBuyNow: () => void
   isAdding?: boolean
+  isBuying?: boolean
+  added?: boolean
   show: boolean
   optionsDisabled: boolean
   currentLocale?: string | null
@@ -32,7 +35,10 @@ const MobileActions: React.FC<MobileActionsProps> = ({
   updateOptions,
   inStock,
   handleAddToCart,
+  handleBuyNow,
   isAdding,
+  isBuying,
+  added,
   show,
   optionsDisabled,
   currentLocale,
@@ -102,10 +108,8 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 <div></div>
               )}
             </div>
-            <div className={clx("grid grid-cols-2 w-full gap-x-4", {
-              "!grid-cols-1": isSimple
-            })}>
-              {!isSimple && <Button
+            {!isSimple && (
+              <Button
                 type="button"
                 onClick={open}
                 variant="secondary"
@@ -115,26 +119,46 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 <div className="flex items-center justify-between w-full">
                   <span>
                     {variant
-                      ? Object.values(options).join(" / ")
+                      ? Object.values(options).join(" / ")
                       : strings.selectOptions}
                   </span>
                   <ChevronDown />
                 </div>
-              </Button>}
-              <Button
+              </Button>
+            )}
+            <div className="grid grid-cols-2 w-full gap-2">
+              <button
                 type="button"
                 onClick={handleAddToCart}
-                disabled={!inStock || !variant}
-                className="w-full"
-                isLoading={isAdding}
+                disabled={!inStock || !variant || isAdding || isBuying}
+                className="w-full h-11 px-2 rounded-md text-sm font-semibold border border-[#ccff00] text-[#ccff00] bg-transparent disabled:opacity-40"
                 data-testid="mobile-cart-button"
               >
                 {!variant
                   ? strings.selectVariant
                   : !inStock
                   ? strings.outOfStock
+                  : isAdding
+                  ? "…"
+                  : added
+                  ? strings.addedToCart
                   : strings.addToCart}
-              </Button>
+              </button>
+              <button
+                type="button"
+                onClick={handleBuyNow}
+                disabled={!inStock || !variant || isAdding || isBuying}
+                className="w-full h-11 px-2 rounded-md text-sm font-semibold bg-[#ccff00] text-[#121216] disabled:opacity-40"
+                data-testid="mobile-buy-now-button"
+              >
+                {!variant
+                  ? strings.selectVariant
+                  : !inStock
+                  ? strings.outOfStock
+                  : isBuying
+                  ? "…"
+                  : strings.buyNow}
+              </button>
             </div>
           </div>
         </Transition>
