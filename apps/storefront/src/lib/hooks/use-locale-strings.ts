@@ -12,3 +12,13 @@ export const useLocaleStrings = (): Strings => {
   }, [])
   return strings
 }
+
+export const useStoreLocale = (): "ar" | "fr" | "en" => {
+  const [locale, setLocale] = useState<"ar" | "fr" | "en">("ar")
+  useEffect(() => {
+    const match = document.cookie.match(/(?:^|;\s*)_medusa_locale=([^;]+)/)
+    const v = normalizeLocale(match ? decodeURIComponent(match[1]) : null)
+    setLocale(v === "fr-FR" ? "fr" : v === "en-US" ? "en" : "ar")
+  }, [])
+  return locale
+}

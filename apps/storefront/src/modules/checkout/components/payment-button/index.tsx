@@ -8,6 +8,7 @@ import { useElements, useStripe } from "@stripe/react-stripe-js"
 import { useParams } from "next/navigation"
 import React, { useState } from "react"
 import ErrorMessage from "../error-message"
+import { useLocaleStrings } from "@lib/hooks/use-locale-strings"
 import { getPaymentErrorMessage } from "@lib/util/payment-error"
 import AdyenPaymentButton from "./adyen-payment-button"
 
@@ -20,6 +21,7 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
   cart,
   "data-testid": dataTestId,
 }) => {
+  const strings = useLocaleStrings()
   const notReady =
     !cart ||
     !cart.shipping_address ||
@@ -51,7 +53,7 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
         <ManualTestPaymentButton notReady={notReady} data-testid={dataTestId} />
       )
     default:
-      return <Button disabled>ختار طريقة الدفع</Button>
+      return <Button disabled>{strings.selectPayment}</Button>
   }
 }
 
@@ -64,6 +66,7 @@ const StripePaymentButton = ({
   notReady: boolean
   "data-testid"?: string
 }) => {
+  const strings = useLocaleStrings()
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
@@ -160,7 +163,7 @@ const StripePaymentButton = ({
         isLoading={submitting}
         data-testid={dataTestId}
       >
-        أكّد الطلب — الدفع عند الاستلام
+        {strings.placeOrder}
       </Button>
       <ErrorMessage
         error={errorMessage}
@@ -171,6 +174,7 @@ const StripePaymentButton = ({
 }
 
 const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
+  const strings = useLocaleStrings()
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
@@ -199,7 +203,7 @@ const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
         size="large"
         data-testid="submit-order-button"
       >
-        أكّد الطلب — الدفع عند الاستلام
+        {strings.placeOrder}
       </Button>
       <ErrorMessage
         error={errorMessage}

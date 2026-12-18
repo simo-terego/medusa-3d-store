@@ -11,6 +11,8 @@ import MedusaRadio from "@modules/common/components/radio"
 import { Button, clx, Heading, Text } from "@modules/common/components/ui"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
+import { COD_ZONES, FREE_SHIPPING_THRESHOLD_MAD } from "@lib/cod"
+import { useLocaleStrings, useStoreLocale } from "@lib/hooks/use-locale-strings"
 
 const PICKUP_OPTION_ON = "__PICKUP_ON"
 const PICKUP_OPTION_OFF = "__PICKUP_OFF"
@@ -46,6 +48,22 @@ function formatAddress(address: HttpTypes.StoreCartAddress) {
   return ret
 }
 
+
+/** Translated zone label; falls back to amount/code so labels are never blank. */
+function shippingOptionLabel(
+  option: HttpTypes.StoreCartShippingOption,
+  locale: "ar" | "fr" | "en",
+  strings: ReturnType<typeof useLocaleStrings>
+) {
+  const raw = `${option.name ?? ""} ${(option as { type?: { code?: string; label?: string } }).type?.code ?? ""} ${(option as { type?: { label?: string } }).type?.label ?? ""}`.toLowerCase()
+  const zone =
+    COD_ZONES.find((z) => raw.includes(z.code)) ||
+    COD_ZONES.find((z) => raw.includes(z.ar)) ||
+    COD_ZONES.find((z) => z.feeMad === option.amount)
+  if (zone) return `${strings.shipping} ${zone[locale]} — ${strings.cod}`
+  return option.name?.trim() || `${strings.shipping} — ${strings.cod}`
+}
+
 const Shipping: React.FC<ShippingProps> = ({
   cart,
   availableShippingMethods,
@@ -63,6 +81,8 @@ const Shipping: React.FC<ShippingProps> = ({
     cart.shipping_methods?.at(-1)?.shipping_option_id || null
   )
 
+  const strings = useLocaleStrings()
+  const locale = useStoreLocale()
   const searchParams = useSearchParams()
   const router = useRouter()
   const pathname = usePathname()
@@ -164,7 +184,7 @@ const Shipping: React.FC<ShippingProps> = ({
             }
           )}
         >
-          التوصيل
+          {strings.delivery}
           {!isOpen && (cart.shipping_methods?.length ?? 0) > 0 && (
             <CheckCircleSolid />
           )}
@@ -179,7 +199,7 @@ const Shipping: React.FC<ShippingProps> = ({
                 className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
                 data-testid="edit-delivery-button"
               >
-                Edit
+                {strings.edit}
               </button>
             </Text>
           )}
@@ -189,10 +209,10 @@ const Shipping: React.FC<ShippingProps> = ({
           <div className="grid">
             <div className="flex flex-col">
               <span className="font-medium txt-medium text-ui-fg-base">
-                Shipping method
+                {strings.shippingMethod}
               </span>
               <span className="mb-4 text-ui-fg-muted txt-medium">
-                How would you like you order delivered
+                {strings.howDelivered}
               </span>
             </div>
             <div data-testid="delivery-options-container">
@@ -214,7 +234,7 @@ const Shipping: React.FC<ShippingProps> = ({
                       value={PICKUP_OPTION_ON}
                       data-testid="delivery-option-radio"
                       className={clx(
-                        "flex items-center justify-between text-small-regular cursor-pointer py-4 border rounded-rounded px-8 mb-2 hover:shadow-borders-interactive-with-active",
+                        "flex items-center justify-between text-small-regular text-white bg-[#1c1c1c] cursor-pointer py-4 border border-[#2a2a2a] rounded-rounded px-8 mb-2 hover:border-[#ccff00]",
                         {
                           "border-ui-border-interactive":
                             showPickupOptions === PICKUP_OPTION_ON,
@@ -226,7 +246,7 @@ const Shipping: React.FC<ShippingProps> = ({
                           checked={showPickupOptions === PICKUP_OPTION_ON}
                         />
                         <span className="text-base-regular">
-                          Pick up your order
+                          {strings.pickupOrder}
                         </span>
                       </div>
                       <span className="justify-self-end text-ui-fg-base">
@@ -256,7 +276,7 @@ const Shipping: React.FC<ShippingProps> = ({
                         data-testid="delivery-option-radio"
                         disabled={isDisabled}
                         className={clx(
-                          "flex items-center justify-between text-small-regular cursor-pointer py-4 border rounded-rounded px-8 mb-2 hover:shadow-borders-interactive-with-active",
+                          "flex items-center justify-between text-small-regular text-white bg-[#1c1c1c] cursor-pointer py-4 border border-[#2a2a2a] rounded-rounded px-8 mb-2 hover:border-[#ccff00]",
                           {
                             "border-ui-border-interactive":
                               option.id === shippingMethodId,
@@ -269,12 +289,18 @@ const Shipping: React.FC<ShippingProps> = ({
                           <MedusaRadio
                             checked={option.id === shippingMethodId}
                           />
-                          <span className="text-base-regular">
-                            {option.name}
+                          <span className="text-base-regular text-white">
+                            {shippingOptionLabel(option, locale, strings)}
+                            <span className="block text-small-regular text-[#a3a3a3]">
+                              {strings.codDeliveryNote}
+                            </span>
                           </span>
                         </div>
-                        <span className="justify-self-end text-ui-fg-base">
-                          {option.price_type === "flat" ? (
+                        <span className="justify-self-end text-[#ccff00] font-semibold">
+                          {(cart.item_subtotal ?? cart.subtotal ?? 0) >=
+                          FREE_SHIPPING_THRESHOLD_MAD ? (
+                            strings.freeShipping
+                          ) : option.price_type === "flat" ? (
                             convertToLocale({
                               amount: option.amount!,
                               currency_code: cart?.currency_code,
@@ -302,10 +328,10 @@ const Shipping: React.FC<ShippingProps> = ({
             <div className="grid">
               <div className="flex flex-col">
                 <span className="font-medium txt-medium text-ui-fg-base">
-                  Store
+                  {strings.pickupStore}
                 </span>
                 <span className="mb-4 text-ui-fg-muted txt-medium">
-                  Choose a store near you
+                  {strings.chooseStore}
                 </span>
               </div>
               <div data-testid="delivery-options-container">
@@ -326,7 +352,7 @@ const Shipping: React.FC<ShippingProps> = ({
                           disabled={option.insufficient_inventory}
                           data-testid="delivery-option-radio"
                           className={clx(
-                            "flex items-center justify-between text-small-regular cursor-pointer py-4 border rounded-rounded px-8 mb-2 hover:shadow-borders-interactive-with-active",
+                            "flex items-center justify-between text-small-regular text-white bg-[#1c1c1c] cursor-pointer py-4 border border-[#2a2a2a] rounded-rounded px-8 mb-2 hover:border-[#ccff00]",
                             {
                               "border-ui-border-interactive":
                                 option.id === shippingMethodId,
@@ -335,7 +361,7 @@ const Shipping: React.FC<ShippingProps> = ({
                             }
                           )}
                         >
-                          <div className="flex items-start gap-x-4">
+                          <div className="flex items-start gap-x-4 text-white">
                             <MedusaRadio
                               checked={option.id === shippingMethodId}
                             />
@@ -379,7 +405,7 @@ const Shipping: React.FC<ShippingProps> = ({
               disabled={!cart.shipping_methods?.[0]}
               data-testid="submit-delivery-option-button"
             >
-              كمّل للدفع
+              {strings.continuePayment}
             </Button>
           </div>
         </>
@@ -389,7 +415,7 @@ const Shipping: React.FC<ShippingProps> = ({
             {cart && (cart.shipping_methods?.length ?? 0) > 0 && (
               <div className="flex flex-col w-1/3">
                 <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                  Method
+                  {strings.method}
                 </Text>
                 <Text className="txt-medium text-ui-fg-subtle">
                   {cart.shipping_methods!.at(-1)!.name}{" "}

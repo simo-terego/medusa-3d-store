@@ -112,7 +112,7 @@
 }
 
 /* Casa Jemla theme: black + volt neon + big 3D (Simo, 2026-12-18) */
-:root {
+:root, .light, .dark {
   --bg-base: #0a0a0a;
   --bg-subtle: #0a0a0a;
   --bg-subtle-hover: #141414;
@@ -163,3 +163,7 @@ input, select, textarea { background-color: #141414; color: #ffffff; border-colo
 input::placeholder, textarea::placeholder { color: #737373; }
 select option { background-color: #141414; color: #ffffff; }
 footer { background: #0a0a0a !important; border-color: #2a2a2a !important; }
+
+/* Checkout + order confirmation: never white (Simo screenshots 2026-12-18) */
+[data-testid="checkout-container"], [data-testid="order-complete-container"] { background: #0a0a0a; color: #ffffff; }
+[data-testid="checkout-container"] table, [data-testid="order-complete-container"] table { color: #ffffff; }

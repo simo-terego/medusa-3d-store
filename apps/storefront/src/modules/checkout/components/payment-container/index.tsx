@@ -5,6 +5,7 @@ import React, { useContext } from "react"
 import Radio from "@modules/common/components/radio"
 
 import { getPaymentInfo, isManual } from "@lib/constants"
+import { useLocaleStrings, useStoreLocale } from "@lib/hooks/use-locale-strings"
 import { getPaymentErrorMessage } from "@lib/util/payment-error"
 import SkeletonCardDetails from "@modules/skeletons/components/skeleton-card-details"
 import { PaymentElement } from "@stripe/react-stripe-js"
@@ -26,6 +27,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
 }) => {
   const isDevelopment = process.env.NODE_ENV === "development"
   const paymentInfo = getPaymentInfo(paymentProviderId)
+  const strings = useLocaleStrings()
 
   return (
     <RadioGroupOption
@@ -33,7 +35,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
       value={paymentProviderId}
       disabled={disabled}
       className={clx(
-        "flex flex-col gap-y-2 text-small-regular cursor-pointer py-4 border rounded-rounded px-8 mb-2 hover:shadow-borders-interactive-with-active",
+        "flex flex-col gap-y-2 text-small-regular text-white bg-[#1c1c1c] cursor-pointer py-4 border border-[#2a2a2a] rounded-rounded px-8 mb-2 hover:border-[#ccff00]",
         {
           "border-ui-border-interactive":
             selectedPaymentOptionId === paymentProviderId,
@@ -44,7 +46,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
         <div className="flex items-center gap-x-4">
           <Radio checked={selectedPaymentOptionId === paymentProviderId} />
           <Text className="text-base-regular">
-            {paymentInfo?.title || paymentProviderId}
+            {isManual(paymentProviderId) ? `${strings.cod} (COD)` : paymentInfo?.title || paymentProviderId}
           </Text>
           {isManual(paymentProviderId) && isDevelopment && (
             <PaymentTest className="hidden small:block" />
@@ -74,6 +76,7 @@ export const StripePaymentContainer = ({
   setError: (error: string | null) => void
   setPaymentComplete: (complete: boolean) => void
 }) => {
+  const strings = useLocaleStrings()
   const stripeReady = useContext(StripeContext)
 
   return (
@@ -86,7 +89,7 @@ export const StripePaymentContainer = ({
         (stripeReady ? (
           <div className="my-4 transition-all duration-150 ease-in-out">
             <Text className="txt-medium-plus text-ui-fg-base mb-1">
-              Enter your payment details:
+              {strings.enterPaymentDetails}:
             </Text>
             <PaymentElement
               options={{ layout: "accordion" }}

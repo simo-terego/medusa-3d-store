@@ -2,6 +2,7 @@ import { HttpTypes } from "@medusajs/types"
 import Input from "@modules/common/components/input"
 import React, { useState } from "react"
 import { COD_ZONES } from "@lib/cod"
+import { useLocaleStrings, useStoreLocale } from "@lib/hooks/use-locale-strings"
 
 /**
  * Short Morocco COD checkout form: name, phone, city, address/quartier,
@@ -47,6 +48,8 @@ const ShippingAddress = ({
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => setFormData({ ...formData, [e.target.name]: e.target.value })
 
+  const strings = useLocaleStrings()
+  const locale = useStoreLocale()
   const zone = COD_ZONES.find(
     (z) => z.code === CITIES.find((c) => c.city === formData["shipping_address.city"])?.zone
   )
@@ -56,7 +59,7 @@ const ShippingAddress = ({
       <input type="hidden" name="shipping_address.country_code" value="ma" />
       <input type="hidden" name="same_as_billing" value="on" />
       <Input
-        label="الاسم الكامل"
+        label={strings.fullName}
         name="shipping_address.first_name"
         autoComplete="name"
         value={formData["shipping_address.first_name"]}
@@ -65,19 +68,19 @@ const ShippingAddress = ({
         data-testid="shipping-first-name-input"
       />
       <Input
-        label="رقم الهاتف (واتساب) — 06 أو 07"
+        label={strings.phoneWhatsapp}
         name="shipping_address.phone"
         autoComplete="tel"
         inputMode="tel"
         pattern="(\+212|00212|0)[67][0-9]{8}"
-        title="دخل رقم هاتف مغربي صحيح: 06 أو 07 + 8 أرقام"
+        title={strings.phoneTitle}
         value={formData["shipping_address.phone"]}
         onChange={handleChange}
         required
         data-testid="shipping-phone-input"
       />
       <label className="flex flex-col gap-y-2 text-small-regular">
-        المدينة
+        {strings.city}
         <select
           name="shipping_address.city"
           value={formData["shipping_address.city"]}
@@ -88,20 +91,20 @@ const ShippingAddress = ({
         >
           {CITIES.map((c) => (
             <option key={c.city} value={c.city}>
-              {c.city} — توصيل{" "}
-              {COD_ZONES.find((z) => z.code === c.zone)?.feeMad} درهم
+              {c.city} — {strings.shipping}{" "}
+              {COD_ZONES.find((z) => z.code === c.zone)?.feeMad} {locale === "ar" ? "درهم" : "DH"}
             </option>
           ))}
         </select>
         {zone && (
           <span className="text-ui-fg-subtle">
-            التوصيل: {zone.feeMad} درهم · الدفع عند الاستلام · غادي نتصلو بيك
-            للتأكيد قبل الإرسال
+            {strings.shipping}: {zone.feeMad}{" "}
+            {locale === "ar" ? "درهم" : "DH"} · {strings.codDeliveryNote}
           </span>
         )}
       </label>
       <Input
-        label="العنوان / الحي"
+        label={strings.addressQuartier}
         name="shipping_address.address_1"
         autoComplete="address-line1"
         value={formData["shipping_address.address_1"]}
@@ -110,14 +113,14 @@ const ShippingAddress = ({
         data-testid="shipping-address-input"
       />
       <Input
-        label="ملاحظة (اختياري)"
+        label={strings.noteOptional}
         name="note"
         value={formData.note}
         onChange={handleChange}
         data-testid="shipping-note-input"
       />
       <Input
-        label="الإيميل (اختياري)"
+        label={strings.emailOptional}
         name="email"
         type="email"
         autoComplete="email"
