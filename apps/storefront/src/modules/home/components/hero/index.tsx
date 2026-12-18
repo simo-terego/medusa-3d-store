@@ -12,11 +12,10 @@ const Hero = async () => {
     <div className="w-full border-b border-ui-border-base relative bg-[#121216]">
       <div className="content-container grid small:grid-cols-2 gap-10 items-center py-16 small:py-24">
         <div className="flex flex-col gap-6">
-          <Heading
-            level="h1"
-            className="text-3xl leading-10 text-ui-fg-base font-normal"
-          >
-            {strings.heroTitle}
+          <span className="w-fit rounded-full border border-[#ccff00]/50 bg-[#ccff00]/10 px-4 py-1 text-sm font-bold text-[#ccff00]">{strings.heroBadge}</span>
+          <Heading level="h1" className="text-5xl small:text-6xl leading-tight font-black text-[#f2f2f2]">
+            {strings.heroTitle2}
+            <span className="block text-[#ccff00]">{strings.heroTitle}</span>
           </Heading>
           <Heading
             level="h2"
@@ -25,9 +24,14 @@ const Hero = async () => {
             {strings.heroSubtitle}
           </Heading>
           <div>
-            <LocalizedClientLink href="/store">
-              <Button variant="secondary">{strings.shopNow}</Button>
-            </LocalizedClientLink>
+            <div className="flex flex-wrap gap-3">
+              <LocalizedClientLink href="/store">
+                <Button variant="primary">{strings.shopNow}</Button>
+              </LocalizedClientLink>
+              <LocalizedClientLink href="/products/moul-sbardila-baskets">
+                <Button variant="secondary">👟 {strings.heroCta3d}</Button>
+              </LocalizedClientLink>
+            </div>
           </div>
         </div>
 

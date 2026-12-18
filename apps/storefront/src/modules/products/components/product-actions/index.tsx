@@ -269,6 +269,15 @@ export default function ProductActions({
             </button>
           </div>
         </form>
+        <div className="rounded-2xl border border-[#30303a] bg-[#1a1a20] p-4 flex flex-col gap-2 text-sm">
+          <div className="flex items-center gap-2 text-[#f2f2f2] font-bold"><span>🚚</span>{strings.deliveryEst}</div>
+          <div className="text-[#a7a7b3]">📞 {strings.orderToday}</div>
+          <div className="text-[#a7a7b3]">💵 {strings.trustCod} · {strings.trustFree}</div>
+          <details className="group">
+            <summary className="cursor-pointer font-bold text-[#ccff00] list-none">📏 {strings.sizeGuide}</summary>
+            <p className="text-[#a7a7b3] mt-1">{strings.sizeGuideText}</p>
+          </details>
+        </div>
         <MobileActions
           product={product}
           variant={selectedVariant}
