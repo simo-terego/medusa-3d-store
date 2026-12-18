@@ -2,186 +2,269 @@ import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { Container, Heading, Text, Badge, Button, Input } from "@medusajs/ui"
 import { useEffect, useMemo, useState } from "react"
 
-const STAGE_AR: Record<string, string> = {
-  new: "جديد", calling: "كنعيطو", confirmed: "تأكد", ready_to_ship: "جاهز",
-  dispatched: "تصيفط", delivered: "توصل", returned: "رجع", cancelled: "تلغى",
+type Lang = "ar" | "fr" | "en"
+const STAGES = ["new","calling","confirmed","ready_to_ship","dispatched","delivered","returned","cancelled"]
+const STAGE: Record<Lang, Record<string,string>> = {
+  ar: { new:"جديد", calling:"كنعيطو", confirmed:"تأكد", ready_to_ship:"جاهز", dispatched:"تصيفط", delivered:"توصل", returned:"رجع", cancelled:"تلغى" },
+  fr: { new:"Nouveau", calling:"Appels", confirmed:"Confirmé", ready_to_ship:"Prêt", dispatched:"Expédié", delivered:"Livré", returned:"Retour", cancelled:"Annulé" },
+  en: { new:"New", calling:"Calling", confirmed:"Confirmed", ready_to_ship:"Ready", dispatched:"Dispatched", delivered:"Delivered", returned:"Returned", cancelled:"Cancelled" },
 }
-const STAGE_COLOR: Record<string, string> = {
-  new: "#38bdf8", calling: "#facc15", confirmed: "#a3e635", ready_to_ship: "#34d399",
-  dispatched: "#818cf8", delivered: "#22c55e", returned: "#fb923c", cancelled: "#f87171",
+const COLOR: Record<string,string> = { new:"#38bdf8", calling:"#facc15", confirmed:"#a3e635", ready_to_ship:"#34d399", dispatched:"#818cf8", delivered:"#22c55e", returned:"#fb923c", cancelled:"#f87171" }
+const T: Record<Lang, any> = {
+  ar: { title:"COD — الطلبات والفلوس", sub:"أكّد بالتيليفون، صيفط، واجمع الفلوس عند التوصيل. كلشي في بلاصة وحدة.", refresh:"تحديث", loading:"كنحمّل لوحة COD…", error:"وقع مشكل", retry:"عاود المحاولة", all:"الكل", orders:"الطلبات", search:"قلّب بالاسم، التيليفون، المدينة ولا رقم الطلب…", customer:"زبون", phoneRisk:"خطر الهاتف", shipping:"توصيل", called:"عيّطت", call:"اتصال", whatsapp:"واتساب", none:"حتى طلب ما كاين بهاد الفلتر.", kToday:"طلبات اليوم", kTodayH:"طلب جديد دخل اليوم", kConf:"تأكدو", kConfH:"جاهزين ولا في الطريق", kDel:"توصلو وتخلصو", kCash:"فلوس في الطريق", kCashH:"غادي تجمع عند التوصيل", kNet:"الصافي بعد التوصيل",
+    analytics:"التحليلات — آخر 14 يوم", sales:"المبيعات", confRate:"نسبة التأكيد", delRate:"نسبة التوصيل", retRate:"نسبة الإرجاع", canRate:"نسبة الإلغاء", aov:"متوسط الطلب", topProducts:"أكثر المنتجات مبيعاً", topCities:"أكثر المدن طلباً",
+    customers:"الزبناء", custOrders:"طلب", custDelivered:"توصل", spent:"خلّص", returns:"الإرجاعات", noReturns:"حتى إرجاع ما كاين 🎉",
+    products:"المنتجات — الربح والصور", published:"منشور", draft:"مسودة", photos:"صور", needPhotos:"خاص بزاف ديال الصور", price:"ثمن", cost:"كلفة", margin:"هامش", commission:"عمولة", stock:"ستوك", lowStock:"تنبيه ستوك قليل",
+    abandoned:"سلال متروكة", visitor:"زائر", product:"منتج", noAbandoned:"حتى سلة متروكة ما كاينة.", settings:"إعدادات COD", freeOver:"توصيل مجاني فوق", loyalty:"الولاء: نقطة لكل", loyalty2:"نقطة = 10 د.م.",
+    bulk:"إجراءات جماعية", selected:"مختار", applyStage:"طبّق المرحلة", exportCsv:"تصدير CSV", printLabel:"اطبع ملصق", note:"ملاحظة", addNote:"زيد ملاحظة للطلب",
+    tasks:"مهام اليوم", addTask:"زيد مهمة…", add:"زيد", templates:"قوالب واتساب", tplConfirm:"تأكيد", tplShipped:"تصيفط", tplDelivered:"توصل",
+    msgConfirm:(n:string,id:any,total:string)=>`سلام ${n}، معاك Casa Jemla. الطلب #${id} بمبلغ ${total}، الدفع عند الاستلام. واش نأكدو الطلب؟`,
+    msgShipped:(n:string,id:any)=>`سلام ${n}، الطلب #${id} تصيفط وغادي يوصلك في 24–48 ساعة. الدفع عند الاستلام.`,
+    msgDelivered:(n:string)=>`سلام ${n}، شكراً على ثقتك في Casa Jemla! إلا عجبك المنتج، مرحبا بيك في أي وقت.` },
+  fr: { title:"COD — Commandes et argent", sub:"Confirmer par téléphone, expédier, encaisser à la livraison. Tout au même endroit.", refresh:"Actualiser", loading:"Chargement du tableau COD…", error:"Un problème est survenu", retry:"Réessayer", all:"Tout", orders:"Commandes", search:"Rechercher par nom, téléphone, ville ou n°…", customer:"Client", phoneRisk:"Risque tél.", shipping:"Livraison", called:"Appelé", call:"Appeler", whatsapp:"WhatsApp", none:"Aucune commande avec ce filtre.", kToday:"Commandes du jour", kTodayH:"Entrées aujourd'hui", kConf:"Confirmées", kConfH:"Prêtes ou en route", kDel:"Livrées et payées", kCash:"Argent en route", kCashH:"À encaisser à la livraison", kNet:"Net après livraison",
+    analytics:"Analyses — 14 derniers jours", sales:"Ventes", confRate:"Taux de confirmation", delRate:"Taux de livraison", retRate:"Taux de retour", canRate:"Taux d'annulation", aov:"Panier moyen", topProducts:"Produits les plus vendus", topCities:"Villes les plus actives",
+    customers:"Clients", custOrders:"commande(s)", custDelivered:"livrée(s)", spent:"payé", returns:"Retours", noReturns:"Aucun retour 🎉",
+    products:"Produits — marge et photos", published:"Publié", draft:"Brouillon", photos:"photos", needPhotos:"il faut plus de photos", price:"Prix", cost:"Coût", margin:"Marge", commission:"Commission", stock:"Stock", lowStock:"Alerte stock faible",
+    abandoned:"Paniers abandonnés", visitor:"Visiteur", product:"produit(s)", noAbandoned:"Aucun panier abandonné.", settings:"Réglages COD", freeOver:"Livraison gratuite dès", loyalty:"Fidélité : 1 point par", loyalty2:"points = 10 DH",
+    bulk:"Actions groupées", selected:"sélectionné(s)", applyStage:"Appliquer l'étape", exportCsv:"Exporter CSV", printLabel:"Imprimer étiquette", note:"Note", addNote:"Ajouter une note",
+    tasks:"Tâches du jour", addTask:"Ajouter une tâche…", add:"Ajouter", templates:"Modèles WhatsApp", tplConfirm:"Confirmation", tplShipped:"Expédié", tplDelivered:"Livré",
+    msgConfirm:(n:string,id:any,total:string)=>`Bonjour ${n}, Casa Jemla. Commande #${id} de ${total}, paiement à la livraison. On confirme ?`,
+    msgShipped:(n:string,id:any)=>`Bonjour ${n}, commande #${id} expédiée, livraison sous 24–48h. Paiement à la livraison.`,
+    msgDelivered:(n:string)=>`Bonjour ${n}, merci pour votre confiance en Casa Jemla !` },
+  en: { title:"COD — Orders & money", sub:"Confirm by phone, ship, collect cash on delivery. Everything in one place.", refresh:"Refresh", loading:"Loading COD dashboard…", error:"Something went wrong", retry:"Retry", all:"All", orders:"Orders", search:"Search name, phone, city or order #…", customer:"Customer", phoneRisk:"Phone risk", shipping:"Shipping", called:"Called", call:"Call", whatsapp:"WhatsApp", none:"No orders with this filter.", kToday:"Orders today", kTodayH:"New today", kConf:"Confirmed", kConfH:"Ready or on the way", kDel:"Delivered & paid", kCash:"Cash on the way", kCashH:"To collect on delivery", kNet:"Net after shipping",
+    analytics:"Analytics — last 14 days", sales:"Sales", confRate:"Confirmation rate", delRate:"Delivery rate", retRate:"Return rate", canRate:"Cancel rate", aov:"Average order", topProducts:"Top products", topCities:"Top cities",
+    customers:"Customers", custOrders:"order(s)", custDelivered:"delivered", spent:"paid", returns:"Returns", noReturns:"No returns 🎉",
+    products:"Products — margin & photos", published:"Published", draft:"Draft", photos:"photos", needPhotos:"needs more photos", price:"Price", cost:"Cost", margin:"Margin", commission:"Commission", stock:"Stock", lowStock:"Low stock alert",
+    abandoned:"Abandoned carts", visitor:"Visitor", product:"item(s)", noAbandoned:"No abandoned carts.", settings:"COD settings", freeOver:"Free shipping over", loyalty:"Loyalty: 1 point per", loyalty2:"points = 10 MAD",
+    bulk:"Bulk actions", selected:"selected", applyStage:"Apply stage", exportCsv:"Export CSV", printLabel:"Print label", note:"Note", addNote:"Add order note",
+    tasks:"Today's tasks", addTask:"Add a task…", add:"Add", templates:"WhatsApp templates", tplConfirm:"Confirm", tplShipped:"Shipped", tplDelivered:"Delivered",
+    msgConfirm:(n:string,id:any,total:string)=>`Hi ${n}, Casa Jemla. Order #${id} for ${total}, cash on delivery. Shall we confirm?`,
+    msgShipped:(n:string,id:any)=>`Hi ${n}, order #${id} shipped, arrives in 24–48h. Cash on delivery.`,
+    msgDelivered:(n:string)=>`Hi ${n}, thanks for trusting Casa Jemla!` },
 }
 const money = (n: any) => `${Number(n || 0).toLocaleString("fr-MA", { maximumFractionDigits: 0 })} د.م.`
-const card: React.CSSProperties = {
-  border: "1px solid rgba(128,128,128,.25)", borderRadius: 14, padding: 16,
-  background: "rgba(128,128,128,.06)",
-}
-const grid = (min: number): React.CSSProperties => ({
-  display: "grid", gap: 12, gridTemplateColumns: `repeat(auto-fit,minmax(${min}px,1fr))`,
-})
+const card: React.CSSProperties = { border:"1px solid rgba(128,128,128,.25)", borderRadius:14, padding:16, background:"rgba(128,128,128,.06)" }
+const grid = (min:number): React.CSSProperties => ({ display:"grid", gap:12, gridTemplateColumns:`repeat(auto-fit,minmax(${min}px,1fr))` })
+const wa = (phone:string, text?:string) => `https://wa.me/212${String(phone).replace(/\D/g,"").replace(/^212/,"").replace(/^0/,"")}${text ? `?text=${encodeURIComponent(text)}` : ""}`
 
 const CodPage = () => {
-  const [data, setData] = useState<any>(null)
-  const [err, setErr] = useState("")
-  const [q, setQ] = useState("")
-  const [stageFilter, setStageFilter] = useState("all")
-  const [busy, setBusy] = useState("")
-  const load = () =>
-    fetch("/admin/cod", { credentials: "include" })
-      .then(async (r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() })
-      .then(setData).catch((e) => setErr(String(e)))
+  const [lang, setLang] = useState<Lang>(() => (typeof localStorage !== "undefined" && (localStorage.getItem("cod_admin_lang") as Lang)) || "ar")
+  const t = T[lang]; const dir = lang === "ar" ? "rtl" : "ltr"
+  const switchLang = (l: Lang) => { setLang(l); try { localStorage.setItem("cod_admin_lang", l) } catch {} }
+  const [data, setData] = useState<any>(null); const [err, setErr] = useState("")
+  const [q, setQ] = useState(""); const [stageFilter, setStageFilter] = useState("all"); const [busy, setBusy] = useState("")
+  const [checked, setChecked] = useState<Record<string,boolean>>({}); const [bulkStage, setBulkStage] = useState("confirmed")
+  const [tasks, setTasks] = useState<any[]>(() => { try { return JSON.parse(localStorage.getItem("cod_admin_tasks") || "[]") } catch { return [] } })
+  const [newTask, setNewTask] = useState("")
+  const saveTasks = (x:any[]) => { setTasks(x); try { localStorage.setItem("cod_admin_tasks", JSON.stringify(x)) } catch {} }
+  const load = () => fetch("/admin/cod", { credentials:"include" })
+    .then(async r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() })
+    .then(setData).catch(e => setErr(String(e)))
   useEffect(() => { load() }, [])
-  const update = async (order_id: string, patch: any) => {
-    setBusy(order_id)
-    try {
-      const r = await fetch("/admin/cod", {
-        method: "POST", credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ order_id, ...patch }),
-      })
-      if (!r.ok) throw new Error(`HTTP ${r.status}`)
-      await load()
-    } catch (e) { setErr(String(e)) } finally { setBusy("") }
+  const post = async (body:any) => {
+    const r = await fetch("/admin/cod", { method:"POST", credentials:"include", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) })
+    if (!r.ok) throw new Error(`HTTP ${r.status}`); await load()
   }
+  const update = async (order_id:string, patch:any) => { setBusy(order_id); try { await post({ order_id, ...patch }) } catch(e){ setErr(String(e)) } finally { setBusy("") } }
   const orders = useMemo(() => {
-    if (!data) return []
-    const needle = q.trim().toLowerCase()
-    return data.orders.filter((o: any) =>
-      (stageFilter === "all" || o.stage === stageFilter) &&
-      (!needle || [o.name, o.phone, o.city, String(o.display_id)].join(" ").toLowerCase().includes(needle)))
-  }, [data, q, stageFilter])
-
-  if (err && !data) return <Container dir="rtl"><Heading>وقع مشكل</Heading><Text>{err}</Text><Button onClick={load}>عاود المحاولة</Button></Container>
-  if (!data) return <Container dir="rtl"><Text>كنحمّل لوحة COD…</Text></Container>
-
+    if (!data) return []; const needle = q.trim().toLowerCase()
+    return data.orders.filter((o:any) => (stageFilter==="all" || o.stage===stageFilter) &&
+      (!needle || [o.name,o.phone,o.city,String(o.display_id)].join(" ").toLowerCase().includes(needle)))
+  }, [data,q,stageFilter])
+  const selectedIds = Object.keys(checked).filter(id => checked[id])
+  const exportCsv = () => {
+    const rows = [["order","name","phone","city","stage","total_mad","shipping_mad","items","date"],
+      ...orders.map((o:any)=>[o.display_id,o.name,o.phone,o.city,o.stage,o.total,o.shipping,(o.items||[]).join(" | "),o.created_at])]
+    const csv = rows.map(r=>r.map((c:any)=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n")
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"})); a.download = "casa-jemla-cod-orders.csv"; a.click()
+  }
+  const printLabel = (o:any) => {
+    const w = window.open("", "_blank"); if (!w) return
+    w.document.write(`<html dir="rtl"><body style="font-family:sans-serif;padding:24px"><h1>Casa Jemla — #${o.display_id}</h1><h2>${o.name||""}</h2><p style="font-size:22px">${o.phone||""} · ${o.city||""}</p><p>${(o.items||[]).join("<br>")}</p><h2>الدفع عند الاستلام: ${money(o.total)}</h2><script>window.print()</script></body></html>`)
+    w.document.close()
+  }
+  const LangSwitch = () => (
+    <div style={{ display:"flex", gap:4 }}>
+      {([["ar","العربية"],["fr","Français"],["en","English"]] as [Lang,string][]).map(([l,label]) => (
+        <button key={l} onClick={() => switchLang(l)} style={{ cursor:"pointer", borderRadius:999, padding:"6px 14px", fontWeight:700,
+          border:"1px solid rgba(128,128,128,.45)", background: lang===l ? "#ccff00" : "transparent", color: lang===l ? "#111" : "inherit" }}>{label}</button>
+      ))}
+    </div>
+  )
+  if (err && !data) return <Container dir={dir}><Heading>{t.error}</Heading><Text>{err}</Text><Button onClick={load}>{t.retry}</Button></Container>
+  if (!data) return <Container dir={dir}><Text>{t.loading}</Text></Container>
   const today = new Date().toDateString()
   const kpis = [
-    { label: "طلبات اليوم", value: data.orders.filter((o: any) => new Date(o.created_at).toDateString() === today).length, hint: "طلب جديد دخل اليوم" },
-    { label: "تأكدو", value: (data.stage_counts.confirmed || 0) + (data.stage_counts.ready_to_ship || 0) + (data.stage_counts.dispatched || 0), hint: "جاهزين ولا في الطريق" },
-    { label: "توصلو وتخلصو", value: data.stage_counts.delivered || 0, hint: money(data.ledger.delivered_total) },
-    { label: "فلوس في الطريق", value: money(data.ledger.cash_to_collect), hint: "غادي تجمع عند التوصيل" },
-    { label: "الصافي بعد التوصيل", value: money(data.ledger.net_after_shipping), hint: `التوصيل: ${money(data.ledger.delivered_shipping)}` },
+    { label:t.kToday, value:data.orders.filter((o:any)=>new Date(o.created_at).toDateString()===today).length, hint:t.kTodayH },
+    { label:t.kConf, value:(data.stage_counts.confirmed||0)+(data.stage_counts.ready_to_ship||0)+(data.stage_counts.dispatched||0), hint:t.kConfH },
+    { label:t.kDel, value:data.stage_counts.delivered||0, hint:money(data.ledger.delivered_total) },
+    { label:t.kCash, value:money(data.ledger.cash_to_collect), hint:t.kCashH },
+    { label:t.kNet, value:money(data.ledger.net_after_shipping), hint:`${t.shipping}: ${money(data.ledger.delivered_shipping)}` },
   ]
-  const products = data.products.filter((p: any) => p.status === "published" || p.photo_warning || p.commission_mad || p.supplier)
+  const products = data.products.filter((p:any)=>p.status==="published"||p.photo_warning||p.commission_mad||p.supplier)
+  const an = data.analytics || { days:[], rates:{}, top_products:[], top_cities:[] }
+  const maxSales = Math.max(1, ...an.days.map((d:any)=>d.sales))
+  const returns = data.orders.filter((o:any)=>o.stage==="returned")
 
   return (
-    <div dir="rtl" style={{ display: "grid", gap: 16, maxWidth: 1280, margin: "0 auto" }}>
+    <div dir={dir} style={{ display:"grid", gap:16, maxWidth:1280, margin:"0 auto" }}>
       <Container>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-          <div>
-            <Heading>COD — الطلبات والفلوس</Heading>
-            <Text size="small">أكّد بالتيليفون، صيفط، واجمع الفلوس عند التوصيل. كلشي في بلاصة وحدة.</Text>
-          </div>
-          <Button variant="secondary" onClick={load}>تحديث</Button>
+        <div style={{ display:"flex", justifyContent:"space-between", gap:12, flexWrap:"wrap", alignItems:"center" }}>
+          <div><Heading>{t.title}</Heading><Text size="small">{t.sub}</Text></div>
+          <div style={{ display:"flex", gap:8, alignItems:"center", flexWrap:"wrap" }}><LangSwitch /><Button variant="secondary" onClick={load}>{t.refresh}</Button></div>
         </div>
-        <div style={{ ...grid(170), marginTop: 16 }}>
-          {kpis.map((k) => (
-            <div key={k.label} style={{ ...card, borderTop: "3px solid #ccff00" }}>
-              <Text size="small">{k.label}</Text>
-              <div style={{ fontSize: 26, fontWeight: 800, lineHeight: 1.3 }}>{k.value}</div>
-              <Text size="small">{k.hint}</Text>
-            </div>
-          ))}
+        <div style={{ ...grid(170), marginTop:16 }}>
+          {kpis.map(k => (<div key={k.label} style={{ ...card, borderTop:"3px solid #ccff00" }}><Text size="small">{k.label}</Text><div style={{ fontSize:26, fontWeight:800, lineHeight:1.3 }}>{k.value}</div><Text size="small">{k.hint}</Text></div>))}
         </div>
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 16 }}>
-          <button onClick={() => setStageFilter("all")} style={{ cursor: "pointer", borderRadius: 999, padding: "6px 12px", border: "1px solid rgba(128,128,128,.4)", background: stageFilter === "all" ? "#ccff00" : "transparent", color: stageFilter === "all" ? "#111" : "inherit", fontWeight: 700 }}>
-            الكل ({data.orders.length})
-          </button>
-          {data.stages.map((s: string) => (
-            <button key={s} onClick={() => setStageFilter(s)} style={{ cursor: "pointer", borderRadius: 999, padding: "6px 12px", border: `1px solid ${STAGE_COLOR[s]}`, background: stageFilter === s ? STAGE_COLOR[s] : "transparent", color: stageFilter === s ? "#111" : "inherit", fontWeight: 700 }}>
-              {STAGE_AR[s]} ({data.stage_counts[s] || 0})
-            </button>
-          ))}
+        <div style={{ display:"flex", gap:6, flexWrap:"wrap", marginTop:16 }}>
+          <button onClick={()=>setStageFilter("all")} style={{ cursor:"pointer", borderRadius:999, padding:"6px 12px", border:"1px solid rgba(128,128,128,.4)", background:stageFilter==="all"?"#ccff00":"transparent", color:stageFilter==="all"?"#111":"inherit", fontWeight:700 }}>{t.all} ({data.orders.length})</button>
+          {STAGES.map(s => (<button key={s} onClick={()=>setStageFilter(s)} style={{ cursor:"pointer", borderRadius:999, padding:"6px 12px", border:`1px solid ${COLOR[s]}`, background:stageFilter===s?COLOR[s]:"transparent", color:stageFilter===s?"#111":"inherit", fontWeight:700 }}>{STAGE[lang][s]} ({data.stage_counts[s]||0})</button>))}
         </div>
       </Container>
 
       <Container>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-          <Heading level="h2">الطلبات ({orders.length})</Heading>
-          <div style={{ minWidth: 260, flex: "0 1 360px" }}>
-            <Input placeholder="قلّب بالاسم، التيليفون، المدينة ولا رقم الطلب…" value={q} onChange={(e: any) => setQ(e.target.value)} />
+        <Heading level="h2">{t.analytics}</Heading>
+        <div style={{ display:"flex", gap:6, alignItems:"flex-end", height:120, marginTop:14, direction:"ltr" }}>
+          {an.days.map((d:any) => (
+            <div key={d.date} title={`${d.date} · ${d.orders} · ${money(d.sales)}`} style={{ flex:1, display:"grid", gap:4, justifyItems:"center" }}>
+              <div style={{ width:"100%", maxWidth:36, height:Math.max(4, d.sales/maxSales*88), background:"#ccff00", borderRadius:"6px 6px 0 0" }} />
+              <span style={{ fontSize:10, opacity:.7 }}>{d.date.slice(8)}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{ ...grid(150), marginTop:14 }}>
+          {[[t.confRate,`${an.rates.confirmation??0}%`],[t.delRate,`${an.rates.delivery??0}%`],[t.retRate,`${an.rates.return_rate??0}%`],[t.canRate,`${an.rates.cancel_rate??0}%`],[t.aov,money(an.rates.aov)]].map(([l,v]:any)=>(
+            <div key={l} style={card}><Text size="small">{l}</Text><div style={{ fontSize:22, fontWeight:800 }}>{v}</div></div>
+          ))}
+        </div>
+        <div style={{ ...grid(280), marginTop:12 }}>
+          <div style={card}><strong>{t.topProducts}</strong>{an.top_products.map((p:any)=>(<div key={p.name} style={{ display:"flex", justifyContent:"space-between" }}><Text size="small">{p.name}</Text><strong>{p.count}</strong></div>))}</div>
+          <div style={card}><strong>{t.topCities}</strong>{an.top_cities.map((p:any)=>(<div key={p.name} style={{ display:"flex", justifyContent:"space-between" }}><Text size="small">{p.name}</Text><strong>{p.count}</strong></div>))}</div>
+        </div>
+      </Container>
+
+      <Container>
+        <div style={{ display:"flex", justifyContent:"space-between", gap:12, flexWrap:"wrap", alignItems:"center" }}>
+          <Heading level="h2">{t.orders} ({orders.length})</Heading>
+          <div style={{ display:"flex", gap:8, flexWrap:"wrap", alignItems:"center" }}>
+            <div style={{ minWidth:240, flex:"0 1 340px" }}><Input placeholder={t.search} value={q} onChange={(e:any)=>setQ(e.target.value)} /></div>
+            <Button size="small" variant="secondary" onClick={exportCsv}>{t.exportCsv}</Button>
           </div>
         </div>
-        <div style={{ display: "grid", gap: 10, marginTop: 14 }}>
-          {orders.map((o: any) => (
-            <div key={o.id} style={{ ...card, display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
-              <div style={{ minWidth: 240, flex: 1 }}>
-                <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                  <strong>#{o.display_id} · {o.name || "زبون"}</strong>
-                  <Badge style={{ background: STAGE_COLOR[o.stage], color: "#111" }}>{STAGE_AR[o.stage]}</Badge>
-                  {o.phone_risk !== "ok" && <Badge color="red">خطر الهاتف: {o.phone_risk}</Badge>}
+        <div style={{ display:"flex", gap:8, flexWrap:"wrap", alignItems:"center", marginTop:12 }}>
+          <Text size="small"><strong>{t.bulk}:</strong> {selectedIds.length} {t.selected}</Text>
+          <select value={bulkStage} onChange={e=>setBulkStage(e.target.value)} style={{ padding:"7px 10px", borderRadius:8, background:"transparent", color:"inherit", border:"1px solid rgba(128,128,128,.45)" }}>
+            {STAGES.map(s=>(<option key={s} value={s}>{STAGE[lang][s]}</option>))}
+          </select>
+          <Button size="small" disabled={!selectedIds.length} onClick={async()=>{ await post({ order_ids:selectedIds, stage:bulkStage }); setChecked({}) }}>{t.applyStage}</Button>
+        </div>
+        <div style={{ display:"grid", gap:10, marginTop:14 }}>
+          {orders.map((o:any)=>(
+            <div key={o.id} style={{ ...card, display:"flex", gap:12, flexWrap:"wrap", alignItems:"center", justifyContent:"space-between" }}>
+              <input type="checkbox" checked={!!checked[o.id]} onChange={e=>setChecked({ ...checked, [o.id]:e.target.checked })} style={{ width:18, height:18 }} />
+              <div style={{ minWidth:240, flex:1 }}>
+                <div style={{ display:"flex", gap:8, alignItems:"center", flexWrap:"wrap" }}>
+                  <strong>#{o.display_id} · {o.name||t.customer}</strong>
+                  <Badge style={{ background:COLOR[o.stage], color:"#111" }}>{STAGE[lang][o.stage]}</Badge>
+                  {o.phone_risk!=="ok" && <Badge color="red">{t.phoneRisk}: {o.phone_risk}</Badge>}
                 </div>
                 <Text size="small">{o.city} · {o.phone} · {new Date(o.created_at).toLocaleString("fr-MA")}</Text>
                 {!!o.items?.length && <Text size="small">{o.items.join("، ")}</Text>}
+                {!!o.notes && <Text size="small">📝 {o.notes}</Text>}
               </div>
-              <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 20, fontWeight: 800 }}>{money(o.total)}</div>
-                <Text size="small">توصيل {money(o.shipping)}</Text>
-              </div>
-              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
-                <select aria-label="مرحلة الطلب" value={o.stage} disabled={busy === o.id}
-                  onChange={(e) => update(o.id, { stage: e.target.value })}
-                  style={{ padding: "7px 10px", borderRadius: 8, background: "transparent", color: "inherit", border: "1px solid rgba(128,128,128,.45)" }}>
-                  {data.stages.map((s: string) => <option key={s} value={s}>{STAGE_AR[s]}</option>)}
+              <div style={{ textAlign:"center" }}><div style={{ fontSize:20, fontWeight:800 }}>{money(o.total)}</div><Text size="small">{t.shipping} {money(o.shipping)}</Text></div>
+              <div style={{ display:"flex", gap:6, flexWrap:"wrap", alignItems:"center" }}>
+                <select aria-label={t.orders} value={o.stage} disabled={busy===o.id} onChange={e=>update(o.id,{ stage:e.target.value })}
+                  style={{ padding:"7px 10px", borderRadius:8, background:"transparent", color:"inherit", border:"1px solid rgba(128,128,128,.45)" }}>
+                  {STAGES.map(s=>(<option key={s} value={s}>{STAGE[lang][s]}</option>))}
                 </select>
-                <Button size="small" variant="secondary" disabled={busy === o.id} onClick={() => update(o.id, { call_attempts: o.call_attempts + 1 })}>
-                  عيّطت ({o.call_attempts})
-                </Button>
-                {!!o.phone && <a href={`tel:${o.phone}`}><Button size="small" variant="secondary">اتصال</Button></a>}
-                {!!o.phone && (
-                  <a href={`https://wa.me/212${String(o.phone).replace(/\D/g, "").replace(/^212/, "").replace(/^0/, "")}`} target="_blank" rel="noreferrer">
-                    <Button size="small" style={{ background: "#22c55e", color: "#fff" }}>واتساب</Button>
-                  </a>
-                )}
+                <Button size="small" variant="secondary" disabled={busy===o.id} onClick={()=>update(o.id,{ call_attempts:o.call_attempts+1 })}>{t.called} ({o.call_attempts})</Button>
+                <Button size="small" variant="secondary" onClick={()=>{ const n=window.prompt(t.addNote, o.notes||""); if(n!==null) update(o.id,{ notes:n }) }}>{t.note}</Button>
+                <Button size="small" variant="secondary" onClick={()=>printLabel(o)}>{t.printLabel}</Button>
+                {!!o.phone && <a href={`tel:${o.phone}`}><Button size="small" variant="secondary">{t.call}</Button></a>}
+                {!!o.phone && <a href={wa(o.phone)} target="_blank" rel="noreferrer"><Button size="small" style={{ background:"#22c55e", color:"#fff" }}>{t.whatsapp}</Button></a>}
               </div>
+              {!!o.phone && (
+                <div style={{ width:"100%", display:"flex", gap:6, flexWrap:"wrap", alignItems:"center" }}>
+                  <Text size="small">{t.templates}:</Text>
+                  <a href={wa(o.phone, t.msgConfirm(o.name||t.customer, o.display_id, money(o.total)))} target="_blank" rel="noreferrer"><Badge>{t.tplConfirm}</Badge></a>
+                  <a href={wa(o.phone, t.msgShipped(o.name||t.customer, o.display_id))} target="_blank" rel="noreferrer"><Badge>{t.tplShipped}</Badge></a>
+                  <a href={wa(o.phone, t.msgDelivered(o.name||t.customer))} target="_blank" rel="noreferrer"><Badge>{t.tplDelivered}</Badge></a>
+                </div>
+              )}
             </div>
           ))}
-          {!orders.length && <Text>حتى طلب ما كاين بهاد الفلتر.</Text>}
+          {!orders.length && <Text>{t.none}</Text>}
         </div>
       </Container>
 
       <div style={grid(340)}>
         <Container>
-          <Heading level="h2">المنتجات — الربح والصور</Heading>
-          <div style={{ display: "grid", gap: 8, marginTop: 12, maxHeight: 520, overflowY: "auto" }}>
-            {products.slice(0, 60).map((p: any) => (
-              <div key={p.id} style={{ ...card, padding: 12 }}>
-                <strong>{p.title}</strong>
-                <Text size="small">
-                  {p.status === "published" ? "منشور" : "مسودة"} · صور {p.photos}{p.photo_warning ? " — خاص بزاف ديال الصور" : ""}
-                  {p.price_mad ? ` · ثمن ${money(p.price_mad)}` : ""}
-                  {p.cost_mad ? ` · كلفة ${money(p.cost_mad)}` : ""}
-                  {p.margin_mad != null ? ` · هامش ${money(p.margin_mad)}` : ""}
-                  {p.commission_mad ? ` · عمولة ${money(p.commission_mad)}` : ""}
-                  {p.supplier ? ` · ${p.supplier}` : ""}
-                </Text>
+          <Heading level="h2">{t.customers} ({(data.customers||[]).length})</Heading>
+          <div style={{ display:"grid", gap:8, marginTop:12, maxHeight:420, overflowY:"auto" }}>
+            {(data.customers||[]).map((c:any,i:number)=>(
+              <div key={i} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
+                <div><strong>{c.name||t.customer}</strong><Text size="small">{c.phone} · {c.city}</Text></div>
+                <Text size="small">{c.orders} {t.custOrders} · {c.delivered} {t.custDelivered} · {t.spent} {money(c.spent)}</Text>
+                {!!c.phone && <a href={wa(c.phone)} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
               </div>
             ))}
-            {!products.length && <Text>حتى منتج ما كاين.</Text>}
+          </div>
+          <Heading level="h2" style={{ marginTop:18 }}>{t.returns} ({returns.length})</Heading>
+          <div style={{ display:"grid", gap:8, marginTop:10 }}>
+            {returns.map((o:any)=>(<div key={o.id} style={{ ...card, padding:12 }}><Text size="small">#{o.display_id} · {o.name} · {o.city} · {money(o.total)} {o.notes?`· ${o.notes}`:""}</Text></div>))}
+            {!returns.length && <Text size="small">{t.noReturns}</Text>}
           </div>
         </Container>
 
-        <div style={{ display: "grid", gap: 16, alignContent: "start" }}>
+        <Container>
+          <Heading level="h2">{t.products}</Heading>
+          {!!data.low_stock?.length && <Text size="small">⚠️ {t.lowStock}: {data.low_stock.map((p:any)=>`${p.title} (${p.stock})`).join("، ")}</Text>}
+          <div style={{ display:"grid", gap:8, marginTop:12, maxHeight:520, overflowY:"auto" }}>
+            {products.slice(0,60).map((p:any)=>(
+              <div key={p.id} style={{ ...card, padding:12 }}><strong>{p.title}</strong>
+                <Text size="small">{p.status==="published"?t.published:t.draft} · {t.photos} {p.photos}{p.photo_warning?` — ${t.needPhotos}`:""}
+                {p.price_mad?` · ${t.price} ${money(p.price_mad)}`:""}{p.cost_mad?` · ${t.cost} ${money(p.cost_mad)}`:""}
+                {p.margin_mad!=null?` · ${t.margin} ${money(p.margin_mad)}`:""}{p.commission_mad?` · ${t.commission} ${money(p.commission_mad)}`:""}
+                {p.stock!=null?` · ${t.stock} ${p.stock}`:""}{p.supplier?` · ${p.supplier}`:""}</Text>
+              </div>
+            ))}
+          </div>
+        </Container>
+
+        <div style={{ display:"grid", gap:16, alignContent:"start" }}>
           <Container>
-            <Heading level="h2">سلال متروكة ({data.abandoned_carts.length})</Heading>
-            <div style={{ display: "grid", gap: 8, marginTop: 12 }}>
-              {data.abandoned_carts.slice(0, 12).map((c: any) => (
-                <div key={c.id} style={{ ...card, padding: 12, display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-                  <Text size="small">{c.phone || c.email || "زائر"} · {c.items} منتج · {new Date(c.created_at).toLocaleString("fr-MA")}</Text>
-                  {!!c.phone && <a href={`https://wa.me/212${String(c.phone).replace(/\D/g, "").replace(/^212/, "").replace(/^0/, "")}`} target="_blank" rel="noreferrer">واتساب</a>}
-                </div>
+            <Heading level="h2">{t.tasks}</Heading>
+            <div style={{ display:"flex", gap:8, marginTop:12 }}>
+              <Input placeholder={t.addTask} value={newTask} onChange={(e:any)=>setNewTask(e.target.value)} />
+              <Button size="small" onClick={()=>{ if(newTask.trim()){ saveTasks([...tasks,{ text:newTask.trim(), done:false }]); setNewTask("") } }}>{t.add}</Button>
+            </div>
+            <div style={{ display:"grid", gap:6, marginTop:10 }}>
+              {tasks.map((task:any,i:number)=>(
+                <label key={i} style={{ display:"flex", gap:8, alignItems:"center", cursor:"pointer" }}>
+                  <input type="checkbox" checked={task.done} onChange={()=>saveTasks(tasks.map((x:any,j:number)=>j===i?{...x,done:!x.done}:x))} />
+                  <span style={{ textDecoration:task.done?"line-through":"none", opacity:task.done?.55:1 }}>{task.text}</span>
+                </label>
               ))}
-              {!data.abandoned_carts.length && <Text size="small">حتى سلة متروكة ما كاينة.</Text>}
             </div>
           </Container>
           <Container>
-            <Heading level="h2">إعدادات COD</Heading>
-            <div style={{ display: "grid", gap: 6, marginTop: 12 }}>
-              {data.settings.zones.map((z: any) => (
-                <div key={z.code} style={{ display: "flex", justifyContent: "space-between" }}>
-                  <Text size="small">{z.name}</Text><strong>{money(z.feeMad)}</strong>
+            <Heading level="h2">{t.abandoned} ({data.abandoned_carts.length})</Heading>
+            <div style={{ display:"grid", gap:8, marginTop:12 }}>
+              {data.abandoned_carts.slice(0,12).map((c:any)=>(
+                <div key={c.id} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
+                  <Text size="small">{c.phone||c.email||t.visitor} · {c.items} {t.product} · {new Date(c.created_at).toLocaleString("fr-MA")}</Text>
+                  {!!c.phone && <a href={wa(c.phone)} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
                 </div>
               ))}
-              <Text size="small">توصيل مجاني فوق {money(data.settings.free_shipping_threshold_mad)} · الولاء: نقطة لكل {data.settings.loyalty.earnMadPerPoint} د.م.، {data.settings.loyalty.pointsPer10Mad} نقطة = 10 د.م.</Text>
+              {!data.abandoned_carts.length && <Text size="small">{t.noAbandoned}</Text>}
+            </div>
+          </Container>
+          <Container>
+            <Heading level="h2">{t.settings}</Heading>
+            <div style={{ display:"grid", gap:6, marginTop:12 }}>
+              {data.settings.zones.map((z:any)=>(<div key={z.code} style={{ display:"flex", justifyContent:"space-between" }}><Text size="small">{z.name}</Text><strong>{money(z.feeMad)}</strong></div>))}
+              <Text size="small">{t.freeOver} {money(data.settings.free_shipping_threshold_mad)} · {t.loyalty} {data.settings.loyalty.earnMadPerPoint} د.م.، {data.settings.loyalty.pointsPer10Mad} {t.loyalty2}</Text>
               <Text size="small">{data.settings.promotions_note}</Text>
             </div>
           </Container>
