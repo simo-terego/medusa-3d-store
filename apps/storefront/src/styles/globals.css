@@ -156,3 +156,4 @@
 html, body { background: #0a0a0a; color: #ffffff; }
 ::selection { background: #ccff00; color: #0a0a0a; }
 a:hover { color: #ccff00; }
+header { background: #0a0a0a !important; border-color: #2a2a2a !important; }
