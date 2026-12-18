@@ -68,7 +68,10 @@ export default function ModelViewer3D({
 
   return (
     <div dir={isFrench(currentLocale) ? "ltr" : "rtl"}>
-      <div ref={hostRef} data-testid="model-viewer-host">
+      {/* The host stays empty in React: model-viewer is appended imperatively,
+          so React must never own children inside it (removeChild error). */}
+      <div className="relative">
+        <div ref={hostRef} data-testid="model-viewer-host" />
         {!ready && (
           <div className="h-[480px] flex items-center justify-center rounded-2xl bg-[#0b1e3a] text-white">
             {strings.loading3d}
