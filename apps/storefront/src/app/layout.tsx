@@ -1,6 +1,6 @@
 import { getBaseURL } from "@lib/util/env"
 import { getLocale } from "@lib/data/locale-actions"
-import { isFrench } from "@lib/i18n"
+import { isEnglish, isFrench } from "@lib/i18n"
 import { Metadata } from "next"
 import "styles/globals.css"
 
@@ -13,10 +13,11 @@ export default async function RootLayout(props: {
 }) {
   const locale = await getLocale()
   const french = isFrench(locale)
+  const english = isEnglish(locale)
   return (
     <html
-      lang={french ? "fr" : "ar"}
-      dir={french ? "ltr" : "rtl"}
+      lang={english ? "en" : french ? "fr" : "ar"}
+      dir={french || english ? "ltr" : "rtl"}
       data-mode="light"
       suppressHydrationWarning
     >

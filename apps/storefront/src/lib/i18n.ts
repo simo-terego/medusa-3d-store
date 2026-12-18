@@ -4,15 +4,24 @@
  */
 export const DEFAULT_LOCALE = "ar-MA"
 export const FRENCH_LOCALE = "fr-FR"
-export type StoreLocale = typeof DEFAULT_LOCALE | typeof FRENCH_LOCALE
+export const ENGLISH_LOCALE = "en-US"
+export type StoreLocale = typeof DEFAULT_LOCALE | typeof FRENCH_LOCALE | typeof ENGLISH_LOCALE
 
 export const normalizeLocale = (
   value?: string | null
-): StoreLocale =>
-  value?.toLowerCase().startsWith("fr") ? FRENCH_LOCALE : DEFAULT_LOCALE
+): StoreLocale => {
+  const v = value?.toLowerCase() ?? ""
+  if (v.startsWith("fr")) return FRENCH_LOCALE
+  if (v.startsWith("en")) return ENGLISH_LOCALE
+  return DEFAULT_LOCALE
+}
 
 export const isFrench = (locale?: string | null) =>
   normalizeLocale(locale) === FRENCH_LOCALE
+export const isEnglish = (locale?: string | null) =>
+  normalizeLocale(locale) === ENGLISH_LOCALE
+export const isRtl = (locale?: string | null) =>
+  normalizeLocale(locale) === DEFAULT_LOCALE
 
 const strings = {
   ar: {
@@ -115,8 +124,59 @@ const strings = {
     colorBeach: "Plage",
     colorStreet: "Street",
   },
+  en: {
+    storeName: "Casa Jemla",
+    menu: "Menu",
+    home: "Home",
+    store: "Store",
+    account: "Account",
+    cart: "Cart",
+    searchProducts: "Search products",
+    searchStart: "Start typing to search products.",
+    searchError: "Could not search products",
+    searching: "Searching…",
+    noResults: "No product found for",
+    heroTitle: "Real products at wholesale prices",
+    heroSubtitle: "See the sneaker in 3D, change the colour, order cash on delivery",
+    shopNow: "Shop now",
+    hero3dTitle: "Moul Sbardila sneakers — try 3D",
+    hero3dText: "Rotate it, zoom, and change colour: midnight, beach or street.",
+    viewProduct: "View the sneaker",
+    viewAll: "View all",
+    allProducts: "All products",
+    addToCart: "Add to cart",
+    inStock: "In stock",
+    outOfStock: "Out of stock",
+    selectVariant: "Select size",
+    selectOptions: "Select options",
+    subtotal: "Subtotal",
+    goToCart: "Go to cart",
+    emptyCart: "Your cart is empty.",
+    exploreProducts: "Explore products",
+    categories: "Categories",
+    collections: "Collections",
+    customerService: "Customer service",
+    shippingInfo: "Shipping information",
+    returnPolicy: "Return policy",
+    terms: "Terms of service",
+    privacy: "Privacy policy",
+    contact: "Contact us",
+    search: "Search",
+    rights: "All rights reserved.",
+    language: "Language",
+    closeMenu: "Close menu",
+    close: "Close",
+    view3d: "👟 View in 3D — rotate the sneaker",
+    watchVideo: "▶ Watch the video",
+    loading3d: "Loading 3D model…",
+    hint3d: "Rotate with your finger, zoom — on mobile try AR to see it on your foot.",
+    colorMidnight: "Midnight",
+    colorBeach: "Beach",
+    colorStreet: "Street",
+  },
+
 } as const
 
 export type Strings = Record<keyof (typeof strings)["ar"], string>
 export const t = (locale?: string | null): Strings =>
-  isFrench(locale) ? strings.fr : strings.ar
+  isFrench(locale) ? strings.fr : isEnglish(locale) ? strings.en : strings.ar

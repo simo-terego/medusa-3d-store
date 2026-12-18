@@ -344,20 +344,30 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
       throw new Error("No existing cart found when setting addresses")
     }
 
+    // Short Morocco COD form: name, phone, city, address. Defaults fill the
+    // fields Medusa expects; email is optional (guest checkout).
+    const fullName = String(formData.get("shipping_address.first_name") || "").trim()
+    const phoneRaw = String(formData.get("shipping_address.phone") || "")
+    const phone = phoneRaw.replace(/[\s-]/g, "").replace(/^(\+212|00212)/, "0")
+    if (!/^0[67]\d{8}$/.test(phone)) {
+      return "دخل رقم هاتف مغربي صحيح: 06 أو 07 + 8 أرقام"
+    }
+    const note = String(formData.get("note") || "").trim()
     const data = {
       shipping_address: {
-        first_name: formData.get("shipping_address.first_name"),
-        last_name: formData.get("shipping_address.last_name"),
+        first_name: fullName.split(" ")[0] || fullName,
+        last_name: fullName.split(" ").slice(1).join(" ") || "-",
         address_1: formData.get("shipping_address.address_1"),
-        address_2: "",
-        company: formData.get("shipping_address.company"),
-        postal_code: formData.get("shipping_address.postal_code"),
+        address_2: note,
+        company: "",
+        postal_code: "20000",
         city: formData.get("shipping_address.city"),
-        country_code: formData.get("shipping_address.country_code"),
-        province: formData.get("shipping_address.province"),
-        phone: formData.get("shipping_address.phone"),
+        country_code: "ma",
+        province: "",
+        phone,
       },
-      email: formData.get("email"),
+      email:
+        formData.get("email") || `guest-${phone}@casajemla.ma`,
     } as any
 
     const sameAsBilling = formData.get("same_as_billing")
@@ -382,7 +392,7 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
   }
 
   redirect(
-    `/${formData.get("shipping_address.country_code")}/checkout?step=delivery`
+    `/ma/checkout?step=delivery`
   )
 }
 

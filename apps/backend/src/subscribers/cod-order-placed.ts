@@ -1,0 +1,42 @@
+import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
+import { Modules } from "@medusajs/framework/utils"
+import { LOYALTY, normalizeMoroccanPhone } from "../lib/cod-config"
+
+/**
+ * COD confirmation pipeline (from cod): every new order starts at stage
+ * "new" (to call/confirm by phone or WhatsApp), with phone-risk flag and
+ * loyalty points it will earn on delivery (1 pt / 10 MAD). Stored in order
+ * metadata so admin/staff can work the pipeline without extra tables.
+ */
+export default async function codOrderPlaced({
+  event: { data },
+  container,
+}: SubscriberArgs<{ id: string }>) {
+  const orderModule = container.resolve(Modules.ORDER)
+  const order = await orderModule.retrieveOrder(data.id, {
+    relations: ["shipping_address"],
+  })
+  const phone = (order as any).shipping_address?.phone || ""
+  const normalized = normalizeMoroccanPhone(phone)
+  const total = Number((order as any).total || 0)
+  await orderModule.updateOrders(data.id, {
+    metadata: {
+      ...((order as any).metadata || {}),
+      cod_stage: "new",
+      cod_phone: normalized || phone,
+      cod_phone_risk: !normalized
+        ? "invalid"
+        : /(\d)\1{6,}/.test(normalized)
+          ? "suspicious"
+          : "ok",
+      cod_loyalty_points_on_delivery: Math.floor(
+        total / LOYALTY.earnMadPerPoint
+      ),
+      cod_confirmation: "call_or_whatsapp_before_shipping",
+    },
+  })
+}
+
+export const config: SubscriberConfig = {
+  event: "order.placed",
+}
