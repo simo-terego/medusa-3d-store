@@ -28,8 +28,10 @@ const getImagesForVariant = (
  */
 const VariantImageGallery = ({
   product,
+  currentLocale,
 }: {
   product: HttpTypes.StoreProduct
+  currentLocale?: string | null
 }) => {
   const searchParams = useSearchParams()
   const [isMounted, setIsMounted] = useState(false)
@@ -42,7 +44,23 @@ const VariantImageGallery = ({
     [product, variantId]
   )
 
-  return <ImageGallery images={images} />
+  return (
+    <ImageGallery
+      images={images}
+      title={product.title}
+      driveVideoId={
+        typeof product.metadata?.drive_video_id === "string"
+          ? product.metadata.drive_video_id
+          : null
+      }
+      model3dUrl={
+        typeof product.metadata?.model_3d_url === "string"
+          ? product.metadata.model_3d_url
+          : null
+      }
+      currentLocale={currentLocale}
+    />
+  )
 }
 
 export default VariantImageGallery

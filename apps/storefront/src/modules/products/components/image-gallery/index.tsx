@@ -1,39 +1,257 @@
+"use client"
+
 import { HttpTypes } from "@medusajs/types"
-import { Container } from "@modules/common/components/ui"
 import Image from "next/image"
+import { useCallback, useEffect, useRef, useState } from "react"
+
+import { t } from "@lib/i18n"
+import DriveVideoFacade from "@modules/products/components/drive-video-facade"
+import ModelViewer3D from "@modules/products/components/model-viewer-3d"
+
+type Slide =
+  | { kind: "image"; id: string; url: string }
+  | { kind: "video"; id: string; fileId: string }
+  | { kind: "model3d"; id: string; src: string }
 
 type ImageGalleryProps = {
   images: HttpTypes.StoreProductImage[]
+  title?: string
+  driveVideoId?: string | null
+  model3dUrl?: string | null
+  currentLocale?: string | null
 }
 
-const ImageGallery = ({ images }: ImageGalleryProps) => {
+/**
+ * AliExpress-style gallery: one big image, thumbnail carousel beside it on
+ * desktop / below it on mobile, arrows + swipe + counter. The supplier
+ * video and the 3D viewer are extra slides at the end; both stay lazy
+ * (nothing loads until the shopper opens that slide and clicks).
+ */
+const ImageGallery = ({
+  images,
+  title = "",
+  driveVideoId,
+  model3dUrl,
+  currentLocale,
+}: ImageGalleryProps) => {
+  const strings = t(currentLocale)
+  const slides: Slide[] = [
+    ...images
+      .filter((i) => !!i.url)
+      .map((i) => ({ kind: "image" as const, id: i.id, url: i.url! })),
+    ...(driveVideoId
+      ? [{ kind: "video" as const, id: "drive-video", fileId: driveVideoId }]
+      : []),
+    ...(model3dUrl
+      ? [{ kind: "model3d" as const, id: "model-3d", src: model3dUrl }]
+      : []),
+  ]
+
+  const [index, setIndex] = useState(0)
+  const [zoom, setZoom] = useState(false)
+  const [origin, setOrigin] = useState("50% 50%")
+  const touchX = useRef<number | null>(null)
+  const thumbsRef = useRef<HTMLDivElement>(null)
+
+  // Variant change can shrink the image list: never point past the end.
+  const safeIndex = Math.min(index, Math.max(slides.length - 1, 0))
+  const current = slides[safeIndex]
+
+  const go = useCallback(
+    (next: number) => {
+      if (!slides.length) return
+      setIndex(((next % slides.length) + slides.length) % slides.length)
+      setZoom(false)
+    },
+    [slides.length]
+  )
+
+  // Keep the active thumbnail visible in its carousel.
+  useEffect(() => {
+    const el = thumbsRef.current?.children[safeIndex] as
+      | HTMLElement
+      | undefined
+    el?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" })
+  }, [safeIndex])
+
+  if (!slides.length) {
+    return (
+      <div className="aspect-square w-full rounded-2xl bg-[#1a1a20]" />
+    )
+  }
+
+  const firstImageUrl = slides.find((s) => s.kind === "image")?.url
+
   return (
-    <div className="flex items-start relative">
-      <div className="flex flex-col flex-1 small:mx-16 gap-y-4">
-        {images.map((image, index) => {
-          return (
-            <Container
-              key={image.id}
-              className="relative aspect-[29/34] w-full overflow-hidden bg-ui-bg-subtle"
-              id={image.id}
+    <div dir="ltr" className="flex flex-col small:flex-row gap-3 px-4 small:px-0">
+      {/* Main stage */}
+      <div
+        className="relative order-1 small:order-2 flex-1 aspect-square small:aspect-[4/5] overflow-hidden rounded-2xl bg-[#1a1a20] border border-[#30303a] select-none"
+        data-testid="product-gallery"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") go(safeIndex - 1)
+          if (e.key === "ArrowRight") go(safeIndex + 1)
+        }}
+        onTouchStart={(e) => {
+          touchX.current = e.touches[0].clientX
+        }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return
+          const dx = e.changedTouches[0].clientX - touchX.current
+          if (Math.abs(dx) > 40) go(safeIndex + (dx < 0 ? 1 : -1))
+          touchX.current = null
+        }}
+        onMouseMove={(e) => {
+          if (current.kind !== "image") return
+          const r = e.currentTarget.getBoundingClientRect()
+          setOrigin(
+            `${((e.clientX - r.left) / r.width) * 100}% ${
+              ((e.clientY - r.top) / r.height) * 100
+            }%`
+          )
+        }}
+        onMouseEnter={() => current.kind === "image" && setZoom(true)}
+        onMouseLeave={() => setZoom(false)}
+      >
+        {current.kind === "image" && (
+          <Image
+            key={current.id}
+            src={current.url}
+            alt={title || `Product image ${safeIndex + 1}`}
+            fill
+            priority={safeIndex === 0}
+            sizes="(max-width: 768px) 100vw, 700px"
+            className="object-cover transition-transform duration-200"
+            style={{
+              transform: zoom ? "scale(1.7)" : "scale(1)",
+              transformOrigin: origin,
+            }}
+          />
+        )}
+        {current.kind === "video" && (
+          <div className="absolute inset-0 overflow-y-auto p-3 flex items-start justify-center">
+            <DriveVideoFacade
+              fileId={current.fileId}
+              alt={title}
+              currentLocale={currentLocale}
+            />
+          </div>
+        )}
+        {current.kind === "model3d" && (
+          <div className="absolute inset-0 overflow-y-auto p-3 flex flex-col justify-center">
+            <ModelViewer3D
+              src={current.src}
+              alt={title}
+              currentLocale={currentLocale}
+            />
+          </div>
+        )}
+
+        {slides.length > 1 && (
+          <>
+            <button
+              type="button"
+              aria-label="Previous photo"
+              onClick={() => go(safeIndex - 1)}
+              className="absolute left-2 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-xl text-[#f2f2f2] hover:bg-[#ccff00] hover:text-black transition-colors"
             >
-              {!!image.url && (
+              ‹
+            </button>
+            <button
+              type="button"
+              aria-label="Next photo"
+              onClick={() => go(safeIndex + 1)}
+              className="absolute right-2 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-xl text-[#f2f2f2] hover:bg-[#ccff00] hover:text-black transition-colors"
+            >
+              ›
+            </button>
+            <span className="absolute bottom-2 right-2 z-10 rounded-full bg-black/60 px-2.5 py-1 text-xs font-bold text-[#f2f2f2]">
+              {safeIndex + 1}/{slides.length}
+            </span>
+          </>
+        )}
+      </div>
+
+      {/* Thumbnail carousel: below on mobile, beside on desktop */}
+      {slides.length > 1 && (
+        <div
+          ref={thumbsRef}
+          className="order-2 small:order-1 flex small:flex-col gap-2 overflow-x-auto small:overflow-x-visible small:overflow-y-auto small:max-h-[640px] pb-1 small:pb-0 small:pr-1"
+          data-testid="product-gallery-thumbs"
+        >
+          {slides.map((slide, i) => (
+            <button
+              key={slide.id}
+              type="button"
+              onClick={() => go(i)}
+              onMouseEnter={() => go(i)}
+              aria-label={
+                slide.kind === "video"
+                  ? strings.watchVideo
+                  : slide.kind === "model3d"
+                    ? strings.view3d
+                    : `Photo ${i + 1}`
+              }
+              aria-pressed={i === safeIndex}
+              className={
+                "relative h-16 w-16 small:h-20 small:w-20 shrink-0 overflow-hidden rounded-xl border-2 bg-[#1a1a20] transition-colors " +
+                (i === safeIndex
+                  ? "border-[#ccff00]"
+                  : "border-[#30303a] opacity-70 hover:opacity-100 hover:border-[#f2f2f2]")
+              }
+            >
+              {slide.kind === "image" && (
                 <Image
-                  src={image.url}
-                  priority={index <= 2 ? true : false}
-                  className="absolute inset-0 rounded-rounded"
-                  alt={`Product image ${index + 1}`}
+                  src={slide.url}
+                  alt=""
                   fill
-                  sizes="(max-width: 576px) 280px, (max-width: 768px) 360px, (max-width: 992px) 480px, 800px"
-                  style={{
-                    objectFit: "cover",
-                  }}
+                  loading="lazy"
+                  sizes="80px"
+                  className="object-cover"
                 />
               )}
-            </Container>
-          )
-        })}
-      </div>
+              {slide.kind === "video" && (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`https://drive.google.com/thumbnail?id=${encodeURIComponent(
+                      slide.fileId
+                    )}&sz=w200`}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ccff00] text-xs text-black">
+                      ▶
+                    </span>
+                  </span>
+                </>
+              )}
+              {slide.kind === "model3d" && (
+                <>
+                  {firstImageUrl && (
+                    <Image
+                      src={firstImageUrl}
+                      alt=""
+                      fill
+                      loading="lazy"
+                      sizes="80px"
+                      className="object-cover opacity-60"
+                    />
+                  )}
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="rounded-full bg-[#ccff00] px-2 py-0.5 text-xs font-black text-black">
+                      3D
+                    </span>
+                  </span>
+                </>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

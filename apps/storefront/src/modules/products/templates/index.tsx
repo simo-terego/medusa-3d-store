@@ -6,8 +6,6 @@ import ProductOnboardingCta from "@modules/products/components/product-onboardin
 import ProductTabs from "@modules/products/components/product-tabs"
 import RelatedProducts from "@modules/products/components/related-products"
 import ProductInfo from "@modules/products/templates/product-info"
-import ModelViewer3D from "@modules/products/components/model-viewer-3d"
-import DriveVideoFacade from "@modules/products/components/drive-video-facade"
 import SkeletonRelatedProducts from "@modules/skeletons/templates/skeleton-related-products"
 import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
@@ -40,26 +38,8 @@ const ProductTemplate: React.FC<ProductTemplateProps> = async ({
           <ProductTabs product={product} locale={locale} />
         </div>
         <div className="block w-full relative">
-          <VariantImageGallery product={product} />
-          {typeof product.metadata?.drive_video_id === "string" &&
-            product.metadata.drive_video_id && (
-              <div className="mt-4 px-4 small:px-0">
-                <DriveVideoFacade
-                  fileId={product.metadata.drive_video_id}
-                  alt={product.title}
-                  currentLocale={locale}
-                />
-              </div>
-            )}
-          {typeof product.metadata?.model_3d_url === "string" && (
-            <div className="mt-4 px-4 small:px-0">
-              <ModelViewer3D
-                src={product.metadata.model_3d_url}
-                alt={product.title}
-                currentLocale={locale}
-              />
-            </div>
-          )}
+          {/* Gallery includes video + 3D as extra slides (lazy on click) */}
+          <VariantImageGallery product={product} currentLocale={locale} />
         </div>
         <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-12">
           <ProductOnboardingCta />
