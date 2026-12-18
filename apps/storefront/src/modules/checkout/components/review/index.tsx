@@ -23,7 +23,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
     (cart.payment_collection || paidByGiftcard)
 
   return (
-    <div className="bg-[#141414]">
+    <div className="bg-[#1a1a20]">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"

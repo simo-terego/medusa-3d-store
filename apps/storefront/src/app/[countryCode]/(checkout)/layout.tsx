@@ -10,8 +10,8 @@ export default async function CheckoutLayout({
 }) {
   const strings = t(await getLocale())
   return (
-    <div className="w-full bg-[#0a0a0a] text-white relative small:min-h-screen">
-      <div className="h-16 bg-[#0a0a0a] border-b border-[#2a2a2a]">
+    <div className="w-full bg-[#121216] text-[#f2f2f2] relative small:min-h-screen">
+      <div className="h-16 bg-[#121216] border-b border-[#30303a]">
         <nav className="flex h-full items-center content-container justify-between">
           <LocalizedClientLink
             href="/cart"

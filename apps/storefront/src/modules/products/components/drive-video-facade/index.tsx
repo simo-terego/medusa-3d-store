@@ -45,7 +45,7 @@ export default function DriveVideoFacade({
     <button
       type="button"
       onClick={() => setPlaying(true)}
-      className="relative block w-full max-w-[420px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-[#141414] group"
+      className="relative block w-full max-w-[420px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-[#1a1a20] group"
       data-testid="drive-video-facade"
       aria-label={strings.watchVideo}
     >
@@ -62,7 +62,7 @@ export default function DriveVideoFacade({
         <span className="flex items-center justify-center w-16 h-16 rounded-full bg-[#ccff00] text-black text-2xl shadow-[0_0_30px_rgba(204,255,0,0.45)]">
           ▶
         </span>
-        <span className="px-4 py-2 rounded-full bg-black/70 text-white font-bold">
+        <span className="px-4 py-2 rounded-full bg-black/70 text-[#f2f2f2] font-bold">
           {strings.watchVideo}
         </span>
       </span>

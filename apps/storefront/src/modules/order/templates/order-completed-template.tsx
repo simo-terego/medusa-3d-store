@@ -25,11 +25,11 @@ export default async function OrderCompletedTemplate({
   const isOnboarding = cookies.get("_medusa_onboarding")?.value === "true"
 
   return (
-    <div className="py-6 min-h-[calc(100vh-64px)] bg-[#0a0a0a] text-white">
+    <div className="py-6 min-h-[calc(100vh-64px)] bg-[#121216] text-[#f2f2f2]">
       <div className="content-container flex flex-col justify-center items-center gap-y-10 max-w-4xl h-full w-full">
         {isOnboarding && <OnboardingCta orderId={order.id} />}
         <div
-          className="flex flex-col gap-4 max-w-4xl h-full bg-[#141414] text-white border border-[#2a2a2a] rounded-lg w-full py-10 px-6"
+          className="flex flex-col gap-4 max-w-4xl h-full bg-[#1a1a20] text-[#f2f2f2] border border-[#30303a] rounded-lg w-full py-10 px-6"
           data-testid="order-complete-container"
         >
           <Heading

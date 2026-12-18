@@ -9,7 +9,7 @@ const Hero = async () => {
   const strings = t(locale)
 
   return (
-    <div className="w-full border-b border-ui-border-base relative bg-[#0a0a0a]">
+    <div className="w-full border-b border-ui-border-base relative bg-[#121216]">
       <div className="content-container grid small:grid-cols-2 gap-10 items-center py-16 small:py-24">
         <div className="flex flex-col gap-6">
           <Heading
@@ -31,7 +31,7 @@ const Hero = async () => {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-[#2a2a2a] bg-[#141414] p-6 shadow-[0_0_60px_rgba(204,255,0,0.15)] flex flex-col gap-4">
+        <div className="rounded-3xl border border-[#30303a] bg-[#1a1a20] p-6 shadow-[0_0_60px_rgba(204,255,0,0.15)] flex flex-col gap-4">
           <div>
             <Heading level="h2" className="text-2xl text-ui-fg-base">
               {strings.hero3dTitle}

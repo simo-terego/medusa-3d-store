@@ -35,9 +35,9 @@
   select:-webkit-autofill,
   select:-webkit-autofill:hover,
   select:-webkit-autofill:focus {
-    border: 1px solid #2a2a2a;
-    -webkit-text-fill-color: #ffffff;
-    -webkit-box-shadow: 0 0 0px 1000px #141414 inset;
+    border: 1px solid #30303a;
+    -webkit-text-fill-color: #f2f2f2;
+    -webkit-box-shadow: 0 0 0px 1000px #1a1a20 inset;
     transition: background-color 5000s ease-in-out 0s;
   }
 
@@ -55,7 +55,7 @@
   }
 
   .contrast-btn {
-    @apply px-4 py-2 border border-black rounded-full hover:bg-black hover:text-white transition-colors duration-200 ease-in;
+    @apply px-4 py-2 border border-black rounded-full hover:bg-black hover:text-[#f2f2f2] transition-colors duration-200 ease-in;
   }
 
   .text-xsmall-regular {
@@ -113,57 +113,57 @@
 
 /* Casa Jemla theme: black + volt neon + big 3D (Simo, 2026-12-18) */
 :root, .light, .dark {
-  --bg-base: #0a0a0a;
-  --bg-subtle: #0a0a0a;
-  --bg-subtle-hover: #141414;
-  --bg-subtle-pressed: #1c1c1c;
-  --bg-component: #141414;
-  --bg-component-hover: #1c1c1c;
-  --bg-component-pressed: #1c1c1c;
-  --bg-field: #141414;
-  --bg-field-hover: #1c1c1c;
-  --bg-field-component: #1c1c1c;
+  --bg-base: #121216;
+  --bg-subtle: #121216;
+  --bg-subtle-hover: #1a1a20;
+  --bg-subtle-pressed: #22222a;
+  --bg-component: #1a1a20;
+  --bg-component-hover: #22222a;
+  --bg-component-pressed: #22222a;
+  --bg-field: #1a1a20;
+  --bg-field-hover: #22222a;
+  --bg-field-component: #22222a;
   --bg-highlight: rgba(204, 255, 0, 0.14);
   --bg-highlight-hover: rgba(204, 255, 0, 0.22);
   --bg-interactive: #ccff00;
   --bg-overlay: rgba(0, 0, 0, 0.72);
-  --bg-disabled: #1c1c1c;
-  --fg-base: #ffffff;
-  --fg-subtle: #a3a3a3;
-  --fg-muted: #a3a3a3;
-  --fg-disabled: #525252;
+  --bg-disabled: #22222a;
+  --fg-base: #f2f2f2;
+  --fg-subtle: #b8b8c0;
+  --fg-muted: #b8b8c0;
+  --fg-disabled: #6b6b76;
   --fg-interactive: #ccff00;
   --fg-interactive-hover: #d9ff4d;
-  --fg-on-inverted: #0a0a0a;
-  --fg-on-color: #0a0a0a;
-  --border-base: #2a2a2a;
-  --border-strong: #3a3a3a;
+  --fg-on-inverted: #121216;
+  --fg-on-color: #121216;
+  --border-base: #30303a;
+  --border-strong: #3d3d48;
   --border-interactive: #ccff00;
   --button-inverted: #ccff00;
   --button-inverted-hover: #d9ff4d;
   --button-inverted-pressed: #b8e600;
-  --button-neutral: #1c1c1c;
-  --button-neutral-hover: #262626;
-  --button-neutral-pressed: #2a2a2a;
-  --tag-neutral-bg: #1c1c1c;
-  --tag-neutral-text: #ffffff;
-  --tag-neutral-border: #2a2a2a;
-  --contrast-bg-base: #141414;
-  --contrast-bg-subtle: #1c1c1c;
-  --contrast-fg-primary: #ffffff;
-  --contrast-fg-secondary: #a3a3a3;
+  --button-neutral: #22222a;
+  --button-neutral-hover: #2a2a33;
+  --button-neutral-pressed: #30303a;
+  --tag-neutral-bg: #22222a;
+  --tag-neutral-text: #f2f2f2;
+  --tag-neutral-border: #30303a;
+  --contrast-bg-base: #1a1a20;
+  --contrast-bg-subtle: #22222a;
+  --contrast-fg-primary: #f2f2f2;
+  --contrast-fg-secondary: #b8b8c0;
 }
-html, body { background: #0a0a0a; color: #ffffff; }
-::selection { background: #ccff00; color: #0a0a0a; }
+html, body { background: #121216; color: #f2f2f2; }
+::selection { background: #ccff00; color: #121216; }
 a:hover { color: #ccff00; }
-header { background: #0a0a0a !important; border-color: #2a2a2a !important; }
+header { background: #121216 !important; border-color: #30303a !important; }
 
 /* Dark consistency safety net: no white panels anywhere (Simo: "alwan mkharb9a") */
-input, select, textarea { background-color: #141414; color: #ffffff; border-color: #2a2a2a; }
-input::placeholder, textarea::placeholder { color: #737373; }
-select option { background-color: #141414; color: #ffffff; }
-footer { background: #0a0a0a !important; border-color: #2a2a2a !important; }
+input, select, textarea { background-color: #1a1a20; color: #f2f2f2; border-color: #30303a; }
+input::placeholder, textarea::placeholder { color: #8a8a94; }
+select option { background-color: #1a1a20; color: #f2f2f2; }
+footer { background: #121216 !important; border-color: #30303a !important; }
 
 /* Checkout + order confirmation: never white (Simo screenshots 2026-12-18) */
-[data-testid="checkout-container"], [data-testid="order-complete-container"] { background: #0a0a0a; color: #ffffff; }
-[data-testid="checkout-container"] table, [data-testid="order-complete-container"] table { color: #ffffff; }
+[data-testid="checkout-container"], [data-testid="order-complete-container"] { background: #121216; color: #f2f2f2; }
+[data-testid="checkout-container"] table, [data-testid="order-complete-container"] table { color: #f2f2f2; }

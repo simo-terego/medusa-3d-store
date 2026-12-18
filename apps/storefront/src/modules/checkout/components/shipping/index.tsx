@@ -86,7 +86,7 @@ const Shipping: React.FC<ShippingProps> = ({
   }, [isOpen])
 
   return (
-    <div className="bg-[#141414]">
+    <div className="bg-[#1a1a20]">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
@@ -118,7 +118,7 @@ const Shipping: React.FC<ShippingProps> = ({
         )}
       </div>
       <p
-        className="txt-medium text-white bg-[#1c1c1c] border border-[#2a2a2a] rounded-rounded px-6 py-4"
+        className="txt-medium text-[#f2f2f2] bg-[#22222a] border border-[#30303a] rounded-rounded px-6 py-4"
         data-testid="shipping-auto-summary"
       >
         {summaryLine}

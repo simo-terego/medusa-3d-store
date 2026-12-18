@@ -10,8 +10,8 @@ const SkeletonCartPage = () => {
     <div className="py-12">
       <div className="content-container">
         <div className="grid grid-cols-1 small:grid-cols-[1fr_360px] gap-x-40">
-          <div className="flex flex-col bg-[#141414] p-6 gap-y-6">
-            <div className="bg-[#141414] flex items-start justify-between">
+          <div className="flex flex-col bg-[#1a1a20] p-6 gap-y-6">
+            <div className="bg-[#1a1a20] flex items-start justify-between">
               <div className="flex flex-col gap-y-2">
                 <div className="w-60 h-8 bg-[#262626] animate-pulse" />
                 <div className="w-48 h-6 bg-[#262626] animate-pulse" />

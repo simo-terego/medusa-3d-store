@@ -72,7 +72,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
           </span>
         </div>
       </div>
-      <div className="h-px w-full border-b border-[#2a2a2a] my-4" />
+      <div className="h-px w-full border-b border-[#30303a] my-4" />
       <div className="flex items-center justify-between text-ui-fg-base mb-2 txt-medium ">
         <span>{strings.total}</span>
         <span
@@ -83,7 +83,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
           {convertToLocale({ amount: total ?? 0, currency_code })}
         </span>
       </div>
-      <div className="h-px w-full border-b border-[#2a2a2a] mt-4" />
+      <div className="h-px w-full border-b border-[#30303a] mt-4" />
     </div>
   )
 }

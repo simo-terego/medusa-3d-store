@@ -63,7 +63,7 @@ export default function ModelViewer3D({
       el.style.width = "100%"
       el.style.height = "480px"
       el.style.background =
-        "radial-gradient(circle at 50% 40%, #1c1c1c 0%, #0a0a0a 70%)"
+        "radial-gradient(circle at 50% 40%, #22222a 0%, #121216 70%)"
       el.style.borderRadius = "16px"
       viewerRef.current = el as HTMLElement & { variantName?: string }
       hostRef.current.replaceChildren(el)
@@ -94,7 +94,7 @@ export default function ModelViewer3D({
       <div className="relative">
         <div ref={hostRef} data-testid="model-viewer-host" />
         {!ready && (
-          <div className="h-[480px] flex items-center justify-center rounded-2xl bg-[#141414] text-white">
+          <div className="h-[480px] flex items-center justify-center rounded-2xl bg-[#1a1a20] text-[#f2f2f2]">
             {strings.loading3d}
           </div>
         )}
@@ -111,8 +111,8 @@ export default function ModelViewer3D({
               className={
                 "flex items-center gap-2 px-3 py-2 rounded-full border text-sm transition-colors " +
                 (variant === c.code
-                  ? "bg-[#141414] text-white border-[#0b1e3a]"
-                  : "bg-[#141414] text-ui-fg-base border-ui-border-base hover:border-ui-fg-base")
+                  ? "bg-[#1a1a20] text-[#f2f2f2] border-[#0b1e3a]"
+                  : "bg-[#1a1a20] text-ui-fg-base border-ui-border-base hover:border-ui-fg-base")
               }
             >
               <span

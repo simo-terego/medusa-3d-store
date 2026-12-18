@@ -12,7 +12,7 @@ const CheckoutSummary = async ({ cart }: { cart: HttpTypes.StoreCart }) => {
   const strings = t(await getLocale())
   return (
     <div className="sticky top-0 flex flex-col-reverse small:flex-col gap-y-8 py-8 small:py-0 ">
-      <div className="w-full bg-[#141414] text-white border border-[#2a2a2a] rounded-lg p-6 flex flex-col">
+      <div className="w-full bg-[#1a1a20] text-[#f2f2f2] border border-[#30303a] rounded-lg p-6 flex flex-col">
         <Divider className="my-6 small:hidden" />
         <Heading
           level="h2"

@@ -50,7 +50,7 @@ const OrderSummary = async ({ order }: OrderSummaryProps) => {
             <span>{getAmount(order.tax_total)}</span>
           </div>
         </div>
-        <div className="h-px w-full border-b border-[#2a2a2a] border-dashed my-4" />
+        <div className="h-px w-full border-b border-[#30303a] border-dashed my-4" />
         <div className="flex items-center justify-between text-base-regular text-ui-fg-base mb-2">
           <span>{strings.grandTotal}</span>
           <span>{getAmount(order.total)}</span>

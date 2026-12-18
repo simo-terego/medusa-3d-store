@@ -7,7 +7,7 @@ import { useLocaleStrings } from "@lib/hooks/use-locale-strings"
 const SignInPrompt = () => {
   const strings = useLocaleStrings()
   return (
-    <div className="bg-[#141414] flex items-center justify-between">
+    <div className="bg-[#1a1a20] flex items-center justify-between">
       <div>
         <Heading level="h2" className="txt-xlarge">
           {strings.alreadyAccount}

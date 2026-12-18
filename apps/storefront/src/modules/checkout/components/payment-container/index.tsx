@@ -35,7 +35,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
       value={paymentProviderId}
       disabled={disabled}
       className={clx(
-        "flex flex-col gap-y-2 text-small-regular text-white bg-[#1c1c1c] cursor-pointer py-4 border border-[#2a2a2a] rounded-rounded px-8 mb-2 hover:border-[#ccff00]",
+        "flex flex-col gap-y-2 text-small-regular text-[#f2f2f2] bg-[#22222a] cursor-pointer py-4 border border-[#30303a] rounded-rounded px-8 mb-2 hover:border-[#ccff00]",
         {
           "border-ui-border-interactive":
             selectedPaymentOptionId === paymentProviderId,

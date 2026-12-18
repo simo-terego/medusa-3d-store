@@ -42,7 +42,7 @@ const Addresses = ({
   const strings = useLocaleStrings()
 
   return (
-    <div className="bg-[#141414]">
+    <div className="bg-[#1a1a20]">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
