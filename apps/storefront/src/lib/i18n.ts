@@ -49,7 +49,7 @@ const strings = {
     addedToCart: "تزاد للسلة ✓",
     inStock: "متوفر",
     outOfStock: "سالا من الستوك",
-    selectVariant: "ختار الحجم",
+    selectVariant: "ختار الحجم", choose: "ختار", productInfo: "معلومات المنتج", shippingReturns: "التوصيل والإرجاع", material: "المادة", origin: "بلد المنشأ", type: "النوع", weight: "الوزن", dimensions: "الأبعاد", fastDelivery: "توصيل سريع", fastDeliveryText: "التوصيل 24–48 ساعة، والدفع عند الاستلام.", exchanges: "تبديل ساهل", exchangesText: "المقاس ما جاكش؟ كنبدلو ليك المنتج.", returns: "إرجاع ساهل", returnsText: "تواصل معانا في واتساب وغنعاونوك في الإرجاع.",
     selectOptions: "ختار الاختيارات",
     subtotal: "المجموع",
     goToCart: "مشي للسلة",
@@ -169,7 +169,7 @@ const strings = {
     addedToCart: "Ajouté au panier ✓",
     inStock: "En stock",
     outOfStock: "Rupture de stock",
-    selectVariant: "Choisir la taille",
+    selectVariant: "Choisir la taille", choose: "Choisir", productInfo: "Informations produit", shippingReturns: "Livraison & retours", material: "Matière", origin: "Pays d'origine", type: "Type", weight: "Poids", dimensions: "Dimensions", fastDelivery: "Livraison rapide", fastDeliveryText: "Livraison 24–48 h, paiement à la livraison.", exchanges: "Échange simple", exchangesText: "La taille ne convient pas ? Nous échangeons le produit.", returns: "Retours faciles", returnsText: "Contactez-nous sur WhatsApp pour le retour.",
     selectOptions: "Choisir les options",
     subtotal: "Sous-total",
     goToCart: "Voir le panier",
@@ -289,7 +289,7 @@ const strings = {
     addedToCart: "Added to cart ✓",
     inStock: "In stock",
     outOfStock: "Out of stock",
-    selectVariant: "Select size",
+    selectVariant: "Select size", choose: "Select", productInfo: "Product information", shippingReturns: "Shipping & returns", material: "Material", origin: "Country of origin", type: "Type", weight: "Weight", dimensions: "Dimensions", fastDelivery: "Fast delivery", fastDeliveryText: "Delivery in 24–48 hours, cash on delivery.", exchanges: "Simple exchanges", exchangesText: "Wrong fit? We will exchange your product.", returns: "Easy returns", returnsText: "Contact us on WhatsApp and we will help with the return.",
     selectOptions: "Select options",
     subtotal: "Subtotal",
     goToCart: "Go to cart",
@@ -390,3 +390,15 @@ const strings = {
 export type Strings = Record<keyof (typeof strings)["ar"], string>
 export const t = (locale?: string | null): Strings =>
   isFrench(locale) ? strings.fr : isEnglish(locale) ? strings.en : strings.ar
+
+export const optionTitle = (title: string, locale?: string) => {
+  const map: Record<string, Record<string,string>> = {
+    "المقاس": { fr: "la taille", en: "size" }, "مقاس نسائي": { fr: "la pointure", en: "size" },
+    "مقاس الجينز": { fr: "la taille", en: "size" }, "مقاس القمصان": { fr: "la taille", en: "size" },
+    "اللون": { fr: "la couleur", en: "color" }, "لون الجلد": { fr: "la couleur du cuir", en: "leather color" },
+    "لون الملابس": { fr: "la couleur", en: "color" }, "لون الساعة": { fr: "la couleur", en: "color" },
+    "النوع": { fr: "le type", en: "type" }, "الاختيار": { fr: "l'option", en: "option" },
+  }
+  const lang = (locale || "ar").slice(0,2)
+  return map[title]?.[lang] ?? title
+}

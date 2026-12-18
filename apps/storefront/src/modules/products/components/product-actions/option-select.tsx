@@ -1,6 +1,7 @@
 import { HttpTypes } from "@medusajs/types"
 import { clx } from "@modules/common/components/ui"
 import React from "react"
+import { t, optionTitle } from "@lib/i18n"
 
 type OptionSelectProps = {
   option: HttpTypes.StoreProductOption
@@ -9,6 +10,8 @@ type OptionSelectProps = {
   title: string
   name: string
   disabled: boolean
+  allowedValues?: string[]
+  locale?: string
   "data-testid"?: string
 }
 
@@ -20,12 +23,17 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
   name,
   "data-testid": dataTestId,
   disabled,
+  allowedValues,
+  locale,
 }) => {
-  const filteredOptions = (option.values ?? []).map((v) => v.value)
+  const chooseLabel = (t(locale as any) as any).choose ?? "Select"
+  const translatedTitle = optionTitle(title, locale)
+  const all = (option.values ?? []).map((v) => v.value)
+  const filteredOptions = allowedValues?.length ? all.filter(v=>allowedValues.includes(v)) : all
 
   return (
     <fieldset className="flex flex-col gap-y-3" disabled={disabled}>
-      <legend className="text-sm mb-3">Select {title}</legend>
+      <legend className="text-sm mb-3">{chooseLabel} {translatedTitle}</legend>
       <div
         className="flex flex-wrap justify-between gap-2"
         data-testid={dataTestId}

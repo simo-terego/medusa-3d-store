@@ -196,6 +196,8 @@ export default function ProductActions({
                         current={options[option.id]}
                         updateOption={setOptionValue}
                         title={option.title ?? ""}
+                        locale={currentLocale ?? undefined}
+                        allowedValues={Array.from(new Set((product.variants||[]).flatMap(v=>(v.options||[]).filter(o=>o.option_id===option.id).map(o=>o.value))))}
                         name={`options[${option.id}]`}
                         data-testid="product-options"
                         disabled={!!disabled || isAdding}
