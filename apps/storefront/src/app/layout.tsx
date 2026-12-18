@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" data-mode="light">
+    <html lang="ar" dir="rtl" data-mode="light" suppressHydrationWarning>
       <head>
         <link rel="ucp" href="/.well-known/ucp" />
       </head>
