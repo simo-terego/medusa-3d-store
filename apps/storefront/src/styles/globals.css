@@ -110,3 +110,49 @@
     @apply text-[32px] leading-[44px] font-semibold;
   }
 }
+
+/* Casa Jemla theme: black + volt neon + big 3D (Simo, 2026-12-18) */
+:root {
+  --bg-base: #0a0a0a;
+  --bg-subtle: #0a0a0a;
+  --bg-subtle-hover: #141414;
+  --bg-subtle-pressed: #1c1c1c;
+  --bg-component: #141414;
+  --bg-component-hover: #1c1c1c;
+  --bg-component-pressed: #1c1c1c;
+  --bg-field: #141414;
+  --bg-field-hover: #1c1c1c;
+  --bg-field-component: #1c1c1c;
+  --bg-highlight: rgba(204, 255, 0, 0.14);
+  --bg-highlight-hover: rgba(204, 255, 0, 0.22);
+  --bg-interactive: #ccff00;
+  --bg-overlay: rgba(0, 0, 0, 0.72);
+  --bg-disabled: #1c1c1c;
+  --fg-base: #ffffff;
+  --fg-subtle: #a3a3a3;
+  --fg-muted: #a3a3a3;
+  --fg-disabled: #525252;
+  --fg-interactive: #ccff00;
+  --fg-interactive-hover: #d9ff4d;
+  --fg-on-inverted: #0a0a0a;
+  --fg-on-color: #0a0a0a;
+  --border-base: #2a2a2a;
+  --border-strong: #3a3a3a;
+  --border-interactive: #ccff00;
+  --button-inverted: #ccff00;
+  --button-inverted-hover: #d9ff4d;
+  --button-inverted-pressed: #b8e600;
+  --button-neutral: #1c1c1c;
+  --button-neutral-hover: #262626;
+  --button-neutral-pressed: #2a2a2a;
+  --tag-neutral-bg: #1c1c1c;
+  --tag-neutral-text: #ffffff;
+  --tag-neutral-border: #2a2a2a;
+  --contrast-bg-base: #141414;
+  --contrast-bg-subtle: #1c1c1c;
+  --contrast-fg-primary: #ffffff;
+  --contrast-fg-secondary: #a3a3a3;
+}
+html, body { background: #0a0a0a; color: #ffffff; }
+::selection { background: #ccff00; color: #0a0a0a; }
+a:hover { color: #ccff00; }

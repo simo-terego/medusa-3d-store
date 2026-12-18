@@ -27,6 +27,7 @@ import type { ExecArgs } from "@medusajs/framework/types"
 
 const FR_LOCALE = "fr-FR"
 const COLLECTION_HANDLE = "new-drop"
+const NO_PHOTO_HANDLES = ["codoutfit-pack-3-jeans", "codoutfit-jean", "codoutfit-pack-4-chemises", "ktof-ensemble-femme"]
 const DEMO_HANDLES = [
   "runner-x1", "air-flex", "street-low", "retro-high", "trail-grip",
   "court-white", "neon-pulse", "urban-knit", "oversize-hoodie",
@@ -54,8 +55,8 @@ const PRODUCTS: Def[] = [
     supplier: "Moul Sbardila (Fès) via Affipartner",
     source: "https://sbardila.affipartner.com/",
     sizes: ["40", "41", "42", "43", "44", "45"], colors: ["أسود", "أبيض", "أحمر"],
-    sizeOption: "المقاس", thumbnail: "/products/moul-sbardila-baskets.svg",
-    images: ["/products/moul-sbardila-baskets.svg"], model3d: true,
+    sizeOption: "المقاس", thumbnail: "/products/moul-sbardila-noire.png",
+    images: ["/products/moul-sbardila-noire.png", "/products/moul-sbardila-blanche.png"], model3d: true,
     ar: { title: "سبرديلة مول سبرديلة — فاس", description: "باسكيت قصيرة مصنوعة في فاس، مقاسات 40–45. شوفها بـ3D وبدّل اللون قبل ما تطلب. الدفع عند الاستلام." },
     fr: { title: "Baskets Moul Sbardila — Fès", description: "Baskets basses fabriquées à Fès, pointures 40–45. Voyez-les en 3D et changez de couleur avant de commander. Paiement à la livraison." } },
   { handle: "simac-sabot-femme", category: "أحذية جلد", price: 249, cost: "110",
@@ -88,16 +89,16 @@ const PRODUCTS: Def[] = [
     supplier: "BROXE (Casablanca, Oulfa) via Affipartner",
     source: "https://affipartner.com/fr/businesses/",
     sizes: ["S", "M", "L", "XL"], colors: ["أسود", "أبيض", "أزرق"],
-    sizeOption: "المقاس", thumbnail: "/products/broxe-polo.svg",
-    images: ["/products/broxe-polo.svg"],
+    sizeOption: "المقاس", thumbnail: "/products/broxe-polo.webp",
+    images: ["/products/broxe-polo.webp"],
     ar: { title: "بولو بريميوم BROXE", description: "بولو رجالي بريميوم مصنوع في الدار البيضاء. الدفع عند الاستلام." },
     fr: { title: "Polo premium BROXE", description: "Polo homme premium fabriqué à Casablanca. Paiement à la livraison." } },
   { handle: "broxe-survetement", category: "حوايج", price: 399, cost: "90-200",
     supplier: "BROXE (Casablanca, Oulfa) via Affipartner",
     source: "https://affipartner.com/fr/businesses/",
     sizes: ["S", "M", "L", "XL"], colors: ["أسود", "بيج", "أزرق"],
-    sizeOption: "المقاس", thumbnail: "/products/broxe-survetement.svg",
-    images: ["/products/broxe-survetement.svg"],
+    sizeOption: "المقاس", thumbnail: "/products/broxe-survetement.webp",
+    images: ["/products/broxe-survetement.webp"],
     ar: { title: "سيرفيت بريميوم BROXE", description: "سيرفيت رجالي بريميوم مصنوع في الدار البيضاء، راحة وستايل. الدفع عند الاستلام." },
     fr: { title: "Survêtement premium BROXE", description: "Survêtement homme premium fabriqué à Casablanca. Paiement à la livraison." } },
   { handle: "ktof-ensemble-femme", category: "ملابس نسائية", price: 199, cost: "75",
@@ -141,8 +142,8 @@ const PRODUCTS: Def[] = [
     source: "https://codoutfit.ma/fr/",
     sizes: ["S", "M", "L", "XL"], colors: ["أسود", "رمادي", "بيج"],
     sizeOption: "المقاس", colorOption: "لون الملابس",
-    thumbnail: "/products/codoutfit-pack-3-sweatshirts.svg",
-    images: ["/products/codoutfit-pack-3-sweatshirts.svg"],
+    thumbnail: "/products/codoutfit-sweat-beige.webp",
+    images: ["/products/codoutfit-sweat-beige.webp", "/products/codoutfit-sweat-gris.webp", "/products/codoutfit-sweat-noir.webp"],
     ar: { title: "باك 3 سويتشيرت رجالي", description: "3 سويتشيرتات: أسود، رمادي وبيج رملي. قطن ناعم ومريح، 133 درهم للقطعة. الدفع عند الاستلام." },
     fr: { title: "Pack 3 sweatshirts homme", description: "3 sweatshirts : noir, gris et beige sable. Coton doux, 133 DH la pièce. Paiement à la livraison." } },
   { handle: "codoutfit-pack-3-hoodies", category: "حوايج", price: 399, cost: "a-confirmer",
@@ -150,8 +151,8 @@ const PRODUCTS: Def[] = [
     source: "https://codoutfit.ma/fr/",
     sizes: ["S", "M", "L", "XL"], colors: ["أخضر", "رمادي", "أسود"],
     sizeOption: "المقاس", colorOption: "لون الملابس",
-    thumbnail: "/products/codoutfit-pack-3-hoodies.svg",
-    images: ["/products/codoutfit-pack-3-hoodies.svg"],
+    thumbnail: "/products/codoutfit-hoodie-menthe.webp",
+    images: ["/products/codoutfit-hoodie-menthe.webp", "/products/codoutfit-hoodie-noir.webp"],
     ar: { title: "باك 3 هوديات Essentials", description: "3 هوديات أوفرسايز: أخضر نعناعي، رمادي وأسود. الدفع عند الاستلام." },
     fr: { title: "Pack 3 hoodies Essentials", description: "3 hoodies oversize : vert menthe, gris et noir. Paiement à la livraison." } },
   { handle: "codoutfit-veste-stwd", category: "حوايج", price: 299, cost: "a-confirmer",
@@ -159,8 +160,8 @@ const PRODUCTS: Def[] = [
     source: "https://codoutfit.ma/fr/",
     sizes: ["S", "M", "L", "XL"], colors: ["أسود", "رمادي", "أخضر"],
     sizeOption: "المقاس", colorOption: "لون الملابس",
-    thumbnail: "/products/codoutfit-veste-stwd.svg",
-    images: ["/products/codoutfit-veste-stwd.svg"],
+    thumbnail: "/products/codoutfit-veste-noir.webp",
+    images: ["/products/codoutfit-veste-noir.webp", "/products/codoutfit-veste-gris.webp", "/products/codoutfit-veste-olive.webp"],
     ar: { title: "جاكيطة STWD مقاومة للماء", description: "جاكيطة دافئة ومقاومة للماء: أسود، رمادي وأخضر زيتي. الدفع عند الاستلام." },
     fr: { title: "Veste STWD imperméable", description: "Veste chaude et imperméable : noir, gris et vert olive. Paiement à la livraison." } },
   // --- Telegram wholesale (Hazargo, Derb Omar) — real posts + real photos ---
@@ -337,7 +338,7 @@ export default async function seedRealAffiliateProducts({ container }: ExecArgs)
           category_ids: [categoryId(p.category)],
           collection_id: collection.id,
           weight: 700,
-          status: ProductStatus.PUBLISHED,
+          status: NO_PHOTO_HANDLES.includes(p.handle) ? ProductStatus.DRAFT : ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfiles[0].id,
           metadata: {
             supplier: p.supplier,
@@ -366,8 +367,26 @@ export default async function seedRealAffiliateProducts({ container }: ExecArgs)
   }
 
   const { data: allProducts } = await query.graph({
-    entity: "product", fields: ["id", "handle", "collection_id"],
+    entity: "product", fields: ["id", "handle", "collection_id", "thumbnail", "status"],
   })
+  const toSync = PRODUCTS.map((def) => {
+    const existing = allProducts.find((p: any) => p.handle === def.handle)
+    if (!existing) return null
+    const wantedStatus = NO_PHOTO_HANDLES.includes(def.handle) ? "draft" : "published"
+    if (existing.thumbnail === def.thumbnail && existing.status === wantedStatus) return null
+    return {
+      id: existing.id,
+      thumbnail: def.thumbnail,
+      images: def.images.map((url) => ({ url })),
+      status: wantedStatus === "draft" ? ProductStatus.DRAFT : ProductStatus.PUBLISHED,
+    }
+  }).filter(Boolean)
+  if (toSync.length) {
+    await updateProductsWorkflow(container).run({
+      input: { products: toSync } as any,
+    })
+    logger.info(`Synced photo/status for ${toSync.length} product(s)`)
+  }
   const catalogue = allProducts.filter((p: any) =>
     PRODUCTS.some((def) => def.handle === p.handle)
   )
