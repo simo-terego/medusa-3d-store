@@ -8,8 +8,9 @@ import { toJsonLd } from "@lib/util/product-structured-data"
 import { getSiteOrigin, listCountryCodes, STORE_NAME } from "@lib/util/site"
 import { buildRegionsReturnPolicies } from "@lib/util/store-policies"
 
-export const dynamic = "force-static"
-export const revalidate = 60
+// Dynamic so the language cookie is honoured: Arabic by default,
+// French when the customer chooses it.
+export const dynamic = "force-dynamic"
 
 export async function generateMetadata(props: {
   params: Promise<{ countryCode: string }>
@@ -18,9 +19,9 @@ export async function generateMetadata(props: {
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
 
   return {
-    title: "Medusa Next.js Starter Template",
+    title: "متجر مغربي 3D — منتجات مغربية أصلية",
     description:
-      "A performant frontend ecommerce starter template with Next.js 16 and Medusa.",
+      "منتجات مغربية أصلية: أركان، صناعة تقليدية وديكور. الدفع عند الاستلام والتوصيل لجميع المدن.",
     alternates: {
       canonical: `${origin}/${countryCode}`,
       languages: {

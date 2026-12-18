@@ -14,6 +14,7 @@ import ReactCountryFlag from "react-country-flag"
 import { StateType } from "@lib/hooks/use-toggle-state"
 import { updateLocale } from "@lib/data/locale-actions"
 import { Locale } from "@lib/data/locales"
+import { DEFAULT_LOCALE, FRENCH_LOCALE, normalizeLocale, t } from "@lib/i18n"
 
 type LanguageOption = {
   code: string
@@ -62,10 +63,10 @@ const getLocalizedLanguageName = (
 }
 
 const DEFAULT_OPTION: LanguageOption = {
-  code: "",
-  name: "Default",
-  localizedName: "Default",
-  countryCode: "",
+  code: DEFAULT_LOCALE,
+  name: "العربية",
+  localizedName: "العربية",
+  countryCode: "MA",
 }
 
 const LanguageSelect = ({
@@ -80,17 +81,33 @@ const LanguageSelect = ({
   const { state, close } = toggleState
 
   const options = useMemo(() => {
-    const localeOptions = locales.map((locale) => ({
+    // Arabic is the default; French is the only alternative offered.
+    const offered = locales.filter((locale) =>
+      [DEFAULT_LOCALE, FRENCH_LOCALE].includes(
+        normalizeLocale(locale.code) === FRENCH_LOCALE &&
+          locale.code.toLowerCase().startsWith("fr")
+          ? FRENCH_LOCALE
+          : locale.code
+      )
+    )
+    const localeOptions = offered.map((locale) => ({
       code: locale.code,
       name: locale.name,
       localizedName: getLocalizedLanguageName(
         locale.code,
         locale.name,
-        currentLocale ?? "en-US"
+        currentLocale ?? DEFAULT_LOCALE
       ),
       countryCode: getCountryCodeFromLocale(locale.code),
     }))
-    return [DEFAULT_OPTION, ...localeOptions]
+    const withDefault = localeOptions.some(
+      (o) => o.code === DEFAULT_LOCALE
+    )
+      ? localeOptions
+      : [DEFAULT_OPTION, ...localeOptions]
+    return withDefault.sort((a, b) =>
+      a.code === DEFAULT_LOCALE ? -1 : b.code === DEFAULT_LOCALE ? 1 : 0
+    )
   }, [locales, currentLocale])
 
   useEffect(() => {
@@ -128,7 +145,7 @@ const LanguageSelect = ({
       >
         <ListboxButton className="py-1 w-full">
           <div className="txt-compact-small flex items-start gap-x-2">
-            <span>Language:</span>
+            <span>{t(currentLocale).language}:</span>
             {current && (
               <span className="txt-compact-small flex items-center gap-x-2">
                 {current.countryCode && (

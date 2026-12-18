@@ -14,11 +14,13 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
 import MobileActions from "./mobile-actions"
 import { useRouter } from "next/navigation"
+import { t } from "@lib/i18n"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
   region: HttpTypes.StoreRegion
   disabled?: boolean
+  currentLocale?: string | null
 }
 
 const optionsAsKeymap = (
@@ -36,7 +38,9 @@ const getDefaultVariant = (product: HttpTypes.StoreProduct) =>
 export default function ProductActions({
   product,
   disabled,
+  currentLocale,
 }: ProductActionsProps) {
+  const strings = t(currentLocale)
   const router = useRouter()
   const pathname = usePathname()
   // Preselected on the server so the form posts a valid variant without JavaScript.
@@ -186,7 +190,7 @@ export default function ProductActions({
               className="text-small-regular text-ui-fg-subtle"
               data-testid="product-availability"
             >
-              {inStock ? "In stock" : "Out of stock"}
+              {inStock ? strings.inStock : strings.outOfStock}
             </p>
           )}
 
@@ -205,10 +209,10 @@ export default function ProductActions({
             data-testid="add-product-button"
           >
             {!selectedVariant
-              ? "Select variant"
+              ? strings.selectVariant
               : !inStock || !isValidVariant
-              ? "Out of stock"
-              : "Add to cart"}
+              ? strings.outOfStock
+              : strings.addToCart}
           </Button>
         </form>
         <MobileActions
@@ -221,6 +225,7 @@ export default function ProductActions({
           isAdding={isAdding}
           show={!inView}
           optionsDisabled={!!disabled || isAdding}
+          currentLocale={currentLocale}
         />
       </div>
     </>

@@ -10,6 +10,7 @@ import ModelViewer3D from "@modules/products/components/model-viewer-3d"
 import SkeletonRelatedProducts from "@modules/skeletons/templates/skeleton-related-products"
 import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
+import { getLocale } from "@lib/data/locale-actions"
 
 type ProductTemplateProps = {
   product: HttpTypes.StoreProduct
@@ -17,11 +18,12 @@ type ProductTemplateProps = {
   countryCode: string
 }
 
-const ProductTemplate: React.FC<ProductTemplateProps> = ({
+const ProductTemplate: React.FC<ProductTemplateProps> = async ({
   product,
   region,
   countryCode,
 }) => {
+  const locale = await getLocale()
   if (!product || !product.id) {
     return notFound()
   }
@@ -43,13 +45,14 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
               <ModelViewer3D
                 src={product.metadata.model_3d_url}
                 alt={product.title}
+                currentLocale={locale}
               />
             </div>
           )}
         </div>
         <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-12">
           <ProductOnboardingCta />
-          <ProductActions product={product} region={region} />
+          <ProductActions product={product} region={region} currentLocale={locale} />
         </div>
       </div>
       <div

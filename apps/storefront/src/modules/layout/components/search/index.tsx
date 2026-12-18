@@ -19,11 +19,19 @@ import { PRODUCT_INDEX_NAME, searchClient } from "@lib/search-client"
 import { Text } from "@modules/common/components/ui"
 import SearchDrawer from "./drawer"
 import SearchHit, { ProductHit } from "./hit"
+import { t } from "@lib/i18n"
 
 const HITS_PER_PAGE = 12
 const DEBOUNCE_MS = 250
 
-const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
+const SearchPanel = ({
+  onNavigate,
+  currentLocale,
+}: {
+  onNavigate: () => void
+  currentLocale?: string | null
+}) => {
+  const strings = t(currentLocale)
   const timer = useRef<number | undefined>(undefined)
 
   const queryHook = useCallback(
@@ -58,8 +66,8 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
             setInputValue(event.target.value)
             refine(event.target.value)
           }}
-          placeholder="Search products"
-          aria-label="Search products"
+          placeholder={strings.searchProducts}
+          aria-label={strings.searchProducts}
           autoFocus
           className="txt-medium w-full bg-transparent py-4 text-ui-fg-base outline-none placeholder:text-ui-fg-muted"
           data-testid="search-input"
@@ -72,14 +80,14 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
             className="px-4 py-6 text-center text-ui-fg-muted"
             data-testid="search-empty"
           >
-            Start typing to search for products.
+            {strings.searchStart}
           </Text>
         ) : status === "error" ? (
           <Text
             className="px-4 py-6 text-center text-ui-fg-error"
             data-testid="search-error"
           >
-            Couldn&apos;t search products
+            {strings.searchError}
             {error?.message ? `: ${error.message}` : "."}
           </Text>
         ) : !isSettled ? (
@@ -87,7 +95,7 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
             className="px-4 py-6 text-center text-ui-fg-muted"
             data-testid="search-loading"
           >
-            Searching&hellip;
+            {strings.searching}
           </Text>
         ) : hasResults ? (
           <ul className="py-2" data-testid="search-results">
@@ -100,14 +108,14 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
             className="px-4 py-6 text-center text-ui-fg-muted"
             data-testid="search-loading"
           >
-            Searching&hellip;
+            {strings.searching}
           </Text>
         ) : (
           <Text
             className="px-4 py-6 text-center text-ui-fg-subtle"
             data-testid="search-no-results"
           >
-            No products found for &quot;{query}&quot;
+            {strings.noResults} &quot;{query}&quot;
           </Text>
         )}
       </div>
@@ -115,7 +123,8 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
   )
 }
 
-const Search = () => {
+const Search = ({ currentLocale }: { currentLocale?: string | null }) => {
+  const strings = t(currentLocale)
   const { state: isOpen, open, close } = useToggleState()
   const { countryCode } = useParams<{ countryCode: string }>()
 
@@ -128,7 +137,7 @@ const Search = () => {
           event.preventDefault()
           open()
         }}
-        aria-label="Search products"
+        aria-label={strings.searchProducts}
         className="flex items-center hover:text-ui-fg-base"
         data-testid="nav-search-button"
       >
@@ -142,7 +151,7 @@ const Search = () => {
           future={{ preserveSharedStateOnUnmount: true }}
         >
           <Configure hitsPerPage={HITS_PER_PAGE} />
-          <SearchPanel onNavigate={close} />
+          <SearchPanel onNavigate={close} currentLocale={currentLocale} />
         </InstantSearch>
       </SearchDrawer>
     </>

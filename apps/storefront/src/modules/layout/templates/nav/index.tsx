@@ -8,6 +8,8 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import CartButton from "@modules/layout/components/cart-button"
 import Search from "@modules/layout/components/search"
 import SideMenu from "@modules/layout/components/side-menu"
+import LanguageToggle from "@modules/layout/components/language-toggle"
+import { t } from "@lib/i18n"
 
 export default async function Nav() {
   const [regions, locales, currentLocale] = await Promise.all([
@@ -15,6 +17,8 @@ export default async function Nav() {
     listLocales(),
     getLocale(),
   ])
+
+  const strings = t(currentLocale)
 
   return (
     <div className="sticky top-0 inset-x-0 z-50 group">
@@ -32,19 +36,20 @@ export default async function Nav() {
               className="txt-compact-xlarge-plus hover:text-ui-fg-base uppercase"
               data-testid="nav-store-link"
             >
-              Medusa Store
+              {strings.storeName}
             </LocalizedClientLink>
           </div>
 
           <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-end">
-            <Search />
+            <LanguageToggle currentLocale={currentLocale} />
+            <Search currentLocale={currentLocale} />
             <div className="hidden small:flex items-center gap-x-6 h-full">
               <LocalizedClientLink
                 className="hover:text-ui-fg-base"
                 href="/account"
                 data-testid="nav-account-link"
               >
-                Account
+                {strings.account}
               </LocalizedClientLink>
             </div>
             <Suspense
@@ -54,11 +59,11 @@ export default async function Nav() {
                   href="/cart"
                   data-testid="nav-cart-link"
                 >
-                  Cart (0)
+                  {strings.cart} (0)
                 </LocalizedClientLink>
               }
             >
-              <CartButton />
+              <CartButton currentLocale={currentLocale} />
             </Suspense>
           </div>
         </nav>

@@ -10,6 +10,7 @@ import { getProductPrice } from "@lib/util/get-product-price"
 import OptionSelect from "./option-select"
 import { HttpTypes } from "@medusajs/types"
 import { isSimpleProduct } from "@lib/util/product"
+import { t } from "@lib/i18n"
 
 type MobileActionsProps = {
   product: HttpTypes.StoreProduct
@@ -21,6 +22,7 @@ type MobileActionsProps = {
   isAdding?: boolean
   show: boolean
   optionsDisabled: boolean
+  currentLocale?: string | null
 }
 
 const MobileActions: React.FC<MobileActionsProps> = ({
@@ -33,7 +35,9 @@ const MobileActions: React.FC<MobileActionsProps> = ({
   isAdding,
   show,
   optionsDisabled,
+  currentLocale,
 }) => {
+  const strings = t(currentLocale)
   const { state, open, close } = useToggleState()
 
   const price = getProductPrice({
@@ -112,7 +116,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                   <span>
                     {variant
                       ? Object.values(options).join(" / ")
-                      : "Select Options"}
+                      : strings.selectOptions}
                   </span>
                   <ChevronDown />
                 </div>
@@ -126,10 +130,10 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 data-testid="mobile-cart-button"
               >
                 {!variant
-                  ? "Select variant"
+                  ? strings.selectVariant
                   : !inStock
-                  ? "Out of stock"
-                  : "Add to cart"}
+                  ? strings.outOfStock
+                  : strings.addToCart}
               </Button>
             </div>
           </div>
@@ -169,7 +173,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                       onClick={close}
                       className="bg-white w-12 h-12 rounded-full text-ui-fg-base flex justify-center items-center"
                       data-testid="close-modal-button"
-                      aria-label="Close"
+                      aria-label={strings.close}
                     >
                       <X />
                     </button>

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react"
 
+import { isFrench, t } from "@lib/i18n"
+
 /**
  * Lazy 3D viewer (Google <model-viewer>, Apache-2.0).
  * Performance rule: neither the library nor the GLB is downloaded until the
@@ -11,10 +13,13 @@ import { useEffect, useRef, useState } from "react"
 export default function ModelViewer3D({
   src,
   alt,
+  currentLocale,
 }: {
   src: string
   alt: string
+  currentLocale?: string | null
 }) {
+  const strings = t(currentLocale)
   const [open, setOpen] = useState(false)
   const [ready, setReady] = useState(false)
   const hostRef = useRef<HTMLDivElement>(null)
@@ -56,22 +61,22 @@ export default function ModelViewer3D({
         className="w-full py-4 rounded-2xl bg-[#0b1e3a] text-white font-bold text-lg hover:bg-[#12305e] transition-colors"
         data-testid="open-3d-viewer"
       >
-        🧊 شوف 3D — دوّر المنتج بيدك
+        {strings.view3d}
       </button>
     )
   }
 
   return (
-    <div dir="rtl">
+    <div dir={isFrench(currentLocale) ? "ltr" : "rtl"}>
       <div ref={hostRef} data-testid="model-viewer-host">
         {!ready && (
           <div className="h-[480px] flex items-center justify-center rounded-2xl bg-[#0b1e3a] text-white">
-            كيتحمّل النموذج 3D…
+            {strings.loading3d}
           </div>
         )}
       </div>
       <p className="text-sm text-ui-fg-subtle mt-2 text-center">
-        دوّر بصبعك، قرّب وبعّد — وفي الهاتف جرّب زر AR باش تشوفو في دارك.
+        {strings.hint3d}
       </p>
     </div>
   )

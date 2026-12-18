@@ -4,18 +4,20 @@ import { sdk } from "@lib/config"
 import { revalidateTag } from "next/cache"
 import { cookies as nextCookies } from "next/headers"
 import { getAuthHeaders, getCacheTag, getCartId } from "./cookies"
+import { normalizeLocale, StoreLocale } from "@lib/i18n"
 
 const LOCALE_COOKIE_NAME = "_medusa_locale"
 
 /**
  * Gets the current locale from cookies
  */
-export const getLocale = async (): Promise<string | null> => {
+export const getLocale = async (): Promise<StoreLocale> => {
   try {
     const cookies = await nextCookies()
-    return cookies.get(LOCALE_COOKIE_NAME)?.value ?? null
+    // Arabic is always the default; French only when the customer chose it.
+    return normalizeLocale(cookies.get(LOCALE_COOKIE_NAME)?.value)
   } catch {
-    return null
+    return normalizeLocale(null)
   }
 }
 
@@ -37,6 +39,7 @@ export const setLocaleCookie = async (locale: string) => {
  * Also updates the cart with the new locale if one exists.
  */
 export const updateLocale = async (localeCode: string): Promise<string> => {
+  localeCode = normalizeLocale(localeCode)
   await setLocaleCookie(localeCode)
 
   // Update cart with the new locale if a cart exists
