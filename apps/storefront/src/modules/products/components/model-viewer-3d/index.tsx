@@ -22,7 +22,24 @@ export default function ModelViewer3D({
   const strings = t(currentLocale)
   const [open, setOpen] = useState(false)
   const [ready, setReady] = useState(false)
+  const [variant, setVariant] = useState("midnight")
   const hostRef = useRef<HTMLDivElement>(null)
+  const viewerRef = useRef<(HTMLElement & { variantName?: string }) | null>(
+    null
+  )
+  // Demo sneaker GLB ships KHR_materials_variants colourways.
+  const hasColourways = src.includes("sneaker")
+  const colourways = [
+    { code: "midnight", label: strings.colorMidnight, swatch: "#111827" },
+    { code: "beach", label: strings.colorBeach, swatch: "#38BDF8" },
+    { code: "street", label: strings.colorStreet, swatch: "#EF4444" },
+  ]
+  const chooseVariant = (code: string) => {
+    setVariant(code)
+    if (viewerRef.current) {
+      viewerRef.current.variantName = code
+    }
+  }
 
   useEffect(() => {
     if (!open || !hostRef.current) return
@@ -40,11 +57,15 @@ export default function ModelViewer3D({
       el.setAttribute("ar", "")
       el.setAttribute("ar-modes", "webxr scene-viewer quick-look")
       el.setAttribute("shadow-intensity", "1")
+      el.setAttribute("environment-image", "neutral")
+      el.setAttribute("exposure", "1.25")
+      el.setAttribute("tone-mapping", "aces")
       el.style.width = "100%"
       el.style.height = "480px"
       el.style.background =
         "linear-gradient(180deg,#0b1e3a 0%,#123 60%,#f5f0e8 130%)"
       el.style.borderRadius = "16px"
+      viewerRef.current = el as HTMLElement & { variantName?: string }
       hostRef.current.replaceChildren(el)
       setReady(true)
     })
@@ -78,6 +99,31 @@ export default function ModelViewer3D({
           </div>
         )}
       </div>
+      {hasColourways && ready && (
+        <div className="flex items-center justify-center gap-2 mt-3">
+          {colourways.map((c) => (
+            <button
+              key={c.code}
+              type="button"
+              onClick={() => chooseVariant(c.code)}
+              aria-pressed={variant === c.code}
+              data-testid={`colourway-${c.code}`}
+              className={
+                "flex items-center gap-2 px-3 py-2 rounded-full border text-sm transition-colors " +
+                (variant === c.code
+                  ? "bg-[#0b1e3a] text-white border-[#0b1e3a]"
+                  : "bg-white text-ui-fg-base border-ui-border-base hover:border-ui-fg-base")
+              }
+            >
+              <span
+                className="w-4 h-4 rounded-full border border-white shadow"
+                style={{ backgroundColor: c.swatch }}
+              />
+              {c.label}
+            </button>
+          ))}
+        </div>
+      )}
       <p className="text-sm text-ui-fg-subtle mt-2 text-center">
         {strings.hint3d}
       </p>

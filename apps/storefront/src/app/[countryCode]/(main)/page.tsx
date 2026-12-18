@@ -19,9 +19,9 @@ export async function generateMetadata(props: {
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
 
   return {
-    title: "متجر مغربي 3D — منتجات مغربية أصلية",
+    title: "WAW — سبرديلات وحوايج بـ3D",
     description:
-      "منتجات مغربية أصلية: أركان، صناعة تقليدية وديكور. الدفع عند الاستلام والتوصيل لجميع المدن.",
+      "سبرديلات وستريت وير: شوف السبرديلة بـ3D وبدّل اللون قبل ما تطلب. الدفع عند الاستلام.",
     alternates: {
       canonical: `${origin}/${countryCode}`,
       languages: {

@@ -41,12 +41,12 @@ const Hero = async () => {
             </Text>
           </div>
           <ModelViewer3D
-            src="/models/DamagedHelmet.glb"
+            src="/models/sneaker.glb"
             alt={strings.hero3dTitle}
             currentLocale={locale}
           />
           <LocalizedClientLink
-            href="/products/tagine-3d"
+            href="/products/runner-x1"
             className="text-ui-fg-interactive hover:underline text-small-regular"
           >
             {strings.viewProduct}
