@@ -9,7 +9,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const productModule: any = req.scope.resolve(Modules.PRODUCT)
   const orders = await orderModule.listOrders({}, { take: 200, order: { created_at: "DESC" }, relations: ["shipping_address", "items", "summary"] }).catch(() => [])
   const carts = await cartModule.listCarts({}, { take: 100, order: { created_at: "DESC" }, relations: ["items"] }).catch(() => [])
-  const products = await productModule.listProducts({}, { take: 200, relations: ["images"] }).catch(() => [])
+  const products = await productModule.listProducts({}, { take: 200, relations: ["images", "variants", "variants.prices"] }).catch(() => [])
 
   const stageCounts: Record<string, number> = Object.fromEntries(CONFIRMATION_STAGES.map(s => [s, 0]))
   let deliveredTotal = 0, deliveredShipping = 0, commissionTotal = 0, pendingCash = 0
@@ -26,12 +26,16 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
       call_attempts: Number(o.metadata?.cod_call_attempts || 0),
       notes: o.metadata?.cod_notes || "",
       city: o.shipping_address?.city || "", name: [o.shipping_address?.first_name, o.shipping_address?.last_name].filter(Boolean).join(" "),
-      created_at: o.created_at }
+      created_at: o.created_at, items: (o.items||[]).map((i:any)=>`${i.title||i.product_title||"منتج"} ×${i.quantity||1}`) }
   })
   const productRows = products.map((p: any) => {
     const commission = Number(p.metadata?.commission_mad || p.metadata?.commission || 0)
     if (p.status === "published") commissionTotal += 0 // per-sale, shown per product
-    return { id: p.id, title: p.title, status: p.status, photos: p.images?.length || 0,
+    const prices = (p.variants||[]).flatMap((v:any)=>(v.prices||[]).filter((x:any)=>x.currency_code==="mad").map((x:any)=>Number(x.amount)))
+    const price = prices.length ? Math.min(...prices) : null
+    const cost = p.metadata?.cost_mad != null ? Number(p.metadata.cost_mad) : null
+    return { id: p.id, title: p.title, status: p.status, photos: p.images?.length || 0, price_mad: price,
+      margin_mad: price != null && cost != null ? price - cost : (commission || null),
       photo_warning: (p.images?.length || 0) < 3,
       cost_mad: p.metadata?.cost_mad ?? null, commission_mad: commission || null,
       supplier: p.metadata?.supplier || p.metadata?.source || "" }
