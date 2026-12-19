@@ -11,7 +11,11 @@ import {
 } from "@medusajs/medusa/core-flows"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import type { ExecArgs } from "@medusajs/framework/types"
-import { COD_ZONES, FREE_SHIPPING_THRESHOLD_MAD } from "../lib/cod-config"
+import {
+  COD_ZONES,
+  FREE_SHIPPING_THRESHOLD_MAD,
+  STOCKDYALI_SHIPPING_OPTION,
+} from "../lib/cod-config"
 
 export default async function seedCodFeatures({ container }: ExecArgs) {
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
@@ -33,7 +37,9 @@ export default async function seedCodFeatures({ container }: ExecArgs) {
   })
   const region = regions.find((r: any) => r.currency_code === "mad") || regions[0]
 
-  const toCreate = COD_ZONES.filter((z) => !existingNames.has(z.name)).map(
+  const toCreate = [...COD_ZONES, STOCKDYALI_SHIPPING_OPTION].filter(
+    (z) => !existingNames.has(z.name)
+  ).map(
     (z) => ({
       name: z.name,
       price_type: "flat" as const,

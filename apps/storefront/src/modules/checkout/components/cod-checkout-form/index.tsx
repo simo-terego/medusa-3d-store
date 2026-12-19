@@ -1,7 +1,12 @@
 "use client"
 
 import { placeCodOrder } from "@lib/data/cart"
-import { COD_CITIES, COD_ZONES, FREE_SHIPPING_THRESHOLD_MAD } from "@lib/cod"
+import {
+  COD_CITIES,
+  COD_ZONES,
+  FREE_SHIPPING_THRESHOLD_MAD,
+  isStockDyaliOnlyCart,
+} from "@lib/cod"
 import { useLocaleStrings, useStoreLocale } from "@lib/hooks/use-locale-strings"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
@@ -32,7 +37,9 @@ const CodCheckoutForm = ({ cart }: { cart: HttpTypes.StoreCart }) => {
   // Item discount only (discount_total would also count free-shipping promo)
   const itemDiscount =
     (cart as unknown as { discount_subtotal?: number }).discount_subtotal ?? 0
-  const freeShipping = itemSubtotal > FREE_SHIPPING_THRESHOLD_MAD
+  const stockDyaliOnly = isStockDyaliOnlyCart(cart.items)
+  const freeShipping =
+    stockDyaliOnly || itemSubtotal > FREE_SHIPPING_THRESHOLD_MAD
   const shippingFee = freeShipping ? 0 : zone.feeMad
   const total =
     itemSubtotal -
@@ -89,8 +96,10 @@ const CodCheckoutForm = ({ cart }: { cart: HttpTypes.StoreCart }) => {
           {COD_CITIES.map((c) => (
             <option key={c.city} value={c.city}>
               {c.city} — {strings.shipping}{" "}
-              {itemSubtotal > FREE_SHIPPING_THRESHOLD_MAD
-                ? strings.freeShipping
+              {freeShipping
+                ? stockDyaliOnly
+                  ? strings.shippingIncluded
+                  : strings.freeShipping
                 : `${COD_ZONES.find((z) => z.code === c.zone)?.feeMad} ${locale === "ar" ? "درهم" : "DH"}`}
             </option>
           ))}
@@ -118,9 +127,16 @@ const CodCheckoutForm = ({ cart }: { cart: HttpTypes.StoreCart }) => {
         </div>
         <div className="flex items-center justify-between">
           <span>
-            {strings.shipping}: {zone[locale]}
+            {strings.shipping}:{" "}
+            {stockDyaliOnly ? strings.shippingIncluded : zone[locale]}
           </span>
-          <span>{freeShipping ? strings.freeShipping : money(shippingFee)}</span>
+          <span>
+            {stockDyaliOnly
+              ? strings.shippingIncluded
+              : freeShipping
+                ? strings.freeShipping
+                : money(shippingFee)}
+          </span>
         </div>
         {!!itemDiscount && (
           <div className="flex items-center justify-between">

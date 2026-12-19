@@ -15,7 +15,7 @@ const T: Record<Lang, any> = {
     analytics:"التحليلات — آخر 14 يوم", sales:"المبيعات", confRate:"نسبة التأكيد", delRate:"نسبة التوصيل", retRate:"نسبة الإرجاع", canRate:"نسبة الإلغاء", aov:"متوسط الطلب", topProducts:"أكثر المنتجات مبيعاً", topCities:"أكثر المدن طلباً",
     customers:"الزبناء", custOrders:"طلب", custDelivered:"توصل", spent:"خلّص", returns:"الإرجاعات", noReturns:"حتى إرجاع ما كاين 🎉",
     products:"المنتجات — الربح والصور", published:"منشور", draft:"مسودة", photos:"صور", needPhotos:"خاص بزاف ديال الصور", price:"ثمن", cost:"كلفة", margin:"هامش", commission:"عمولة", stock:"ستوك", lowStock:"تنبيه ستوك قليل",
-    abandoned:"سلال متروكة", visitor:"زائر", product:"منتج", noAbandoned:"حتى سلة متروكة ما كاينة.", settings:"إعدادات COD", freeOver:"توصيل مجاني فوق", loyalty:"الولاء: نقطة لكل", loyalty2:"نقطة = 10 د.م.",
+    abandoned:"سلال متروكة", visitor:"زائر", product:"منتج", noAbandoned:"حتى سلة متروكة ما كاينة.", settings:"إعدادات COD", freeOver:"توصيل مجاني فوق", sdIncluded:"منتجات Stock Dyali بوحدها: التوصيل داخل في الثمن (0)", loyalty:"الولاء: نقطة لكل", loyalty2:"نقطة = 10 د.م.",
     bulk:"إجراءات جماعية", selected:"مختار", applyStage:"طبّق المرحلة", exportCsv:"تصدير CSV", printLabel:"اطبع ملصق", note:"ملاحظة", addNote:"زيد ملاحظة للطلب",
     tasks:"مهام اليوم", addTask:"زيد مهمة…", add:"زيد", templates:"قوالب واتساب", tplConfirm:"تأكيد", tplShipped:"تصيفط", tplDelivered:"توصل",
     msgConfirm:(n:string,id:any,total:string)=>`سلام ${n}، معاك Casa Jemla. الطلب #${id} بمبلغ ${total}، الدفع عند الاستلام. واش نأكدو الطلب؟`,
@@ -25,7 +25,7 @@ const T: Record<Lang, any> = {
     analytics:"Analyses — 14 derniers jours", sales:"Ventes", confRate:"Taux de confirmation", delRate:"Taux de livraison", retRate:"Taux de retour", canRate:"Taux d'annulation", aov:"Panier moyen", topProducts:"Produits les plus vendus", topCities:"Villes les plus actives",
     customers:"Clients", custOrders:"commande(s)", custDelivered:"livrée(s)", spent:"payé", returns:"Retours", noReturns:"Aucun retour 🎉",
     products:"Produits — marge et photos", published:"Publié", draft:"Brouillon", photos:"photos", needPhotos:"il faut plus de photos", price:"Prix", cost:"Coût", margin:"Marge", commission:"Commission", stock:"Stock", lowStock:"Alerte stock faible",
-    abandoned:"Paniers abandonnés", visitor:"Visiteur", product:"produit(s)", noAbandoned:"Aucun panier abandonné.", settings:"Réglages COD", freeOver:"Livraison gratuite dès", loyalty:"Fidélité : 1 point par", loyalty2:"points = 10 DH",
+    abandoned:"Paniers abandonnés", visitor:"Visiteur", product:"produit(s)", noAbandoned:"Aucun panier abandonné.", settings:"Réglages COD", freeOver:"Livraison gratuite dès", sdIncluded:"Stock Dyali seul : livraison incluse dans le prix (0)", loyalty:"Fidélité : 1 point par", loyalty2:"points = 10 DH",
     bulk:"Actions groupées", selected:"sélectionné(s)", applyStage:"Appliquer l'étape", exportCsv:"Exporter CSV", printLabel:"Imprimer étiquette", note:"Note", addNote:"Ajouter une note",
     tasks:"Tâches du jour", addTask:"Ajouter une tâche…", add:"Ajouter", templates:"Modèles WhatsApp", tplConfirm:"Confirmation", tplShipped:"Expédié", tplDelivered:"Livré",
     msgConfirm:(n:string,id:any,total:string)=>`Bonjour ${n}, Casa Jemla. Commande #${id} de ${total}, paiement à la livraison. On confirme ?`,
@@ -35,7 +35,7 @@ const T: Record<Lang, any> = {
     analytics:"Analytics — last 14 days", sales:"Sales", confRate:"Confirmation rate", delRate:"Delivery rate", retRate:"Return rate", canRate:"Cancel rate", aov:"Average order", topProducts:"Top products", topCities:"Top cities",
     customers:"Customers", custOrders:"order(s)", custDelivered:"delivered", spent:"paid", returns:"Returns", noReturns:"No returns 🎉",
     products:"Products — margin & photos", published:"Published", draft:"Draft", photos:"photos", needPhotos:"needs more photos", price:"Price", cost:"Cost", margin:"Margin", commission:"Commission", stock:"Stock", lowStock:"Low stock alert",
-    abandoned:"Abandoned carts", visitor:"Visitor", product:"item(s)", noAbandoned:"No abandoned carts.", settings:"COD settings", freeOver:"Free shipping over", loyalty:"Loyalty: 1 point per", loyalty2:"points = 10 MAD",
+    abandoned:"Abandoned carts", visitor:"Visitor", product:"item(s)", noAbandoned:"No abandoned carts.", settings:"COD settings", freeOver:"Free shipping over", sdIncluded:"Stock Dyali only: delivery included in price (0)", loyalty:"Loyalty: 1 point per", loyalty2:"points = 10 MAD",
     bulk:"Bulk actions", selected:"selected", applyStage:"Apply stage", exportCsv:"Export CSV", printLabel:"Print label", note:"Note", addNote:"Add order note",
     tasks:"Today's tasks", addTask:"Add a task…", add:"Add", templates:"WhatsApp templates", tplConfirm:"Confirm", tplShipped:"Shipped", tplDelivered:"Delivered",
     msgConfirm:(n:string,id:any,total:string)=>`Hi ${n}, Casa Jemla. Order #${id} for ${total}, cash on delivery. Shall we confirm?`,
@@ -265,6 +265,7 @@ const CodPage = () => {
             <div style={{ display:"grid", gap:6, marginTop:12 }}>
               {data.settings.zones.map((z:any)=>(<div key={z.code} style={{ display:"flex", justifyContent:"space-between" }}><Text size="small">{z.name}</Text><strong>{money(z.feeMad)}</strong></div>))}
               <Text size="small">{t.freeOver} {money(data.settings.free_shipping_threshold_mad)} · {t.loyalty} {data.settings.loyalty.earnMadPerPoint} د.م.، {data.settings.loyalty.pointsPer10Mad} {t.loyalty2}</Text>
+              <Text size="small">{t.sdIncluded}</Text>
               <Text size="small">{data.settings.promotions_note}</Text>
             </div>
           </Container>

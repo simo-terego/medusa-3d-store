@@ -91,7 +91,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     ledger: { delivered_total: deliveredTotal, delivered_shipping: deliveredShipping,
       cash_to_collect: pendingCash, net_after_shipping: deliveredTotal - deliveredShipping },
     products: productRows, abandoned_carts: abandoned, analytics: { days, rates, top_products: topProducts, top_cities: topCities }, customers, low_stock: lowStock,
-    settings: { zones: COD_ZONES, free_shipping_threshold_mad: FREE_SHIPPING_THRESHOLD_MAD, loyalty: LOYALTY,
+    settings: { zones: COD_ZONES, free_shipping_threshold_mad: FREE_SHIPPING_THRESHOLD_MAD, stockdyali_shipping_included: true, loyalty: LOYALTY,
       promotions_note: "أكواد التخفيض: من Promotions في القائمة الجانبية (FREESHIP300 للتوصيل المجاني فوق 300)" } })
 }
 

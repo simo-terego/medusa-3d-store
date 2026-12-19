@@ -7,6 +7,8 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import ProductCardActions from "../product-card-actions"
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
+import { isFreeShippingProduct } from "@lib/cod"
+import { t } from "@lib/i18n"
 
 export default async function ProductPreview({
   product,
@@ -44,6 +46,11 @@ export default async function ProductPreview({
           </div>
         </div>
       </LocalizedClientLink>
+      {isFreeShippingProduct(product) && (
+        <span className="inline-block mt-1 rounded-full bg-[#ccff00] text-black text-[11px] font-semibold px-2 py-0.5">
+          {t(locale).freeShippingIncluded}
+        </span>
+      )}
       <ProductCardActions
         variantId={defaultVariant?.id}
         inStock={isVariantInStock(defaultVariant)}

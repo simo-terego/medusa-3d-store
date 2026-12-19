@@ -15,7 +15,7 @@ import {
 } from "./cookies"
 import { getRegion } from "./regions"
 import { getLocale } from "./locale-actions"
-import { COD_ZONES, zoneForCity } from "@lib/cod"
+import { COD_ZONES, isStockDyaliOnlyCart, zoneForCity } from "@lib/cod"
 
 /**
  * Retrieves a cart by its ID. If no ID is provided, it will use the cart ID from the cookies.
@@ -25,7 +25,7 @@ import { COD_ZONES, zoneForCity } from "@lib/cod"
 export async function retrieveCart(cartId?: string, fields?: string) {
   const id = cartId || (await getCartId())
   fields ??=
-    "*items, *region, *items.product, *items.variant, *items.thumbnail, *items.metadata, +items.total, *promotions, +shipping_methods.name"
+    "*items, *region, *items.product, +items.product.handle, +items.product.metadata, *items.variant, +items.variant.sku, *items.thumbnail, *items.metadata, +items.total, *promotions, +shipping_methods.name"
 
   if (!id) {
     return null
@@ -480,8 +480,15 @@ export async function placeCodOrder(currentState: unknown, formData: FormData) {
         COD_ZONES.find((z) => z.feeMad === option.amount)
       )
     }
-    const target =
-      methods.find((m) => optionZone(m)?.code === zone.code) ??
+    const currentCart = await retrieveCart()
+    const stockDyaliOnly = isStockDyaliOnlyCart(currentCart?.items)
+    const target = stockDyaliOnly
+      ? methods.find((m) =>
+          `${m.name ?? ""} ${(m as { type?: { code?: string } }).type?.code ?? ""}`
+            .toLowerCase()
+            .includes("stockdyali")
+        ) ?? methods.find((m) => m.amount === 0)
+      : methods.find((m) => optionZone(m)?.code === zone.code) ??
       methods.find((m) => m.amount === zone.feeMad) ??
       methods[0]
     if (!target) return errors.generic

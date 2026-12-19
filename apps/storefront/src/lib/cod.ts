@@ -50,3 +50,23 @@ export const CONFIRMATION_STAGES = [
   "new", "calling", "confirmed", "ready_to_ship",
   "dispatched", "delivered", "returned", "cancelled",
 ] as const
+
+/** Stock Dyali delivery is included in product price: SD-only cart ships 0. */
+export const isFreeShippingProduct = (product: any) =>
+  product?.metadata?.free_shipping === "true" ||
+  product?.metadata?.free_shipping === true ||
+  product?.metadata?.shipping_included === "true"
+export const isStockDyaliItem = (item: any) => {
+  const product = item?.product ?? {}
+  const metadata = product.metadata ?? {}
+  return (
+    isFreeShippingProduct(product) ||
+    String(product.handle ?? "").startsWith("stockdyali-") ||
+    String(item?.variant?.sku ?? "").startsWith("SD-") ||
+    metadata.affiliate_platform === "Stock Dyali" ||
+    Boolean(metadata.stockdyali_sku) ||
+    String(metadata.supplier ?? "").includes("Stock Dyali")
+  )
+}
+export const isStockDyaliOnlyCart = (items?: any[] | null) =>
+  Boolean(items?.length) && items!.every(isStockDyaliItem)

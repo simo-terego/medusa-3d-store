@@ -1,12 +1,16 @@
 import { HttpTypes } from "@medusajs/types"
 import { Heading, Text } from "@modules/common/components/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { isFreeShippingProduct } from "@lib/cod"
+import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
 
 type ProductInfoProps = {
   product: HttpTypes.StoreProduct
 }
 
-const ProductInfo = ({ product }: ProductInfoProps) => {
+const ProductInfo = async ({ product }: ProductInfoProps) => {
+  const locale = await getLocale()
   return (
     <div id="product-info">
       <div className="flex flex-col gap-y-4 lg:max-w-[500px] mx-auto">
@@ -25,6 +29,11 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
         >
           {product.title}
         </Heading>
+        {isFreeShippingProduct(product) && (
+          <span className="inline-block w-fit rounded-full bg-[#ccff00] text-black text-small-semi px-3 py-1">
+            {t(locale).freeShippingIncluded}
+          </span>
+        )}
 
         <Text
           className="text-medium text-ui-fg-subtle whitespace-pre-line"

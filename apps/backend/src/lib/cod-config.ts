@@ -6,6 +6,11 @@ export const COD_ZONES = [
   { code: "south", name: "توصيل الجنوب — الدفع عند الاستلام", feeMad: 45 },
 ] as const
 export const FREE_SHIPPING_THRESHOLD_MAD = 300
+export const STOCKDYALI_SHIPPING_OPTION = {
+  code: "stockdyali-included",
+  name: "التوصيل داخل في الثمن — Stock Dyali",
+  feeMad: 0,
+} as const
 export const LOYALTY = { earnMadPerPoint: 10, pointsPer10Mad: 100 }
 export const CONFIRMATION_STAGES = [
   "new", "calling", "confirmed", "ready_to_ship",

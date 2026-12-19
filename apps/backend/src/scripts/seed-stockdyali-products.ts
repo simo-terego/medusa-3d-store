@@ -97,6 +97,8 @@ export default async function seedStockDyaliProducts({ container }: ExecArgs) {
     stockdyali_sku: p.sku,
     commission_mad: String(p.commission_mad),
     delivery_included_in_price: "true",
+    free_shipping: "true",
+    shipping_included: "true",
     commission_note: "Delivery included in Stock Dyali price; commission is pure profit",
     ...(p.colors?.length ? { colors: p.colors.join(", ") } : {}),
     source_url: "https://app.stockdyali.ma/ar/app/partner/all-products",

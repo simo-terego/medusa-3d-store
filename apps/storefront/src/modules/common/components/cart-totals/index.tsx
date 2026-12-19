@@ -3,7 +3,7 @@
 import { convertToLocale } from "@lib/util/money"
 import React from "react"
 import { useLocaleStrings } from "@lib/hooks/use-locale-strings"
-import { FREE_SHIPPING_THRESHOLD_MAD } from "@lib/cod"
+import { FREE_SHIPPING_THRESHOLD_MAD, isStockDyaliOnlyCart } from "@lib/cod"
 
 type CartTotalsProps = {
   totals: {
@@ -14,6 +14,7 @@ type CartTotalsProps = {
     item_subtotal?: number | null
     shipping_subtotal?: number | null
     discount_subtotal?: number | null
+    items?: any[] | null
   }
 }
 
@@ -25,7 +26,9 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
     item_subtotal,
     shipping_subtotal,
     discount_subtotal,
+    items,
   } = totals
+  const stockDyaliOnly = isStockDyaliOnlyCart(items)
   const strings = useLocaleStrings()
 
   return (
@@ -40,9 +43,11 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
         <div className="flex items-center justify-between">
           <span>{strings.shipping}</span>
           <span data-testid="cart-shipping" data-value={shipping_subtotal || 0}>
-            {(item_subtotal ?? 0) > FREE_SHIPPING_THRESHOLD_MAD &&
-            !(shipping_subtotal ?? 0)
-              ? strings.freeShipping
+            {stockDyaliOnly
+              ? strings.shippingIncluded
+              : (item_subtotal ?? 0) > FREE_SHIPPING_THRESHOLD_MAD &&
+                  !(shipping_subtotal ?? 0)
+                ? strings.freeShipping
               : convertToLocale({
                   amount: shipping_subtotal ?? 0,
                   currency_code,
