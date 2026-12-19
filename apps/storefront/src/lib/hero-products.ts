@@ -1,6 +1,6 @@
 /**
- * LAMSA hero rotation (Simo 2026-12-19): 10 real products, one random
- * per page refresh. Every photo is the product's best real photo with
+ * LAMSA hero rotation (Simo 2026-12-19): 10 women's products on a hanging rail,
+ * random start per refresh (Simo: women only in the hero). Every photo is the product's best real photo with
  * the background erased (rembg cutout, light WebP in /public). Products
  * whose cutout came out dirty (extra figures, poster text, artifacts)
  * were dropped and replaced — only clean cutouts ship.
@@ -95,55 +95,55 @@ export const HERO_PRODUCTS: HeroProduct[] = [
     },
   },
   {
-    handle: "broxe-men-polo",
-    img: "/hero-broxe-men-polo.webp",
-    w: 431,
+    handle: "stockdyali-10000131",
+    img: "/hero-stockdyali-10000131.webp",
+    w: 595,
     price: 229,
-    name: { ar: "بولو BROXE رجالي", fr: "Polo BROXE homme", en: "BROXE Men's Polo" },
-    tagline: { ar: "مرتب بلا مجهود", fr: "Élégant sans effort", en: "Sharp with zero effort" },
+    name: { ar: "غوب يارا", fr: "Robe Yara", en: "Yara Dress" },
+    tagline: { ar: "زرقة هادية وحضور واضح", fr: "Un bleu calme, une présence claire", en: "Calm blue, clear presence" },
     sub: {
-      ar: "بولو بأكمام طويلة وقماش مريح، من S حتى 2XL. التوصيل مجاني والدفع عند الاستلام.",
-      fr: "Polo manches longues en tissu confortable, du S au 2XL. Livraison gratuite, paiement à la livraison.",
-      en: "Long-sleeve polo in comfy fabric, S to 2XL. Free delivery, cash on delivery.",
+      ar: "غوب طويلة مخططة بأكمام واسعة وقصّة مريحة. التوصيل داخل في الثمن والدفع عند الاستلام.",
+      fr: "Robe longue rayée, manches amples et coupe confortable. Livraison incluse, paiement à la livraison.",
+      en: "Long striped dress with wide sleeves and a comfy fit. Delivery included, cash on delivery.",
     },
   },
   {
-    handle: "azclassic-men-polo",
-    img: "/hero-azclassic-men-polo.webp",
-    w: 464,
+    handle: "stockdyali-10000157",
+    img: "/hero-stockdyali-10000157.webp",
+    w: 332,
+    price: 259,
+    name: { ar: "أونسومبل أميرة", fr: "Ensemble Amira", en: "Amira Set" },
+    tagline: { ar: "وردي ناعم يليق بكل نهار", fr: "Un rose doux pour tous les jours", en: "Soft pink for every day" },
+    sub: {
+      ar: "أونسومبل بلون وردي ناعم وقماش خفيف كيتنفس. شوفي الصور والفيديو وخلصي عند الاستلام.",
+      fr: "Ensemble rose doux en tissu léger et respirant. Photos et vidéo réelles, paiement à la livraison.",
+      en: "Soft pink set in light, breathable fabric. Real photos and video, cash on delivery.",
+    },
+  },
+  {
+    handle: "stockdyali-10000184",
+    img: "/hero-stockdyali-10000184.webp",
+    w: 421,
+    price: 279,
+    name: { ar: "ترنش إليز", fr: "Trench Élise", en: "Élise Trench Coat" },
+    tagline: { ar: "عنابي يخطف العين", fr: "Un bordeaux qui attire l'œil", en: "Burgundy that catches the eye" },
+    sub: {
+      ar: "ترنش طويل بحزام وقصّة عصرية، لون عنابي غني. التوصيل داخل في الثمن والدفع عند الاستلام.",
+      fr: "Trench long ceinturé, coupe moderne, bordeaux riche. Livraison incluse, paiement à la livraison.",
+      en: "Long belted trench with a modern cut in rich burgundy. Delivery included, cash on delivery.",
+    },
+  },
+  {
+    handle: "stockdyali-10000192",
+    img: "/hero-stockdyali-10000192.webp",
+    w: 364,
     price: 299,
-    name: { ar: "بولو AZClassic رجالي", fr: "Polo AZClassic homme", en: "AZClassic Men's Polo" },
-    tagline: { ar: "حضور كيفرض راسو", fr: "Une présence qui s'impose", en: "A presence that stands out" },
+    name: { ar: "مونطو ألكسندرا", fr: "Manteau Alessandra", en: "Alessandra Coat" },
+    tagline: { ar: "دفا وأناقة في قطعة وحدة", fr: "Chaleur et élégance en une pièce", en: "Warmth and elegance in one piece" },
     sub: {
-      ar: "بولو أسود أنيق بقصّة عصرية من M حتى 2XL. شوف الصور وطلب، وخلص عند الاستلام.",
-      fr: "Polo noir élégant, coupe moderne, du M au 2XL. Voyez les photos, commandez, payez à la livraison.",
-      en: "Elegant black polo with a modern cut, M to 2XL. See the photos, order, pay on delivery.",
-    },
-  },
-  {
-    handle: "codoutfit-men-jacket-doudoune-stwd",
-    img: "/hero-codoutfit-men-jacket-doudoune-stwd.webp",
-    w: 616,
-    price: 299,
-    name: { ar: "جاكيطة دودون STWD", fr: "Doudoune STWD homme", en: "STWD Puffer Jacket" },
-    tagline: { ar: "الدفا بلا ثقل", fr: "La chaleur sans le poids", en: "Warmth without the bulk" },
-    sub: {
-      ar: "دودون منتفخة بقبّ، كتحمي من البرد وكتبقى خفيفة. التوصيل مجاني والدفع عند الاستلام.",
-      fr: "Doudoune matelassée à capuche, chaude et légère. Livraison gratuite, paiement à la livraison.",
-      en: "Hooded puffer that keeps the cold out and stays light. Free delivery, cash on delivery.",
-    },
-  },
-  {
-    handle: "codoutfit-men-ensemble-polo-montonet",
-    img: "/hero-codoutfit-men-ensemble-polo-montonet.webp",
-    w: 331,
-    price: 329,
-    name: { ar: "أونسومبل مونتونيت رجالي", fr: "Ensemble Montonet homme", en: "Montonet Men's Set" },
-    tagline: { ar: "طقم كامل في طلب واحد", fr: "La tenue complète en une commande", en: "The full outfit in one order" },
-    sub: {
-      ar: "جاكيطة وسروال متناسقين، إطلالة مرتبة بلا تخمام. التوصيل مجاني وخلص عند الاستلام.",
-      fr: "Veste et pantalon assortis, une tenue nette sans réfléchir. Livraison gratuite, paiement à la livraison.",
-      en: "Matching jacket and pants — a neat look with no thinking. Free delivery, cash on delivery.",
+      ar: "مونطو طويل بقصّة مستقيمة ولون بني دافئ، كيليق مع كلشي. طلبي دابا وخلصي عند الاستلام.",
+      fr: "Manteau long droit, brun chaud, il va avec tout. Commandez, payez à la livraison.",
+      en: "Long straight coat in warm brown that goes with everything. Order now, pay on delivery.",
     },
   },
 ]

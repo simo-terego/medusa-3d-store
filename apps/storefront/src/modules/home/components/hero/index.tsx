@@ -4,9 +4,9 @@ import { HERO_PRODUCTS } from "@lib/hero-products"
 import HeroClient from "@modules/home/components/hero-client"
 
 /**
- * LAMSA hero (Simo 2026-12-19): 10 products with clean eraser cutouts,
- * a random one per refresh (homepage is force-dynamic), headline and
- * price follow the shown product, in ar/fr/en.
+ * LAMSA rail hero (Simo 2026-12-19): 10 women's products with clean
+ * eraser cutouts hanging on a rail, random start per refresh
+ * (homepage is force-dynamic), auto-rotating, in ar/fr/en.
  */
 const Hero = async () => {
   const locale = await getLocale()
@@ -55,6 +55,9 @@ const Hero = async () => {
           { value: 48, suffix: "", label: strings.statHours },
         ]}
         dragHint={strings.dragHint}
+        prevLabel={strings.railPrev}
+        nextLabel={strings.railNext}
+        newLabel={strings.railNew}
       />
 
       <div className="cj-marquee" aria-hidden="true">
