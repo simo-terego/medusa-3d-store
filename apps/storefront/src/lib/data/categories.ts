@@ -27,7 +27,7 @@ export const listCategories = async (query?: Record<string, unknown>) => {
 }
 
 export const getCategoryByHandle = async (categoryHandle: string[]) => {
-  const handle = `${categoryHandle.join("/")}`
+  const handle = categoryHandle.map((h) => decodeURIComponent(h)).join("/")
 
   const next = {
     ...(await getCacheOptions("categories")),

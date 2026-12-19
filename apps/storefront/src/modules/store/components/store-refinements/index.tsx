@@ -1,5 +1,7 @@
 "use client"
 
+import { useState } from "react"
+
 import { useSortBy } from "react-instantsearch"
 
 import FilterRadioGroup from "@modules/common/components/filter-radio-group"
@@ -32,8 +34,18 @@ const SortProducts = ({ currencyCode, locale }: { currencyCode: string; locale?:
 
 const StoreRefinements = ({ currencyCode, locale }: { currencyCode: string; locale?: string | null }) => {
   const strings = t(locale)
+  const [open, setOpen] = useState(false)
   return (
-    <div className="flex flex-col gap-12 py-4 mb-8 small:px-0 pl-6 small:w-[250px] small:shrink-0 small:ml-[1.675rem]">
+    <div className="small:w-[250px] small:shrink-0 small:ml-[1.675rem]">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        className="small:hidden w-full mb-4 rounded-rounded border border-[#30303a] bg-[#1a1a20] px-4 py-3 text-start font-semibold"
+      >
+        {strings.filtersSort} {open ? "▴" : "▾"}
+      </button>
+      <div className={`${open ? "flex" : "hidden"} small:flex flex-col gap-12 py-4 mb-8 small:px-0 pl-6`}>
       <SortProducts currencyCode={currencyCode} locale={locale} />
       <CurrentRefinements currencyCode={currencyCode} locale={locale} />
       <OptionRefinements />
@@ -41,6 +53,7 @@ const StoreRefinements = ({ currencyCode, locale }: { currencyCode: string; loca
       <OnSaleToggle currencyCode={currencyCode} locale={locale} />
       <RefinementGroup attribute={CATEGORY_ATTRIBUTE} title={strings.filterCategory} locale={locale} />
       <RefinementGroup attribute={LABELS_ATTRIBUTE} title={strings.filterLabels} locale={locale} />
+      </div>
     </div>
   )
 }

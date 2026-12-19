@@ -9,7 +9,7 @@ export default async function Footer() {
   const strings = t(await getLocale())
 
   const categoryLinks = [
-    { label: strings.navWomen, href: "/categories/women-clothing" },
+    { label: strings.navWomen, href: "/categories/ملابس-نسائية" },
     { label: strings.catShoes, href: "/categories/women-pyjamas" },
     { label: strings.catTrench, href: "/categories/women-trenches-coats" },
     { label: strings.catClothes, href: "/categories/women-sets-tracksuits" },

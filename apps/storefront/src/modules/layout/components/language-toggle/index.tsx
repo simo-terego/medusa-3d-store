@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation"
 import { useTransition } from "react"
 
 import { updateLocale } from "@lib/data/locale-actions"
-import { DEFAULT_LOCALE, ENGLISH_LOCALE, FRENCH_LOCALE, normalizeLocale } from "@lib/i18n"
+import { DEFAULT_LOCALE, FRENCH_LOCALE, normalizeLocale } from "@lib/i18n"
 import { clx } from "@modules/common/components/ui"
 
 /**
@@ -56,15 +56,6 @@ const LanguageToggle = ({ currentLocale }: { currentLocale?: string | null }) =>
         aria-pressed={current === FRENCH_LOCALE}
       >
         Français
-      </button>
-      <button
-        type="button"
-        disabled={isPending}
-        onClick={() => choose(ENGLISH_LOCALE)}
-        className={buttonClass(current === ENGLISH_LOCALE)}
-        aria-pressed={current === ENGLISH_LOCALE}
-      >
-        English
       </button>
     </div>
   )

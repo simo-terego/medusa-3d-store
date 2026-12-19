@@ -6,8 +6,8 @@ import { getLocale } from "@lib/data/locale-actions"
 import StoreTemplate from "@modules/store/templates"
 
 export const metadata: Metadata = {
-  title: "Store",
-  description: "Explore all of our products.",
+  title: "كل المنتجات | لمسة — LAMSA",
+  description: "ملابس نسائية ورجالية، توصيل مجاني والدفع عند الاستلام في المغرب.",
 }
 
 export default async function StorePage(props: {

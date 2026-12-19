@@ -16,7 +16,7 @@ import { t } from "@lib/i18n"
 const SideMenuItems = [
   { key: "home", href: "/" },
   { key: "store", href: "/store" },
-  { key: "navWomen", href: "/categories/women-clothing" },
+  { key: "navWomen", href: "/categories/ملابس-نسائية" },
   { key: "navMen", href: "/categories/men-clothing" },
   { key: "account", href: "/account" },
   { key: "cart", href: "/cart" },

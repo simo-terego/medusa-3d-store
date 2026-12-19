@@ -46,7 +46,7 @@ export default async function Nav() {
               <LocalizedClientLink href="/store" className="hover:text-[#ccff00]">
                 {strings.navAll}
               </LocalizedClientLink>
-              <LocalizedClientLink href="/categories/women-clothing" className="hover:text-[#ccff00]">
+              <LocalizedClientLink href="/categories/ملابس-نسائية" className="hover:text-[#ccff00]">
                 {strings.navWomen}
               </LocalizedClientLink>
               <LocalizedClientLink href="/categories/men-clothing" className="hover:text-[#ccff00]">
