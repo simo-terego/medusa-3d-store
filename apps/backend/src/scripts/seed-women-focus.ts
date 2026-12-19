@@ -118,6 +118,7 @@ export default async function seedWomenFocus({ container }: ExecArgs) {
   const womenHandles = new Set([
     womenCat.handle,
     ...SUBCATEGORIES.map((s) => s.handle),
+    "men-clothing", // men's section added 2026-12-19 (BROXE via COD Outfit)
   ])
   for (const cat of categories as any[]) {
     const shouldBeActive =

@@ -7,10 +7,9 @@ import InteractiveLink from "@modules/common/components/interactive-link"
 import { Text } from "@modules/common/components/ui"
 
 /**
- * Homepage sections, women-only (Simo 2026-12-19): Stock Dyali women's
- * products grouped by subcategory (pyjamas, trenches & coats, sets &
- * tracksuits, dresses, shirts) + new arrivals. Men's products are draft
- * in the backend and filtered out here too. Empty sections are hidden.
+ * Homepage sections (Simo 2026-12-19): women's Stock Dyali main section
+ * grouped by subcategory + men's BROXE section + new arrivals. Other
+ * men's products stay draft in the backend. Empty sections are hidden.
  */
 const GROUPS = [
   { key: "secShoes", handle: "women-pyjamas", match: /بيجام|pyjama/i },
@@ -41,6 +40,9 @@ export default async function FeaturedProducts({
   const women = (products ?? []).filter(
     (p) => p.thumbnail && p.handle?.startsWith("stockdyali-")
   )
+  const men = (products ?? []).filter(
+    (p) => p.thumbnail && p.handle?.startsWith("broxe-men-")
+  )
   const inGroup = (p: (typeof women)[number], g: (typeof GROUPS)[number]) =>
     (p.categories ?? []).some((c: any) => c.handle === g.handle) ||
     g.match.test(p.title ?? "")
@@ -50,6 +52,7 @@ export default async function FeaturedProducts({
 
   const sections = [
     { title: strings.secWomen, items: women.slice(0, 20), href: "/collections/stockdyali-women" },
+    { title: strings.secMen, items: men, href: "/categories/men-clothing" },
     ...GROUPS.map((g) => ({
       title: strings[g.key],
       items: women.filter((p) => inGroup(p, g)),
