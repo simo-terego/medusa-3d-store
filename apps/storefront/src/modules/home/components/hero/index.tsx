@@ -44,14 +44,14 @@ const Hero = async () => {
             {strings.heroSubtitle}
           </Heading>
           <div className="flex flex-wrap gap-3">
-            <LocalizedClientLink href="/collections/stockdyali-women">
+            <LocalizedClientLink href="/products/stockdyali-10000073">
               <Button variant="primary" className="cj-btn">
-                {strings.shopNow}
+                {strings.heroCtaMain}
               </Button>
             </LocalizedClientLink>
             <LocalizedClientLink href="/store">
               <Button variant="secondary" className="cj-btn">
-                👗 {strings.heroCta3d}
+                {strings.heroCta3d}
               </Button>
             </LocalizedClientLink>
           </div>
@@ -60,9 +60,9 @@ const Hero = async () => {
         <HeroVisual
           featured={strings.heroFeatured}
           products={[
-            { name: strings.heroProductName, price: strings.heroPrice, img: "/hero-trench-cutout.webp", href: "/products/stockdyali-10000199", w: 797 },
-            { name: strings.heroProduct2Name, price: strings.heroPrice2, img: "/hero-alex-cutout.webp", href: "/products/stockdyali-10000192", w: 365 },
-            { name: strings.heroProduct3Name, price: strings.heroPrice3, img: "/hero-queen-cutout.webp", href: "/products/stockdyali-10000186", w: 555 },
+            { name: strings.heroProductName, price: strings.heroPrice, img: "/hero-tiger-1.webp", href: "/products/stockdyali-10000073", w: 514 },
+            { name: strings.heroProduct2Name, price: strings.heroPrice2, img: "/hero-tiger-2.webp", href: "/products/stockdyali-10000073", w: 602 },
+            { name: strings.heroProduct3Name, price: strings.heroPrice3, img: "/hero-tiger-3.webp", href: "/products/stockdyali-10000073", w: 605 },
           ]}
           chips={[strings.trustFree, strings.trustCod, strings.trustExchange]}
           stats={[
