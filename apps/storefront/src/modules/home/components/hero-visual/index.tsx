@@ -1,12 +1,14 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 /**
- * Interactive 3D hero visual (Simo 2026-12-19): layered product photo
- * with mouse/touch parallax tilt, floating trust chips, rotating ring
- * and animated counters. Pure CSS transforms — no 3D library download,
- * the real GLB viewer stays lazy on product pages.
+ * LAMSA hero stage (Simo 2026-12-19): a real store product photo with
+ * its background erased (cutout WebP, 61 KB) floating in 3D — tilt and
+ * parallax layers, volt glow, rotating ring, floor shadow, trust chips
+ * and a price tag linking to the product. Pure CSS transforms, no 3D
+ * library download; the GLB viewer stays lazy on product pages.
  */
 function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -44,16 +46,16 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
 }
 
 export default function HeroVisual({
-  title,
-  text,
-  imageAlt,
+  featured,
+  productName,
+  price,
   chips,
   stats,
   dragHint,
 }: {
-  title: string
-  text: string
-  imageAlt: string
+  featured: string
+  productName: string
+  price: string
   chips: string[]
   stats: { value: number; suffix: string; label: string }[]
   dragHint: string
@@ -70,10 +72,10 @@ export default function HeroVisual({
       const r = el.getBoundingClientRect()
       const px = (clientX - r.left) / r.width - 0.5
       const py = (clientY - r.top) / r.height - 0.5
-      el.style.setProperty("--hry", `${(px * 14).toFixed(2)}deg`)
-      el.style.setProperty("--hrx", `${(-py * 12).toFixed(2)}deg`)
-      el.style.setProperty("--hpx", `${(px * 18).toFixed(1)}px`)
-      el.style.setProperty("--hpy", `${(py * 14).toFixed(1)}px`)
+      el.style.setProperty("--hry", `${(px * 16).toFixed(2)}deg`)
+      el.style.setProperty("--hrx", `${(-py * 10).toFixed(2)}deg`)
+      el.style.setProperty("--hpx", `${(px * 26).toFixed(1)}px`)
+      el.style.setProperty("--hpy", `${(py * 16).toFixed(1)}px`)
     })
   }
   const onLeave = () => {
@@ -86,39 +88,55 @@ export default function HeroVisual({
   }
 
   return (
-    <div className="cj-hero-stage" onPointerMove={onMove} onPointerLeave={onLeave}>
-      <div ref={stageRef} className="cj-hero-3d">
-        <div className="cj-hero-ring" aria-hidden="true" />
-        <div className="cj-hero-card">
-          <h2 className="text-2xl font-bold text-[#f2f2f2]">{title}</h2>
-          <p className="mt-2 text-sm leading-6 text-[#b8b8c0]">{text}</p>
+    <div>
+      <div
+        className="cj-hero-stage"
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+      >
+        <div ref={stageRef} className="cj-hero-3d">
+          <div className="cj-hero-glow" aria-hidden="true" />
+          <div className="cj-hero-ring" aria-hidden="true" />
+          <div className="cj-hero-floor" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="https://drive.google.com/thumbnail?id=1RQUOOy-dzaCi2mSCrBUvBKzHe_aY5p9d&sz=w900"
-            alt={imageAlt}
-            loading="lazy"
-            className="mt-4 aspect-[4/3] w-full rounded-2xl object-cover object-top"
+            src="/hero-trench-cutout.webp"
+            alt={productName}
+            width={797}
+            height={1200}
+            fetchPriority="high"
+            className="cj-hero-cutout"
           />
-          <div className="mt-5 grid grid-cols-3 gap-3 text-center">
-            {stats.map((s) => (
-              <div
-                key={s.label}
-                className="rounded-xl border border-[#30303a] bg-[#121216]/70 px-2 py-3"
-              >
-                <div className="text-2xl font-black text-[#ccff00]" dir="ltr">
-                  <Counter to={s.value} suffix={s.suffix} />
-                </div>
-                <div className="mt-1 text-[11px] leading-4 text-[#b8b8c0]">
-                  {s.label}
-                </div>
-              </div>
-            ))}
-          </div>
+          {chips.map((chip, i) => (
+            <span key={chip} className={`cj-hero-chip cj-hero-chip-${i + 1}`}>
+              {chip}
+            </span>
+          ))}
+          <LocalizedClientLink
+            href="/products/stockdyali-10000199"
+            className="cj-hero-tag"
+          >
+            <span className="cj-hero-tag-label">✦ {featured}</span>
+            <span className="cj-hero-tag-name">{productName}</span>
+            <span className="cj-hero-tag-price" dir="ltr">
+              {price}
+            </span>
+          </LocalizedClientLink>
         </div>
-        {chips.map((chip, i) => (
-          <span key={chip} className={`cj-hero-chip cj-hero-chip-${i + 1}`}>
-            {chip}
-          </span>
+      </div>
+      <div className="mt-2 grid grid-cols-3 gap-3 text-center">
+        {stats.map((s) => (
+          <div
+            key={s.label}
+            className="rounded-2xl border border-[#30303a] bg-[#1a1a20]/80 px-2 py-3 backdrop-blur"
+          >
+            <div className="text-2xl font-black text-[#ccff00]" dir="ltr">
+              <Counter to={s.value} suffix={s.suffix} />
+            </div>
+            <div className="mt-1 text-[11px] leading-4 text-[#b8b8c0]">
+              {s.label}
+            </div>
+          </div>
         ))}
       </div>
       <p className="mt-3 text-center text-xs text-[#8a8a94]">✦ {dragHint}</p>

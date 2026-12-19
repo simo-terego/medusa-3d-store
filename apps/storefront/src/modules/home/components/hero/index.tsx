@@ -58,9 +58,9 @@ const Hero = async () => {
         </div>
 
         <HeroVisual
-          title={strings.hero3dTitle}
-          text={strings.hero3dText}
-          imageAlt={strings.hero3dTitle}
+          featured={strings.heroFeatured}
+          productName={strings.heroProductName}
+          price={strings.heroPrice}
           chips={[strings.trustFree, strings.trustCod, strings.trustExchange]}
           stats={[
             { value: 101, suffix: "+", label: strings.statProducts },
