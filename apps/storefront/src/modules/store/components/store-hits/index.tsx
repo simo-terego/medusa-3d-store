@@ -73,7 +73,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
         </Text>
       ) : (
         <ul
-          className="grid grid-cols-2 w-full xsmall:grid-cols-3 small:grid-cols-4 medium:grid-cols-5 gap-x-3 gap-y-6 small:gap-x-4 small:gap-y-8"
+          className="grid grid-cols-2 w-full xsmall:grid-cols-3 small:grid-cols-4 gap-x-3 gap-y-6 small:gap-x-4 small:gap-y-8"
           data-testid="products-list"
         >
           {items.map((hit) =>

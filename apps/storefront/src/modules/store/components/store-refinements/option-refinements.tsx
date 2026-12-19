@@ -99,9 +99,11 @@ const OptionRefinements = () => {
                   <span className="txt-compact-small-plus text-ui-fg-base">
                     {group.title}
                   </span>
-                  <span className="txt-compact-small-plus text-ui-fg-muted">
-                    ({selectedCount})
-                  </span>
+                  {selectedCount > 0 && (
+                    <span className="txt-compact-small-plus text-ui-fg-muted">
+                      ({selectedCount})
+                    </span>
+                  )}
                 </div>
                 <span
                   className={clsx(

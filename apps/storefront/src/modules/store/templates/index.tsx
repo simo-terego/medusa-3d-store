@@ -9,7 +9,7 @@ import StoreRefinements from "@modules/store/components/store-refinements"
 import StoreSearchBox from "@modules/store/components/store-search-box"
 import { t } from "@lib/i18n"
 
-const PRODUCT_LIMIT = 12
+const PRODUCT_LIMIT = 20
 
 const StoreTemplate = ({
   currencyCode,
@@ -33,7 +33,7 @@ const StoreTemplate = ({
           future={{ preserveSharedStateOnUnmount: true }}
         >
           <Configure hitsPerPage={PRODUCT_LIMIT} />
-          <StoreRefinements currencyCode={currencyCode} />
+          <StoreRefinements currencyCode={currencyCode} locale={currentLocale} />
           <div className="w-full min-w-0">
             <StoreSearchBox />
             <StoreHits

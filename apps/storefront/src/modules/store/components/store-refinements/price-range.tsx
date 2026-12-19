@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 import { useRange } from "react-instantsearch"
 
 import { indexedCurrency, priceAttribute } from "@lib/search-client"
+import { t } from "@lib/i18n"
 
 function formatAmount(amount: number, currency: string) {
     try {
@@ -24,7 +25,7 @@ function formatAmount(amount: number, currency: string) {
  * declared `facetable({ types: ["stats"] })` — the stats facet is what
  * supplies the slider's bounds. Refines on release rather than per pixel.
  */
-const PriceRange = ({ currencyCode }: { currencyCode: string }) => {
+const PriceRange = ({ currencyCode, locale }: { currencyCode: string; locale?: string | null }) => {
   const { start, range, canRefine, refine } = useRange({
     attribute: priceAttribute("min_price", currencyCode),
   })
@@ -53,7 +54,7 @@ const PriceRange = ({ currencyCode }: { currencyCode: string }) => {
 
   return (
     <div className="flex flex-col gap-y-4">
-      <span className="txt-compact-small-plus text-ui-fg-subtle">Price</span>
+      <span className="txt-compact-small-plus text-ui-fg-subtle">{t(locale).price}</span>
 
       <div className="flex flex-col gap-y-3 pr-6">
         <Slider.Root

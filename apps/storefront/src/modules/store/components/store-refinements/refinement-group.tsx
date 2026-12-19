@@ -3,12 +3,16 @@
 import clsx from "clsx"
 import { useRefinementList } from "react-instantsearch"
 
+import { categoryLabel } from "@lib/i18n"
+import { CATEGORY_ATTRIBUTE } from "./attributes"
+
 type RefinementGroupProps = {
   attribute: string
   title: string
+  locale?: string | null
 }
 
-const RefinementGroup = ({ attribute, title }: RefinementGroupProps) => {
+const RefinementGroup = ({ attribute, title, locale }: RefinementGroupProps) => {
   const { items, refine } = useRefinementList({
     attribute,
     limit: 20,
@@ -41,7 +45,9 @@ const RefinementGroup = ({ attribute, title }: RefinementGroupProps) => {
                   "text-ui-fg-subtle": !item.isRefined,
                 })}
               >
-                {item.label}
+                {attribute === CATEGORY_ATTRIBUTE
+                  ? categoryLabel(item.label, locale)
+                  : item.label}
               </span>
               <span className="text-small-regular shrink-0 text-ui-fg-muted">
                 ({item.count})

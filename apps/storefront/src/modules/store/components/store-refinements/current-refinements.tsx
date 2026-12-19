@@ -5,6 +5,7 @@ import { useClearRefinements, useCurrentRefinements } from "react-instantsearch"
 
 import { indexedCurrency, priceAttribute } from "@lib/search-client"
 import { convertToLocale } from "@lib/util/money"
+import { categoryLabel, t } from "@lib/i18n"
 import {
   CATEGORY_ATTRIBUTE,
   LABELS_ATTRIBUTE,
@@ -20,7 +21,7 @@ type Refinement = ReturnType<
  * value, which is the option's `Size:M` form for options and a bare `true` for
  * the on-sale toggle — neither says what it filters on out of context.
  */
-function refinementLabel(refinement: Refinement, currencyCode: string) {
+function refinementLabel(refinement: Refinement, currencyCode: string, locale?: string | null) {
   const { attribute, label, value, operator } = refinement
 
   if (attribute === OPTION_VALUES_ATTRIBUTE) {
@@ -34,7 +35,7 @@ function refinementLabel(refinement: Refinement, currencyCode: string) {
   }
 
   if (attribute === priceAttribute("on_sale", currencyCode)) {
-    return "On sale"
+    return t(locale).onSaleOnly
   }
 
   if (attribute === priceAttribute("min_price", currencyCode)) {
@@ -50,11 +51,11 @@ function refinementLabel(refinement: Refinement, currencyCode: string) {
   }
 
   if (attribute === CATEGORY_ATTRIBUTE) {
-    return `Category: ${label}`
+    return `${t(locale).filterCategory}: ${categoryLabel(label, locale)}`
   }
 
   if (attribute === LABELS_ATTRIBUTE) {
-    return `Label: ${label}`
+    return `${t(locale).filterLabels}: ${label}`
   }
 
   return label
@@ -65,7 +66,7 @@ function refinementLabel(refinement: Refinement, currencyCode: string) {
  * them. The free-text query is excluded by the connector's own defaults, so
  * only what the sidebar controls shows up here.
  */
-const CurrentRefinements = ({ currencyCode }: { currencyCode: string }) => {
+const CurrentRefinements = ({ currencyCode, locale }: { currencyCode: string; locale?: string | null }) => {
   const { items, refine } = useCurrentRefinements()
   const { canRefine: canClearAll, refine: clearAll } = useClearRefinements()
 
@@ -79,7 +80,7 @@ const CurrentRefinements = ({ currencyCode }: { currencyCode: string }) => {
     <div className="flex flex-col gap-y-3" data-testid="current-refinements">
       <div className="flex items-center justify-between gap-x-2 pr-6">
         <span className="txt-compact-small-plus text-ui-fg-subtle">
-          Applied filters
+          {t(locale).appliedFilters}
         </span>
         {canClearAll && (
           <button
@@ -87,14 +88,14 @@ const CurrentRefinements = ({ currencyCode }: { currencyCode: string }) => {
             className="txt-compact-small-plus text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
             data-testid="clear-refinements"
           >
-            Clear all
+            {t(locale).clearAll}
           </button>
         )}
       </div>
 
       <ul className="flex flex-wrap gap-2 pr-6">
         {refinements.map((refinement) => {
-          const label = refinementLabel(refinement, currencyCode)
+          const label = refinementLabel(refinement, currencyCode, locale)
 
           return (
             <li

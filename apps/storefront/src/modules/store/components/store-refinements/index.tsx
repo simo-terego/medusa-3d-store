@@ -3,6 +3,7 @@
 import { useSortBy } from "react-instantsearch"
 
 import FilterRadioGroup from "@modules/common/components/filter-radio-group"
+import { t } from "@lib/i18n"
 import {
   CATEGORY_ATTRIBUTE,
   LABELS_ATTRIBUTE,
@@ -14,13 +15,13 @@ import OptionRefinements from "./option-refinements"
 import PriceRange from "./price-range"
 import RefinementGroup from "./refinement-group"
 
-const SortProducts = ({ currencyCode }: { currencyCode: string }) => {
-  const items = getSortOptions(currencyCode)
+const SortProducts = ({ currencyCode, locale }: { currencyCode: string; locale?: string | null }) => {
+  const items = getSortOptions(currencyCode, locale)
   const { currentRefinement, refine } = useSortBy({ items })
 
   return (
     <FilterRadioGroup
-      title="Sort by"
+      title={t(locale).sortBy}
       items={items}
       value={currentRefinement}
       handleChange={refine}
@@ -29,16 +30,17 @@ const SortProducts = ({ currencyCode }: { currencyCode: string }) => {
   )
 }
 
-const StoreRefinements = ({ currencyCode }: { currencyCode: string }) => {
+const StoreRefinements = ({ currencyCode, locale }: { currencyCode: string; locale?: string | null }) => {
+  const strings = t(locale)
   return (
     <div className="flex flex-col gap-12 py-4 mb-8 small:px-0 pl-6 small:w-[250px] small:shrink-0 small:ml-[1.675rem]">
-      <SortProducts currencyCode={currencyCode} />
-      <CurrentRefinements currencyCode={currencyCode} />
+      <SortProducts currencyCode={currencyCode} locale={locale} />
+      <CurrentRefinements currencyCode={currencyCode} locale={locale} />
       <OptionRefinements />
-      <PriceRange currencyCode={currencyCode} />
-      <OnSaleToggle currencyCode={currencyCode} />
-      <RefinementGroup attribute={CATEGORY_ATTRIBUTE} title="Category" />
-      <RefinementGroup attribute={LABELS_ATTRIBUTE} title="Labels" />
+      <PriceRange currencyCode={currencyCode} locale={locale} />
+      <OnSaleToggle currencyCode={currencyCode} locale={locale} />
+      <RefinementGroup attribute={CATEGORY_ATTRIBUTE} title={strings.filterCategory} locale={locale} />
+      <RefinementGroup attribute={LABELS_ATTRIBUTE} title={strings.filterLabels} locale={locale} />
     </div>
   )
 }

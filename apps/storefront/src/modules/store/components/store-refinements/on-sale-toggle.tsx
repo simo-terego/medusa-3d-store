@@ -3,13 +3,14 @@
 import { useToggleRefinement } from "react-instantsearch"
 
 import { priceAttribute } from "@lib/search-client"
+import { t } from "@lib/i18n"
 
 /**
  * Narrows to products whose calculated price is below their original in the
  * region's currency. Hides itself when nothing is discounted, which is the
  * case until a price list applies to some product.
  */
-const OnSaleToggle = ({ currencyCode }: { currencyCode: string }) => {
+const OnSaleToggle = ({ currencyCode, locale }: { currencyCode: string; locale?: string | null }) => {
   const { value, refine, canRefine } = useToggleRefinement({
     attribute: priceAttribute("on_sale", currencyCode),
     on: true,
@@ -29,7 +30,7 @@ const OnSaleToggle = ({ currencyCode }: { currencyCode: string }) => {
         data-testid="on-sale-toggle"
       />
       <span className="txt-compact-small-plus text-ui-fg-subtle">
-        On sale only
+        {t(locale).onSaleOnly}
       </span>
       {typeof value.count === "number" && (
         <span className="text-small-regular text-ui-fg-muted">
