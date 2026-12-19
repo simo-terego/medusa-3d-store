@@ -88,6 +88,7 @@ export default async function seedCodFeatures({ container }: ExecArgs) {
             type: "percentage",
             target_type: "shipping_methods",
             allocation: "each",
+            max_quantity: 1,
             value: 100,
             currency_code: "mad",
           },
