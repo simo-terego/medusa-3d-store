@@ -210,7 +210,7 @@ export default function ProductActions({
             )}
           </div>
 
-          <ProductPrice product={product} variant={selectedVariant} />
+          <ProductPrice product={product} variant={selectedVariant} locale={currentLocale} />
 
           {selectedVariant && isValidVariant && (
             <p

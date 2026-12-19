@@ -2,16 +2,16 @@ import { clx } from "@modules/common/components/ui"
 
 import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
-import { getLocale } from "@lib/data/locale-actions"
 
-export default async function ProductPrice({
+export default function ProductPrice({
   product,
   variant,
+  locale,
 }: {
   product: HttpTypes.StoreProduct
   variant?: HttpTypes.StoreProductVariant
+  locale?: string | null
 }) {
-  const locale = await getLocale()
   const { cheapestPrice, variantPrice } = getProductPrice({
     product,
     variantId: variant?.id,
