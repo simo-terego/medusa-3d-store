@@ -1,7 +1,7 @@
 import { listProducts } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import TrackEvent from "@modules/pixels/track-event"
-import { driveImage } from "@lib/util/drive-image"
+import { driveImageUrl } from "@lib/util/drive-image"
 import LpForm from "@modules/lp/lp-form"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
@@ -47,7 +47,7 @@ export default async function LpPage(props: Props) {
     }))
     .filter((v) => v.price > 0)
   const price = Math.min(...variants.map((v) => v.price))
-  const images = (product.images || []).map((i: any) => driveImage(i.url, 900)).slice(0, 4)
+  const images = (product.images || []).map((i: any) => driveImageUrl(i.url, 900)).slice(0, 4)
   const freeShipping =
     product.metadata?.free_shipping === "true" ||
     product.metadata?.shipping_included === "true"
