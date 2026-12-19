@@ -38,10 +38,21 @@ export default async function FeaturedProducts({
   })
 
   const women = (products ?? []).filter(
-    (p) => p.thumbnail && p.handle?.startsWith("stockdyali-")
+    (p) =>
+      p.thumbnail &&
+      (p.handle?.startsWith("stockdyali-") ||
+        p.handle?.startsWith("samara-women-") ||
+        p.handle?.startsWith("codoutfit-women-"))
+  )
+  const womenFreeShipping = women.filter((p) =>
+    p.handle?.startsWith("stockdyali-")
   )
   const men = (products ?? []).filter(
-    (p) => p.thumbnail && p.handle?.startsWith("broxe-men-")
+    (p) =>
+      p.thumbnail &&
+      (p.handle?.startsWith("broxe-men-") ||
+        p.handle?.startsWith("azclassic-men-") ||
+        p.handle?.startsWith("codoutfit-men-"))
   )
   const inGroup = (p: (typeof women)[number], g: (typeof GROUPS)[number]) =>
     (p.categories ?? []).some((c: any) => c.handle === g.handle) ||
@@ -51,7 +62,7 @@ export default async function FeaturedProducts({
     .slice(0, 10)
 
   const sections = [
-    { title: strings.secWomen, items: women.slice(0, 20), href: "/collections/stockdyali-women" },
+    { title: strings.secWomen, items: womenFreeShipping.slice(0, 20), href: "/collections/stockdyali-women" },
     { title: strings.secMen, items: men, href: "/categories/men-clothing" },
     ...GROUPS.map((g) => ({
       title: strings[g.key],
