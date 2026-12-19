@@ -3,6 +3,7 @@
 import { MagnifyingGlass, XMarkMini } from "@medusajs/icons"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useSearchBox } from "react-instantsearch"
+import { t } from "@lib/i18n"
 
 const DEBOUNCE_MS = 250
 
@@ -11,7 +12,8 @@ const DEBOUNCE_MS = 250
  * sidebar filters do. The input is held locally so typing stays responsive
  * while the query itself is debounced.
  */
-const StoreSearchBox = () => {
+const StoreSearchBox = ({ locale }: { locale?: string | null }) => {
+  const strings = t(locale)
   const timer = useRef<number | undefined>(undefined)
 
   const queryHook = useCallback(
@@ -49,8 +51,8 @@ const StoreSearchBox = () => {
           setInputValue(event.target.value)
           refine(event.target.value)
         }}
-        placeholder="Search products"
-        aria-label="Search products"
+        placeholder={strings.searchProducts}
+        aria-label={strings.searchProducts}
         className="txt-medium w-full bg-transparent py-3 text-ui-fg-base outline-none placeholder:text-ui-fg-muted [&::-webkit-search-cancel-button]:hidden"
         data-testid="store-search-input"
       />
@@ -58,7 +60,7 @@ const StoreSearchBox = () => {
         <button
           type="button"
           onClick={clear}
-          aria-label="Clear search"
+          aria-label={strings.clearSearch}
           className="shrink-0 text-ui-fg-muted hover:text-ui-fg-base"
           data-testid="store-search-clear"
         >

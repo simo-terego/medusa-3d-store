@@ -1,29 +1,27 @@
 import { Metadata } from "next"
 
+import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
 import { STORE_NAME } from "@lib/util/site"
-import { PlaceholderNotice, PolicyPage } from "@modules/policies/templates"
+import { PolicyPage } from "@modules/policies/templates"
 
-export const dynamic = "force-static"
-export const revalidate = 60
+export const dynamic = "force-dynamic"
 
-export const metadata: Metadata = {
-  title: "Terms of service",
-  description: `Terms that apply to purchases from ${STORE_NAME}.`,
+export async function generateMetadata(): Promise<Metadata> {
+  const strings = t(await getLocale())
+  return {
+    title: `${strings.terms} | ${STORE_NAME}`,
+    description: strings.termsBody1,
+  }
 }
 
-export default function TermsPage() {
+export default async function Page() {
+  const strings = t(await getLocale())
   return (
-    <PolicyPage title="Terms of service">
-      <PlaceholderNotice />
-      <p>
-        By placing an order with {STORE_NAME} you agree to these terms. Prices,
-        product availability and shipping options are shown on the product
-        pages and at checkout, and may change without notice.
-      </p>
-      <p>
-        Orders are confirmed by email once payment is received. Returns and
-        refunds are handled according to our return policy.
-      </p>
+    <PolicyPage title={strings.terms}>
+      <p>{strings.termsBody1}</p>
+      <p>{strings.termsBody2}</p>
+      <p>{strings.termsBody3}</p>
     </PolicyPage>
   )
 }

@@ -35,7 +35,7 @@ const StoreTemplate = ({
           <Configure hitsPerPage={PRODUCT_LIMIT} />
           <StoreRefinements currencyCode={currencyCode} locale={currentLocale} />
           <div className="w-full min-w-0">
-            <StoreSearchBox />
+            <StoreSearchBox locale={currentLocale} />
             <StoreHits
               hitsPerPage={PRODUCT_LIMIT}
               currencyCode={currencyCode}

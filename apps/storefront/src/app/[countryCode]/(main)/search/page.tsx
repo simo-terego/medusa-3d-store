@@ -5,6 +5,8 @@ import { listProducts } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import ProductPreview from "@modules/products/components/product-preview"
 import SearchForm from "@modules/search/components/search-form"
+import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
 
 const RESULT_LIMIT = 24
 
@@ -18,8 +20,9 @@ const getQuery = (q?: string | string[]) =>
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const query = getQuery((await props.searchParams).q)
+  const strings = t(await getLocale())
   return {
-    title: query ? `Search results for "${query}"` : "Search",
+    title: query ? `${strings.searchResultsFor} "${query}"` : strings.search,
     robots: { index: false, follow: true },
   }
 }
@@ -28,6 +31,8 @@ export default async function SearchPage(props: Props) {
   const { countryCode } = await props.params
   const query = getQuery((await props.searchParams).q)
 
+  const locale = await getLocale()
+  const strings = t(locale)
   const region = await getRegion(countryCode)
   if (!region) {
     notFound()
@@ -43,17 +48,17 @@ export default async function SearchPage(props: Props) {
   return (
     <div className="content-container py-6" data-testid="search-container">
       <h1 className="text-2xl-semi mb-6">
-        {query ? `Search results for "${query}"` : "Search"}
+        {query ? `${strings.searchResultsFor} "${query}"` : strings.search}
       </h1>
-      <SearchForm countryCode={countryCode} defaultValue={query} className="mb-8 max-w-xl" />
+      <SearchForm countryCode={countryCode} defaultValue={query} className="mb-8 max-w-xl" locale={locale} />
       {query && (
         <p className="text-small-regular text-ui-fg-subtle mb-6">
-          {response.count} {response.count === 1 ? "product" : "products"} found
+          {response.count} {strings.productsFound}
         </p>
       )}
       {query && response.products.length === 0 ? (
         <p className="text-ui-fg-subtle">
-          No products match your search. Try a different keyword.
+          {strings.noMatch}
         </p>
       ) : (
         <ul

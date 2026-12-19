@@ -1,29 +1,26 @@
 import { Metadata } from "next"
 
+import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
 import { STORE_NAME } from "@lib/util/site"
-import { PlaceholderNotice, PolicyPage } from "@modules/policies/templates"
+import { PolicyPage } from "@modules/policies/templates"
 
-export const dynamic = "force-static"
-export const revalidate = 60
+export const dynamic = "force-dynamic"
 
-export const metadata: Metadata = {
-  title: "Privacy policy",
-  description: `How ${STORE_NAME} collects and uses personal data.`,
+export async function generateMetadata(): Promise<Metadata> {
+  const strings = t(await getLocale())
+  return {
+    title: `${strings.privacy} | ${STORE_NAME}`,
+    description: strings.privacyBody1,
+  }
 }
 
-export default function PrivacyPage() {
+export default async function Page() {
+  const strings = t(await getLocale())
   return (
-    <PolicyPage title="Privacy policy">
-      <PlaceholderNotice />
-      <p>
-        {STORE_NAME} collects the information you provide at checkout, such as
-        your name, email address and shipping address, to process and deliver
-        your order.
-      </p>
-      <p>
-        Payment details are handled by our payment provider and are not stored
-        by the store. Cookies are used to keep your cart and sign-in session.
-      </p>
+    <PolicyPage title={strings.privacy}>
+      <p>{strings.privacyBody1}</p>
+      <p>{strings.privacyBody2}</p>
     </PolicyPage>
   )
 }

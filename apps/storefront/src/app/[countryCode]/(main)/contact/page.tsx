@@ -1,24 +1,26 @@
 import { Metadata } from "next"
 
+import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
 import { STORE_NAME } from "@lib/util/site"
-import { PlaceholderNotice, PolicyPage } from "@modules/policies/templates"
+import { PolicyPage } from "@modules/policies/templates"
 
-export const dynamic = "force-static"
-export const revalidate = 60
+export const dynamic = "force-dynamic"
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `How to contact ${STORE_NAME}.`,
+export async function generateMetadata(): Promise<Metadata> {
+  const strings = t(await getLocale())
+  return {
+    title: `${strings.contact} | ${STORE_NAME}`,
+    description: strings.contactBody,
+  }
 }
 
-export default function ContactPage() {
+export default async function Page() {
+  const strings = t(await getLocale())
   return (
-    <PolicyPage title="Contact">
-      <PlaceholderNotice />
-      <p>
-        Questions about an order, shipping or returns? Contact {STORE_NAME}{" "}
-        customer service and include your order number.
-      </p>
+    <PolicyPage title={strings.contact}>
+      <p>{strings.contactBody}</p>
+      <p>{strings.whatsappContact}</p>
     </PolicyPage>
   )
 }

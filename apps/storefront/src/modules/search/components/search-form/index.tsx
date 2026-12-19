@@ -1,13 +1,17 @@
 import { clx } from "@modules/common/components/ui"
+import { t } from "@lib/i18n"
 
 type SearchFormProps = {
   countryCode: string
   defaultValue?: string
   className?: string
+  locale?: string | null
 }
 
 /** Plain GET form so search works without JavaScript and for browser agents. */
-const SearchForm = ({ countryCode, defaultValue, className }: SearchFormProps) => (
+const SearchForm = ({ countryCode, defaultValue, className, locale }: SearchFormProps) => {
+  const strings = t(locale)
+  return (
   <form
     role="search"
     method="get"
@@ -19,23 +23,24 @@ const SearchForm = ({ countryCode, defaultValue, className }: SearchFormProps) =
     }}
   >
     <label htmlFor="search-q" className="sr-only">
-      Search products
+      {strings.searchProducts}
     </label>
     <input
       id="search-q"
       type="search"
       name="q"
       defaultValue={defaultValue}
-      placeholder="Search products"
+      placeholder={strings.searchProducts}
       className="flex-1 h-10 px-4 border rounded-md border-ui-border-base bg-ui-bg-field txt-compact-medium"
     />
     <button
       type="submit"
       className="h-10 px-4 rounded-md bg-[#ccff00] text-black font-semibold hover:bg-[#d9ff4d]"
     >
-      Search
+      {strings.search}
     </button>
   </form>
-)
+  )
+}
 
 export default SearchForm

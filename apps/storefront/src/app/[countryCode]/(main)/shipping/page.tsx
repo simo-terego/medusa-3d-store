@@ -1,42 +1,27 @@
 import { Metadata } from "next"
 
-import { getStorePolicies } from "@lib/data/store-policies"
-import {
-  PoliciesUnavailable,
-  PolicyPage,
-  ShippingSummary,
-} from "@modules/policies/templates"
+import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
+import { STORE_NAME } from "@lib/util/site"
+import { PolicyPage } from "@modules/policies/templates"
 
-export const dynamic = "force-static"
-export const revalidate = 60
+export const dynamic = "force-dynamic"
 
-export const metadata: Metadata = {
-  title: "Shipping information",
-  description: "Shipping rates and delivery times.",
+export async function generateMetadata(): Promise<Metadata> {
+  const strings = t(await getLocale())
+  return {
+    title: `${strings.shippingInfo} | ${STORE_NAME}`,
+    description: strings.shippingBody1,
+  }
 }
 
-export default async function ShippingPage(props: {
-  params: Promise<{ countryCode: string }>
-}) {
-  const { countryCode } = await props.params
-  const { current, currencyCode } = await getStorePolicies(countryCode)
-
+export default async function Page() {
+  const strings = t(await getLocale())
   return (
-    <PolicyPage title="Shipping information">
-      {current ? (
-        <>
-          <p>
-            Orders to {countryCode.toUpperCase()} ship with the following rates
-            and delivery times.
-          </p>
-          <ShippingSummary policies={current} currencyCode={currencyCode} />
-          <p className="text-ui-fg-subtle">
-            Available shipping methods and final costs are shown at checkout.
-          </p>
-        </>
-      ) : (
-        <PoliciesUnavailable />
-      )}
+    <PolicyPage title={strings.shippingInfo}>
+      <p>{strings.shippingBody1}</p>
+      <p>{strings.shippingBody2}</p>
+      <p>{strings.whatsappContact}</p>
     </PolicyPage>
   )
 }

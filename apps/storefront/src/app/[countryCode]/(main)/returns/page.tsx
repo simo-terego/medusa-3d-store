@@ -1,39 +1,27 @@
 import { Metadata } from "next"
 
-import { getStorePolicies } from "@lib/data/store-policies"
-import { PoliciesUnavailable, PolicyPage } from "@modules/policies/templates"
+import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
+import { STORE_NAME } from "@lib/util/site"
+import { PolicyPage } from "@modules/policies/templates"
 
-export const dynamic = "force-static"
-export const revalidate = 60
+export const dynamic = "force-dynamic"
 
-export const metadata: Metadata = {
-  title: "Return policy",
-  description: "How to return items and get a refund.",
+export async function generateMetadata(): Promise<Metadata> {
+  const strings = t(await getLocale())
+  return {
+    title: `${strings.returnPolicy} | ${STORE_NAME}`,
+    description: strings.returnsBody1,
+  }
 }
 
-export default async function ReturnsPage(props: {
-  params: Promise<{ countryCode: string }>
-}) {
-  const { countryCode } = await props.params
-  const { current } = await getStorePolicies(countryCode)
-
+export default async function Page() {
+  const strings = t(await getLocale())
   return (
-    <PolicyPage title="Return policy">
-      {current ? (
-        <>
-          <p>
-            You can return items within {current.returnWindowDays} days of
-            delivery. Items are returned by mail.
-          </p>
-          <p>
-            {current.freeReturns
-              ? "Return shipping is free."
-              : "Return shipping costs are paid by the customer."}
-          </p>
-        </>
-      ) : (
-        <PoliciesUnavailable />
-      )}
+    <PolicyPage title={strings.returnPolicy}>
+      <p>{strings.returnsBody1}</p>
+      <p>{strings.returnsBody2}</p>
+      <p>{strings.whatsappContact}</p>
     </PolicyPage>
   )
 }
