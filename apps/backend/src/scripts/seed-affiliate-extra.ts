@@ -97,7 +97,7 @@ export default async function seedAffiliateExtra({ container }: ExecArgs) {
     filters: { is_exclusive: false },
   }))
   // Ensure every size value exists (e.g. 5XL added later).
-  const ALL_SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"]
+  const ALL_SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "38", "40", "42", "44", "46", "48", "50", "52"]
   for (const cat of Object.values(CATEGORIES)) {
     const opt = options.find((o: any) => o.title === cat.sizeOption)
     const have = new Set((opt?.values ?? []).map((v: any) => v.value))
