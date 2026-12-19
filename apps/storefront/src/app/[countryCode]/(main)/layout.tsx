@@ -10,6 +10,8 @@ import Nav from "@modules/layout/templates/nav"
 import FreeShippingPriceNudge from "@modules/shipping/components/free-shipping-price-nudge"
 import CodWhatsApp from "@modules/layout/components/cod-whatsapp"
 import LiveActivity from "@modules/layout/components/live-activity"
+import Fx from "@modules/layout/components/fx"
+import { t } from "@lib/i18n"
 import { getLocale } from "@lib/data/locale-actions"
 
 export const metadata: Metadata = {
@@ -45,6 +47,7 @@ export default async function PageLayout(props: { children: React.ReactNode }) {
       {props.children}
       <CodWhatsApp />
       <LiveActivity currentLocale={locale} />
+      <Fx backTopLabel={t(locale).backTop} />
       <Footer />
     </>
   )

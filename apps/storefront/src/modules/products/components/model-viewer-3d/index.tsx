@@ -109,9 +109,20 @@ export default function ModelViewer3D({
       <div className="relative">
         <div ref={hostRef} data-testid="model-viewer-host" />
         {!ready && (
-          <div className="h-[480px] flex items-center justify-center rounded-2xl bg-[#1a1a20] text-[#f2f2f2]">
+          <div className="h-[480px] flex flex-col gap-4 items-center justify-center rounded-2xl bg-[#1a1a20] text-[#f2f2f2]">
+            <span className="cj-3d-spinner" aria-hidden="true" />
             {strings.loading3d}
           </div>
+        )}
+        {compact && (
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label={strings.closeLabel}
+            className="cj-btn absolute top-5 end-5 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-[#ccff00] text-lg font-black text-black shadow-lg"
+          >
+            ✕
+          </button>
         )}
       </div>
       {hasColourways && ready && (

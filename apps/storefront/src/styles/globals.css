@@ -252,3 +252,89 @@ footer { background: #121216 !important; border-color: #30303a !important; }
   }
   .cj-btn-wa, .cj-badge { animation: none; }
 }
+
+/* LAMSA animation + 3D + UI/UX upgrade (Simo 2026-12-19) */
+html { scroll-behavior: smooth; }
+:focus-visible { outline: 2px solid #ccff00; outline-offset: 2px; border-radius: 6px; }
+main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
+@keyframes cj-page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Scroll progress + cursor glow + back to top */
+.cj-progress { position: fixed; top: 0; inset-inline-start: 0; height: 3px; width: 100%; z-index: 90;
+  background: linear-gradient(90deg, #ccff00, #7CFC00); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+[dir="rtl"] .cj-progress { transform-origin: 100% 50%; }
+.cj-cursor-glow { position: fixed; top: 0; left: 0; width: 520px; height: 520px; z-index: 1; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(204,255,0,0.07) 0%, transparent 62%); transition: opacity 0.4s ease; will-change: transform; }
+@media (pointer: coarse) { .cj-cursor-glow { display: none; } }
+.cj-back-top { position: fixed; bottom: 96px; inset-inline-end: 18px; z-index: 80; width: 46px; height: 46px; border-radius: 999px;
+  background: #ccff00; color: #121216; font-size: 20px; font-weight: 900; box-shadow: 0 10px 28px rgba(0,0,0,.5);
+  opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+.cj-back-top-on { opacity: 1; transform: none; pointer-events: auto; }
+.cj-back-top:hover { filter: brightness(1.08); }
+
+/* 3D tilt on product cards (vars set by Fx delegation) */
+.cj-card { --rx: 0deg; --ry: 0deg; position: relative; transform-style: preserve-3d; }
+.cj-card:hover { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px); }
+.cj-reveal.cj-visible:hover { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px); }
+.cj-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(204,255,0,0.13), transparent 55%);
+  transition: opacity 0.35s ease; }
+.cj-card:hover::before { opacity: 1; }
+
+/* Hero 3D stage */
+.cj-hero-stage { perspective: 1200px; }
+.cj-hero-3d { --hrx: 0deg; --hry: 0deg; --hpx: 0px; --hpy: 0px; position: relative;
+  transform: rotateX(var(--hrx)) rotateY(var(--hry)); transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+.cj-hero-card { position: relative; border-radius: 24px; border: 1px solid #30303a; padding: 24px;
+  background: linear-gradient(160deg, #1e1e26 0%, #1a1a20 55%, #141419 100%);
+  box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 60px rgba(204,255,0,.13); transform: translateZ(30px); }
+.cj-hero-card img { transform: translate(calc(var(--hpx) * -0.35), calc(var(--hpy) * -0.35)) scale(1.03); transition: transform .35s ease; }
+.cj-hero-ring { position: absolute; inset: -34px; border-radius: 999px; border: 2px dashed rgba(204,255,0,.28);
+  transform: translateZ(-40px); animation: cj-spin 46s linear infinite; pointer-events: none; }
+@keyframes cj-spin { to { transform: translateZ(-40px) rotate(360deg); } }
+.cj-hero-chip { position: absolute; z-index: 3; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 800;
+  background: rgba(18,18,22,.88); color: #ccff00; border: 1px solid rgba(204,255,0,.55);
+  box-shadow: 0 12px 30px rgba(0,0,0,.5); backdrop-filter: blur(6px); animation: cj-float 4.5s ease-in-out infinite; }
+.cj-hero-chip-1 { top: 22px; inset-inline-start: -12px; transform: translateZ(70px); }
+.cj-hero-chip-2 { bottom: 118px; inset-inline-end: -14px; transform: translateZ(80px); animation-delay: 1.1s; }
+.cj-hero-chip-3 { bottom: 26px; inset-inline-start: 8px; transform: translateZ(60px); animation-delay: 2s; }
+@keyframes cj-float { 0%,100% { margin-top: 0; } 50% { margin-top: -10px; } }
+@media (max-width: 640px) { .cj-hero-chip-1 { inset-inline-start: 4px; } .cj-hero-chip-2 { inset-inline-end: 4px; } .cj-hero-ring { inset: -14px; } }
+
+/* Marquee strip */
+.cj-marquee { overflow: hidden; border-block: 1px solid #30303a; background: #16161c; padding: 12px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.cj-marquee-track { display: flex; gap: 44px; width: max-content; animation: cj-marquee 26s linear infinite; }
+.cj-marquee:hover .cj-marquee-track { animation-play-state: paused; }
+.cj-marquee-track span { white-space: nowrap; font-weight: 800; color: #d8d8e0; }
+.cj-marquee-track b { color: #ccff00; }
+@keyframes cj-marquee { to { transform: translateX(-50%); } }
+[dir="rtl"] .cj-marquee-track { animation-direction: reverse; }
+
+/* Skeleton loading shimmer */
+.cj-skeleton { position: relative; overflow: hidden; background: #1a1a20; border: 1px solid #30303a; border-radius: 16px; }
+.cj-skeleton::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.07) 50%, transparent 70%);
+  animation: cj-shimmer 1.4s ease-in-out infinite; }
+@keyframes cj-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+[dir="rtl"] .cj-skeleton::after { animation-direction: reverse; }
+
+/* Animated gradient headline accent */
+.cj-grad-text { background: linear-gradient(90deg, #ccff00, #8affd1, #ccff00); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: cj-grad 5s ease-in-out infinite; }
+@keyframes cj-grad { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* 3D viewer loading ring */
+.cj-3d-spinner { width: 54px; height: 54px; border-radius: 999px; border: 4px solid #30303a;
+  border-top-color: #ccff00; animation: cj-spin-flat 0.8s linear infinite; }
+@keyframes cj-spin-flat { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  main, .cj-page-in, .cj-hero-ring, .cj-hero-chip, .cj-marquee-track,
+  .cj-skeleton::after, .cj-grad-text, .cj-3d-spinner { animation: none !important; }
+  .cj-hero-3d, .cj-card:hover, .cj-reveal.cj-visible:hover { transform: none; }
+  .cj-cursor-glow { display: none; }
+}
