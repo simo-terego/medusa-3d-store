@@ -47,6 +47,43 @@ const card: React.CSSProperties = { border:"1px solid rgba(128,128,128,.25)", bo
 const grid = (min:number): React.CSSProperties => ({ display:"grid", gap:12, gridTemplateColumns:`repeat(auto-fit,minmax(${min}px,1fr))` })
 const wa = (phone:string, text?:string) => `https://wa.me/212${String(phone).replace(/\D/g,"").replace(/^212/,"").replace(/^0/,"")}${text ? `?text=${encodeURIComponent(text)}` : ""}`
 
+
+const LIVE_T: Record<Lang, any> = {
+  ar: { title:"⚡ Node مباشرة — الزوار والبحث والخادم", viewers:"زوار دابا", views:"مشاهدات المنتجات", topViewed:"الأكثر مشاهدة", topSearches:"أكثر ما تقلب عليه", server:"الخادم", uptime:"مدة التشغيل", memory:"الذاكرة", index:"فهرس البحث", cache:"ذاكرة البحث", empty:"مازال حتى نشاط — افتح المتجر وتصفح" },
+  fr: { title:"⚡ Node en direct — visiteurs, recherche, serveur", viewers:"Visiteurs maintenant", views:"Vues produits", topViewed:"Les plus vus", topSearches:"Recherches fréquentes", server:"Serveur", uptime:"Uptime", memory:"Mémoire", index:"Index recherche", cache:"Cache recherche", empty:"Aucune activité encore — ouvrez le magasin" },
+  en: { title:"⚡ Node live — visitors, search, server", viewers:"Visitors now", views:"Product views", topViewed:"Most viewed", topSearches:"Top searches", server:"Server", uptime:"Uptime", memory:"Memory", index:"Search index", cache:"Search cache", empty:"No activity yet — open the store and browse" },
+}
+const LivePanel = ({ lang }: { lang: Lang }) => {
+  const lt = LIVE_T[lang]
+  const [live, setLive] = useState<any>(null)
+  useEffect(() => {
+    let stop = false
+    const load = () => fetch("/admin/live", { credentials:"include" }).then(r => r.ok ? r.json() : null).then(d => { if (!stop) setLive(d) }).catch(() => {})
+    load()
+    const id = setInterval(load, 5000)
+    return () => { stop = true; clearInterval(id) }
+  }, [])
+  if (!live) return null
+  const srv = live.server || {}
+  const up = srv.process_uptime_s || 0
+  const upText = up >= 3600 ? `${Math.floor(up/3600)}h ${Math.floor(up%3600/60)}m` : `${Math.floor(up/60)}m ${up%60}s`
+  return (
+    <Container>
+      <Heading level="h2">{lt.title}</Heading>
+      <div style={{ ...grid(170), marginTop:14 }}>
+        <div style={{ ...card, borderTop:"3px solid #ccff00" }}><Text size="small">🟢 {lt.viewers}</Text><div style={{ fontSize:26, fontWeight:800 }}>{live.viewers_now}</div><Text size="small">{(live.pages_now||[]).join(" · ")}</Text></div>
+        <div style={{ ...card, borderTop:"3px solid #ccff00" }}><Text size="small">👁 {lt.views}</Text><div style={{ fontSize:26, fontWeight:800 }}>{live.total_views}</div></div>
+        <div style={{ ...card, borderTop:"3px solid #ccff00" }}><Text size="small">{lt.server} · Node {srv.node}</Text><div style={{ fontSize:18, fontWeight:800 }}>{lt.uptime}: {upText}</div><Text size="small">{lt.memory}: {srv.memory_mb}MB · heap {srv.heap_mb}MB</Text></div>
+        <div style={{ ...card, borderTop:"3px solid #ccff00" }}><Text size="small">⚡ {lt.index}</Text><div style={{ fontSize:26, fontWeight:800 }}>{srv.search_index_size}</div><Text size="small">{lt.cache}: {srv.search_cache_hits} hits / {srv.search_cache_misses} builds · SSE {srv.sse_listeners}</Text></div>
+      </div>
+      <div style={{ ...grid(260), marginTop:12 }}>
+        <div style={card}><Text weight="plus">{lt.topViewed}</Text>{(live.top_viewed||[]).length ? live.top_viewed.slice(0,5).map((v:any)=>(<div key={v.id} style={{ display:"flex", justifyContent:"space-between", gap:8 }}><span>{v.title}</span><b>{v.count}</b></div>)) : <Text size="small">{lt.empty}</Text>}</div>
+        <div style={card}><Text weight="plus">{lt.topSearches}</Text>{(live.top_searches||[]).length ? live.top_searches.slice(0,5).map((x:any)=>(<div key={x.q} style={{ display:"flex", justifyContent:"space-between", gap:8 }}><span>{x.q}</span><b>{x.count}</b></div>)) : <Text size="small">{lt.empty}</Text>}</div>
+      </div>
+    </Container>
+  )
+}
+
 const CodPage = () => {
   const [lang, setLang] = useState<Lang>(() => (typeof localStorage !== "undefined" && (localStorage.getItem("cod_admin_lang") as Lang)) || "ar")
   const t = T[lang]; const dir = lang === "ar" ? "rtl" : "ltr"
@@ -121,6 +158,8 @@ const CodPage = () => {
           {STAGES.map(s => (<button key={s} onClick={()=>setStageFilter(s)} style={{ cursor:"pointer", borderRadius:999, padding:"6px 12px", border:`1px solid ${COLOR[s]}`, background:stageFilter===s?COLOR[s]:"transparent", color:stageFilter===s?"#111":"inherit", fontWeight:700 }}>{STAGE[lang][s]} ({data.stage_counts[s]||0})</button>))}
         </div>
       </Container>
+
+      <LivePanel lang={lang} />
 
       <Container>
         <Heading level="h2">{t.analytics}</Heading>

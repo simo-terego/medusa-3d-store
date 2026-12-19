@@ -9,6 +9,8 @@ import Footer from "@modules/layout/templates/footer"
 import Nav from "@modules/layout/templates/nav"
 import FreeShippingPriceNudge from "@modules/shipping/components/free-shipping-price-nudge"
 import CodWhatsApp from "@modules/layout/components/cod-whatsapp"
+import LiveActivity from "@modules/layout/components/live-activity"
+import { getLocale } from "@lib/data/locale-actions"
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
@@ -16,6 +18,7 @@ export const metadata: Metadata = {
 
 export default async function PageLayout(props: { children: React.ReactNode }) {
   const customer = await retrieveCustomer()
+  const locale = await getLocale()
   const cart = await retrieveCart()
   let shippingOptions: StoreCartShippingOption[] = []
 
@@ -41,6 +44,7 @@ export default async function PageLayout(props: { children: React.ReactNode }) {
       )}
       {props.children}
       <CodWhatsApp />
+      <LiveActivity currentLocale={locale} />
       <Footer />
     </>
   )

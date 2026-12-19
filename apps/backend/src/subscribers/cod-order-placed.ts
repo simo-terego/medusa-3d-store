@@ -1,6 +1,7 @@
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
 import { Modules } from "@medusajs/framework/utils"
 import { LOYALTY, normalizeMoroccanPhone } from "../lib/cod-config"
+import { pushEvent } from "../lib/node-power"
 
 /**
  * COD confirmation pipeline (from cod): every new order starts at stage
@@ -14,7 +15,7 @@ export default async function codOrderPlaced({
 }: SubscriberArgs<{ id: string }>) {
   const orderModule = container.resolve(Modules.ORDER)
   const order = await orderModule.retrieveOrder(data.id, {
-    relations: ["shipping_address"],
+    relations: ["shipping_address", "items"],
   })
   const phone = (order as any).shipping_address?.phone || ""
   const normalized = normalizeMoroccanPhone(phone)
@@ -34,6 +35,13 @@ export default async function codOrderPlaced({
       ),
       cod_confirmation: "call_or_whatsapp_before_shipping",
     },
+  })
+  // Realtime: push anonymized order to the live feed (city + product only).
+  pushEvent({
+    type: "order",
+    city: (order as any).shipping_address?.city || "",
+    product_title:
+      (order as any).items?.[0]?.title || (order as any).items?.[0]?.product_title || "",
   })
 }
 

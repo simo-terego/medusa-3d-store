@@ -1,5 +1,7 @@
 import { HttpTypes } from "@medusajs/types"
 import { Heading } from "@modules/common/components/ui"
+import LiveViewers from "@modules/products/components/live-viewers"
+import { getLocale } from "@lib/data/locale-actions"
 
 type ProductInfoProps = {
   product: HttpTypes.StoreProduct
@@ -8,6 +10,7 @@ type ProductInfoProps = {
 /** Title block (jemlaenligne order: title, then price + short
  *  description live in ProductActions right below). */
 const ProductInfo = async ({ product }: ProductInfoProps) => {
+  const locale = await getLocale()
   return (
     <div id="product-info">
       <Heading
@@ -17,6 +20,13 @@ const ProductInfo = async ({ product }: ProductInfoProps) => {
       >
         {product.title}
       </Heading>
+      <LiveViewers
+        productId={product.id}
+        title={product.title}
+        handle={product.handle || ""}
+        thumbnail={product.thumbnail}
+        currentLocale={locale}
+      />
     </div>
   )
 }
