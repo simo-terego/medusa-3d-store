@@ -7,11 +7,18 @@ import InteractiveLink from "@modules/common/components/interactive-link"
 import { Text } from "@modules/common/components/ui"
 
 /**
- * Homepage sections assigned from real published products only:
- * Stock Dyali women (free shipping), clothes, sneakers, watches, new.
- * Empty sections are hidden; demo products never show.
+ * Homepage sections, women-only (Simo 2026-12-19): Stock Dyali women's
+ * products grouped by subcategory (pyjamas, trenches & coats, sets &
+ * tracksuits, dresses, shirts) + new arrivals. Men's products are draft
+ * in the backend and filtered out here too. Empty sections are hidden.
  */
-const REAL_PREFIXES = ["stockdyali-", "moul-sbardila", "broxe-", "codoutfit-", "ktof-", "simac-"]
+const GROUPS = [
+  { key: "secShoes", handle: "women-pyjamas", match: /بيجام|pyjama/i },
+  { key: "secTrench", handle: "women-trenches-coats", match: /ترنش|ترانش|مونطو|جاكيت|trench|manteau|coat|veste|jacket/i },
+  { key: "secClothes", handle: "women-sets-tracksuits", match: /أونسومبل|أوسومبل|سورفيت|سورڨيت|هودي|ensemble|survêtement|tracksuit|hoodie|\bset\b/i },
+  { key: "secWatch", handle: "women-dresses", match: /غوب|robe|dress/i },
+  { key: "secChemises", handle: "women-shirts", match: /شوميز|قمصان|chemise|shirt/i },
+] as const
 
 export default async function FeaturedProducts({
   region,
@@ -31,32 +38,23 @@ export default async function FeaturedProducts({
     } as any,
   })
 
-  const real = (products ?? []).filter(
-    (p) =>
-      p.thumbnail &&
-      (REAL_PREFIXES.some((pre) => p.handle?.startsWith(pre)) ||
-        (p.metadata as any)?.free_shipping === "true" ||
-        /watch|montre/i.test(p.handle ?? ""))
+  const women = (products ?? []).filter(
+    (p) => p.thumbnail && p.handle?.startsWith("stockdyali-")
   )
-  const women = real.filter((p) => p.handle?.startsWith("stockdyali-"))
-  const shoes = real.filter(
-    (p) => !women.includes(p) && /sbardila|basket|sneaker|simac/i.test(p.handle ?? "")
-  )
-  const watches = real.filter(
-    (p) => !women.includes(p) && !shoes.includes(p) && /watch|montre/i.test(p.handle ?? "")
-  )
-  const clothes = real.filter(
-    (p) => !women.includes(p) && !shoes.includes(p) && !watches.includes(p)
-  )
-  const newest = [...real]
+  const inGroup = (p: (typeof women)[number], g: (typeof GROUPS)[number]) =>
+    (p.categories ?? []).some((c: any) => c.handle === g.handle) ||
+    g.match.test(p.title ?? "")
+  const newest = [...women]
     .sort((a, b) => +new Date(b.created_at ?? 0) - +new Date(a.created_at ?? 0))
     .slice(0, 10)
 
   const sections = [
     { title: strings.secWomen, items: women.slice(0, 20), href: "/collections/stockdyali-women" },
-    { title: strings.secClothes, items: clothes, href: "/store" },
-    { title: strings.secShoes, items: shoes, href: "/store" },
-    { title: strings.secWatch, items: watches, href: "/store" },
+    ...GROUPS.map((g) => ({
+      title: strings[g.key],
+      items: women.filter((p) => inGroup(p, g)),
+      href: `/categories/${g.handle}`,
+    })),
     { title: strings.secNew, items: newest, href: "/store" },
   ].filter((s) => s.items.length > 0)
 

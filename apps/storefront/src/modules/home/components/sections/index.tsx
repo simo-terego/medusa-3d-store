@@ -27,7 +27,7 @@ export async function TrustStrip() {
 
 export async function CategoryChips() {
   const s = t(await getLocale())
-  const cats = [["👟", s.catShoes], ["👕", s.catClothes], ["⌚", s.catWatch]]
+  const cats = [["🌙", s.catShoes], ["🧥", s.catTrench], ["👚", s.catClothes], ["👗", s.catWatch], ["👔", s.catChemises]]
   return (
     <div className="content-container py-4">
       <h2 className="text-2xl font-black text-[#f2f2f2] mb-4">{s.shopByCat}</h2>

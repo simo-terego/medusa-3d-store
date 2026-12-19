@@ -12,6 +12,8 @@ import SideMenu from "@modules/layout/components/side-menu"
 import LanguageToggle from "@modules/layout/components/language-toggle"
 import { t } from "@lib/i18n"
 
+const WOMEN_CAT = /نسائ|بيجامات|ترنش|أونسومبل|فساتين|قمصان|femme|women|pyjama|trench|robe|ensemble|chemise|dress|shirt|coat/i
+
 export default async function Nav() {
   const [regions, locales, currentLocale, categories] = await Promise.all([
     listRegions().then((regions: StoreRegion[]) => regions),
@@ -20,7 +22,7 @@ export default async function Nav() {
     listCategories().catch(() => []),
   ])
   const topCategories = categories
-    .filter((c) => !c.parent_category_id)
+    .filter((c) => !c.parent_category_id && WOMEN_CAT.test(`${c.name} ${c.handle}`))
     .slice(0, 4)
 
   const strings = t(currentLocale)

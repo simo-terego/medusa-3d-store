@@ -20,9 +20,9 @@ export async function generateMetadata(props: {
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
 
   return {
-    title: "Casa Jemla — سبرديلات وحوايج بـ3D",
+    title: "Casa Jemla — ملابس نسائية، توصيل مجاني",
     description:
-      "سبرديلات وستريت وير: شوف السبرديلة بـ3D وبدّل اللون قبل ما تطلب. الدفع عند الاستلام.",
+      "ملابس نسائية: بيجامات، ترنش، أونسومبل وفساتين بصور وفيديو. توصيل مجاني داخل في الثمن، والدفع عند الاستلام.",
     alternates: {
       canonical: `${origin}/${countryCode}`,
       languages: {

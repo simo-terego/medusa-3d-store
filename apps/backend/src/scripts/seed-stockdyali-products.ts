@@ -185,7 +185,7 @@ export default async function seedStockDyaliProducts({ container }: ExecArgs) {
 
   const { data: all } = await query.graph({
     entity: "product",
-    fields: ["id", "handle", "status", "thumbnail", "images.url", "metadata", "collection_id"],
+    fields: ["id", "handle", "status", "thumbnail", "images.url", "metadata", "collection_id", "categories.id"],
   })
   const toSync = STOCKDYALI_PRODUCTS.map((def) => {
     const product = all.find((p: any) => p.handle === def.handle)
@@ -212,7 +212,8 @@ export default async function seedStockDyaliProducts({ container }: ExecArgs) {
       images: def.photos.map((url) => ({ url })),
       status: wanted,
       collection_id: collectionId,
-      category_ids: [categoryId],
+      // keep women's subcategories assigned by seed-women-focus.ts
+      category_ids: Array.from(new Set([categoryId, ...(product.categories ?? []).map((c: any) => c.id)])),
       metadata: { ...(product.metadata ?? {}), ...meta },
     }
   }).filter(Boolean)

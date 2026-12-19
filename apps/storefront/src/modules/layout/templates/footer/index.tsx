@@ -7,6 +7,8 @@ import MedusaCTA from "@modules/layout/components/medusa-cta";
 import { getLocale } from "@lib/data/locale-actions";
 import { t } from "@lib/i18n";
 
+const WOMEN_CAT = /نسائ|بيجامات|ترنش|أونسومبل|فساتين|قمصان|femme|women|pyjama|trench|robe|ensemble|chemise|dress|shirt|coat/i
+
 export default async function Footer() {
   const strings = t(await getLocale());
   const [{ collections }, productCategories] = await Promise.all([
@@ -41,7 +43,7 @@ export default async function Footer() {
                   className="grid grid-cols-1 gap-2"
                   data-testid="footer-categories"
                 >
-                  {productCategories?.slice(0, 6).map((c) => {
+                  {productCategories?.filter((c) => WOMEN_CAT.test(`${c.name} ${c.handle}`)).slice(0, 6).map((c) => {
                     if (c.parent_category_id) {
                       return;
                     }
@@ -103,7 +105,7 @@ export default async function Footer() {
                     }
                   )}
                 >
-                  {collections?.slice(0, 6).map((c) => (
+                  {collections?.filter((c) => c.handle === "stockdyali-women").slice(0, 6).map((c) => (
                     <li key={c.id}>
                       <LocalizedClientLink
                         className="hover:text-ui-fg-base"

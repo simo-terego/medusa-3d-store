@@ -2,8 +2,11 @@ import { getLocale } from "@lib/data/locale-actions"
 import { t } from "@lib/i18n"
 import { Button, Heading, Text } from "@modules/common/components/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import ModelViewer3D from "@modules/products/components/model-viewer-3d"
 
+/**
+ * Women-only hero (Simo 2026-12-19): women's fashion, free delivery
+ * included in the price, cash on delivery. No men's/sneaker content.
+ */
 const Hero = async () => {
   const locale = await getLocale()
   const strings = t(locale)
@@ -25,11 +28,11 @@ const Hero = async () => {
           </Heading>
           <div>
             <div className="flex flex-wrap gap-3">
-              <LocalizedClientLink href="/store">
+              <LocalizedClientLink href="/collections/stockdyali-women">
                 <Button variant="primary">{strings.shopNow}</Button>
               </LocalizedClientLink>
-              <LocalizedClientLink href="/products/moul-sbardila-baskets">
-                <Button variant="secondary">👟 {strings.heroCta3d}</Button>
+              <LocalizedClientLink href="/store">
+                <Button variant="secondary">👗 {strings.heroCta3d}</Button>
               </LocalizedClientLink>
             </div>
           </div>
@@ -44,13 +47,17 @@ const Hero = async () => {
               {strings.hero3dText}
             </Text>
           </div>
-          <ModelViewer3D
-            src="/models/sneaker.glb"
-            alt={strings.hero3dTitle}
-            currentLocale={locale}
-          />
+          <LocalizedClientLink href="/collections/stockdyali-women">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://drive.google.com/thumbnail?id=1RQUOOy-dzaCi2mSCrBUvBKzHe_aY5p9d&sz=w900"
+              alt={strings.hero3dTitle}
+              loading="lazy"
+              className="w-full aspect-[4/3] object-cover object-top rounded-2xl"
+            />
+          </LocalizedClientLink>
           <LocalizedClientLink
-            href="/products/moul-sbardila-baskets"
+            href="/collections/stockdyali-women"
             className="text-ui-fg-interactive hover:underline text-small-regular"
           >
             {strings.viewProduct}

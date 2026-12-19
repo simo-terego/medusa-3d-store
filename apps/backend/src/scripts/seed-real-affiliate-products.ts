@@ -27,11 +27,15 @@ import type { ExecArgs } from "@medusajs/framework/types"
 
 const FR_LOCALE = "fr-FR"
 const COLLECTION_HANDLE = "new-drop"
-// Hidden: no real photo yet, or not clothing (Simo 2026-12-18: clothes only)
+// Hidden: no real photo yet, not clothing, or men's (Simo 2026-12-19:
+// Casa Jemla is women-only; men's products stay draft, data kept)
 const NO_PHOTO_HANDLES = ["codoutfit-pack-3-jeans", "codoutfit-jean", "codoutfit-pack-4-chemises", "ktof-ensemble-femme",
   "simac-sabot-femme", "simac-sabot-homme",
   "tg-k12-karaoke", "tg-waist-trainer", "tg-posture-belt", "tg-popit-game",
-  "tg-appliance-roller", "tg-kids-tablet", "tg-wireless-vacuum"]
+  "tg-appliance-roller", "tg-kids-tablet", "tg-wireless-vacuum",
+  "moul-sbardila-baskets", "broxe-polo", "broxe-survetement",
+  "codoutfit-pack-3-sweatshirts", "codoutfit-pack-3-hoodies",
+  "codoutfit-veste-stwd", "watch-gold-silver"]
 const DEMO_HANDLES = [
   "runner-x1", "air-flex", "street-low", "retro-high", "trail-grip",
   "court-white", "neon-pulse", "urban-knit", "oversize-hoodie",
