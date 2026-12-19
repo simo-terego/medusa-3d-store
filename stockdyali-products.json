@@ -1,6 +1,6 @@
 {
   "source": "Stock Dyali belara shop, verified 2026-12-18",
-  "note": "8/31 collected+published 2026-12-18 (photos: Stock Dyali first + Drive thumbnails from public folder); 23 pending browser collection, same seed publishes them",
+  "note": "31/31 collected 2026-12-19; delivery included in Stock Dyali product price, commission is pure profit; seed publishes only >=3 verified real Drive photos, rest draft",
   "products": [
     {
       "name_ar": "تايغر بيجامة",
@@ -300,12 +300,24 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "غوب إفورا صولد — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
+      "colors": [
+        "أبيض"
+      ],
+      "description_ar": "متوفرة فقط في اللون الأبيض",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=17WNPaFhs_mnePYYMFeYt15TyXlarrmRV&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1cwkcSLx9u1EUcUbj6Ib9JQ6Q6LInEYfJ&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1rShbvuVvJp2dXmQky3Ib9DNW4pifyGf2&sz=w1000",
+        "https://drive.google.com/thumbnail?id=15DOHrWn2LRfRKEWtEgxZ4M1M52KdGK2g&sz=w1000",
+        "https://drive.google.com/thumbnail?id=17lI0cJnw1iZYbf4qW0s_d-m2aEv2R8i6&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1haQKslqXIBN_h2G8XzXUZY1_CpXK4thw&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1GUL71hs5QrrVw9nnRhjewfFHYMZYkC_y&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1eX0WaeZye61syd1yGjlg9IWt0mdA5_yu&sz=w1000"
+      ],
+      "drive_folder_id": "1MK4DDMrL-WFKWp_J3t9N79nxCJ167P1I",
       "drive_video_id": null,
-      "video_public": null
+      "video_public": false,
+      "stockdyali_photo_count": 7
     },
     {
       "name_ar": "ترنش إليز",
@@ -321,12 +333,28 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "ترنش إليز — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج",
+        "أسود",
+        "غرونة",
+        "بني",
+        "زيتي"
+      ],
+      "description_ar": "ترنش إليز أنيق بقصّة عصرية، مع حزام قابل للتعديل عند الخصر وتفاصيل راقية.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1kaBktkLteqH-qxQ4FlqUjZGRECgLBH7C&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1If5GleXivXzquW2UhR-3J9NSu6DwS2z_&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1GTk53wj9PZyMHlWyO92dXmVfsDhG8_gR&sz=w1000",
+        "https://drive.google.com/thumbnail?id=15BYA30mg0dVYo94F8CIurU9KRKOdXjje&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1J0f3POWZqoSKJmtJVBLOWZCkDebqopsV&sz=w1000",
+        "https://drive.google.com/thumbnail?id=116kLnhv3hUac_fDjVsmQz_KyXkXI_qCh&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1fQWJcpezCZyH_U2mk3BO1twst-UjwOTh&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1IdT_33HaWmFfuOu5XT577zzNpixroJYE&sz=w1000"
+      ],
+      "drive_folder_id": "17jRrK9qICfyUgaR6R97RNTW_qqSan76_",
+      "drive_video_id": "1cn7vEw-3JHuyNOk1_BTIQrp9B3vk82AB",
+      "video_public": true,
+      "stockdyali_photo_count": 7
     },
     {
       "name_ar": "هودي أوڨر سايز",
@@ -342,12 +370,31 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "هودي أوڨر سايز — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج",
+        "أسود",
+        "بلومرين",
+        "ازرق سماوي",
+        "رمادي",
+        "بني",
+        "وردي",
+        "زيتي"
+      ],
+      "description_ar": "هودي أوفر سايز بقماش مونطوني دافئ ومريح، قصّة واسعة عصرية، جيب أمامي وقبعة مريحة.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=18K366WSrDNdn-yFe2aPznOldX7ssRbvz&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1Lk__kHgUR1HVHqjN4_8qaESiqPzORAfr&sz=w1000",
+        "https://drive.google.com/thumbnail?id=18mOYxjxvx-MmlxcDNSkH2MJVsvjweISX&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1Ngks-WxcRru5LWj2Qj2c8tQd7IiY_jXK&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1couMlcVL0kQU6smpIYILC4YosR13SmFQ&sz=w1000",
+        "https://drive.google.com/thumbnail?id=11XyBLj6Q2fuBa-E4s-YKzUUSSmaz-o_Q&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1D2vpj4b8m07Jxku42vosiuiL7n004dyr&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1yyNINRqjpHVUuzvWcVdptSblTmfh9qaC&sz=w1000"
+      ],
+      "drive_folder_id": "1Csratz2Qfw5kudspKjEW5TWa0e8mo1uR",
+      "drive_video_id": "15fR2JvH8Yb6yA1p_0C1p7Fy3t7z0pBvL",
+      "video_public": true,
+      "stockdyali_photo_count": 8
     },
     {
       "name_ar": "شوميز ميلانو",
@@ -363,12 +410,28 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "شوميز ميلانو — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "أسود",
+        "أزرق",
+        "كاكي",
+        "بني مفتوح",
+        "بني مغلوق"
+      ],
+      "description_ar": "شوميز ميلانو أنيقة بقماش مريح وقصّة عصرية.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1pfSL_EZqibWgDK7bcYE-7Qhe7Y3JkFW0&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1tzW_jl85fu79nghmtFB6nv7G7faEF_s2&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1koM5GNuYEBdz64ZkyTJ_PVRvjDs7TbJp&sz=w1000",
+        "https://drive.google.com/thumbnail?id=19Id6kZWD6NTSLBC6n9nOHsHD7AeIH-fn&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1-9X1UxIwXKYhBwJ61GIfSGyxKjuUIjDH&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1m_viZEXO9Qi7Zr57UCK0DYs8xbUpBB2F&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1yV-FnzUOj3KJsTtLrrrraa-1pGOmj90u&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1t3xrhmSO77agKeRjqGB2zrmrFGEJybQA&sz=w1000"
+      ],
+      "drive_folder_id": "1fGMpos2UE4x8eFft8X8nCblJ0U2q5iVr",
+      "drive_video_id": "1PYwXzjP4xkpzrDnfKish6Q2grh9i6ONF",
+      "video_public": true,
+      "stockdyali_photo_count": 6
     },
     {
       "name_ar": "شوميز رويال",
@@ -384,12 +447,28 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "شوميز رويال — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج",
+        "أسود",
+        "رمادي",
+        "بني",
+        "زيتي"
+      ],
+      "description_ar": "شوميز رويال راقية بتصميم أنيق وقماش مريح.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1JMeK3y0Y9l4rngj_X_aZW3C3lrOzlgMz&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1PfpLVNAH8SAL-CbW0CX39zzd0D0bVY3r&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1qg-Z01CQbWYXFPF9nwTtdhOxTzGf36B4&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1p82xSBmsZpwFd1fzr0oTTiFHHHJeGbdI&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1kiL0LXf_ZkqXqh_Nzy2EMH4SRKfYK3rF&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1LBDQWWy891TH2GlXEDXr2EU204lNeXAH&sz=w1000",
+        "https://drive.google.com/thumbnail?id=137H33SH0cr6aGHRtFWvoFB5EzUC1QK67&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1OgnIwO0HZCdlNxTXB3ZT10ZVKPQ9r4Tv&sz=w1000"
+      ],
+      "drive_folder_id": "1ATT70NOUABzeOcaFbBX5tNAVahI_pkjR",
+      "drive_video_id": "1z5b2CHjiomD6bdxHHR1L-tiVqGsvgypF",
+      "video_public": true,
+      "stockdyali_photo_count": 6
     },
     {
       "name_ar": "سورفيت إكلت",
@@ -405,12 +484,29 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "سورفيت إكلت — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج",
+        "أسود",
+        "بلومرين",
+        "بني",
+        "زيتي",
+        "ياجوري"
+      ],
+      "description_ar": "سورفيت إكلت مريحة وعصرية، قماش دافئ وقصّة أنيقة.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1bXM0SP0LqatbOeUaZfWZHfzEYMhhRtXY&sz=w1000",
+        "https://drive.google.com/thumbnail?id=17bDVdjRLUxOJZi0jQQ1Y7ec7gh2IQo-T&sz=w1000",
+        "https://drive.google.com/thumbnail?id=12w9X-7yz_NUsoZFFb6BnMPNU4wZXngko&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1K-di65EaP-mYN9NrQwMpO1LU3Vx7e_Xg&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1b_Uaig79Yrg0LShiUITC_5tN_MCQVbN7&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1LCY1R1UlMNhbVnbZ0z_UPZyL_nDD-AEd&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1KkXXRQ-qs9Jq-rGuLpD2-AbD8mrEIDiQ&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1VpqlXNgHOQG0V5MKGuJSySEEYA-tQ_xk&sz=w1000"
+      ],
+      "drive_folder_id": "1rMR6BoTYbqsGWRhh6m0g5ZEg3uK2e2pi",
+      "drive_video_id": "1ydqSKSEEEmUCJRpL6LoJha5Y159v_gd7",
+      "video_public": true,
+      "stockdyali_photo_count": 7
     },
     {
       "name_ar": "سورفيت نوريا",
@@ -426,12 +522,27 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "سورفيت نوريا — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج",
+        "أسود",
+        "غرونة",
+        "بني"
+      ],
+      "description_ar": "سورفيت نوريا أنيقة ومريحة بقماش مونطوني.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1wgChM-S9BVlDzRqSP_22oWtigigyXsop&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1xFLrSe5815QR_Y8QbuwYrHpkzmb86XvM&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1Pel5swRxGTRwA33BeF4P3ZaepL0cajkD&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1Es_AQ0stbEs9Te3N2cchTovxbOMom8VH&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1B6H_nWnWzUDshN7yZI7TeQjcTQoEHXv9&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1WdHjII9VoDmBi3f8_HIvGYwOk7eoi4od&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1m-HRehHzzzKvy9Qm4VC7Fr9pRDG0cKop&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1xFZrk5fSE6qWTucmTVN8_uUfZjDAG_uf&sz=w1000"
+      ],
+      "drive_folder_id": "1zNJmz4ZKFoTrDPjXpyNiY2jeYnMvwgTB",
+      "drive_video_id": "1ZhhJ5dMKzWqIHCxChiJKSFSux6hByB2W",
+      "video_public": true,
+      "stockdyali_photo_count": 5
     },
     {
       "name_ar": "سورفيت سوبليم",
@@ -447,12 +558,28 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "سورفيت سوبليم — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "أسود",
+        "بلومرين",
+        "غرونة",
+        "بني",
+        "زيتي"
+      ],
+      "description_ar": "سورفيت سوبليم أناقة وراحة، قماش مونطوني دافئ.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1rvHOPHCVeHlWy-1BkJQ3MfKcKiS66obK&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1Nv9zPBeAxtOGtfLUCUFuMz47o8YvEB7-&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1Yb1uoEunyYOm3522yIgWF5mLqjDZaK0Z&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1CFjYqQyXj4CzUy9MMLt_sDkQNMTIV7ze&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1MqFFv7xrG5pIoE5C11ovttiVAhhoi_Hz&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1vWTbj2SO6BC6svfrMGngmooi400r06MN&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1yGw7i63YY6cY-dbYiMTAUvaJkJiIXdyC&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1mFU25voY_6f1OMboslwnqndS9cViirkd&sz=w1000"
+      ],
+      "drive_folder_id": "1L-pQHrARa5GcdjSoZswZ0PlBYZza7G4e",
+      "drive_video_id": "1_c2EDf_PU_P-9ojuomKSQ9vm4_LPH3bN",
+      "video_public": true,
+      "stockdyali_photo_count": 7
     },
     {
       "name_ar": "أونسومبل أميرة صولد",
@@ -468,12 +595,36 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "أونسومبل أميرة صولد — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج",
+        "أسود",
+        "بلومرين",
+        "أزرق",
+        "رمادي",
+        "غرونة",
+        "بني",
+        "زيتي",
+        "وردي",
+        "أبيض",
+        "ياجوري",
+        "ترابي",
+        "أخضر"
+      ],
+      "description_ar": "أونسومبل أميرة صولد.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1LnbSl_pxCevdT9rP3cJHjEvbzcR-JhuT&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1fXxhM6g90LC8lGUe39dM5m-l9bmXUfNP&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1YNV9WcOet-v2gcphi5eihofLqJR1sRql&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1j1l_TF55HkumFsGOltWwXp2xlSOiIq_O&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1mjn41J9H9ugOXLlKU9SNUUwig0wdnmX7&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1gB2dIQzif3GTlKWnTdXnIK7XNOsGsW6y&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1e-g-r9cbcMjaxxg9O6wZ3WBwqAGD4s91&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1H279ShQ7w2B1yjaMvjn-Spp0W-RHzYBS&sz=w1000"
+      ],
+      "drive_folder_id": "1jw2O3VsKNqZFvcvKETjrsctTqu1kCy3H",
+      "drive_video_id": "1qGx9HXenHjwNgV93ap6N_43fF8qBG5WA",
+      "video_public": true,
+      "stockdyali_photo_count": 1
     },
     {
       "name_ar": "أونسومبل بلو إليت",
@@ -489,12 +640,22 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "أونسومبل بلو إليت — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "أزرق"
+      ],
+      "description_ar": "أونسومبل بلو إليت أنيق باللون الأزرق.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=10G_RMZ8F0f7kC4lJ1SLKHBSNYu-a1veT&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1ChdBIues7kMlTKhkWG0FIcsRa4jjO2uh&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1BSSGAXaTlB306hI0gV6hg0faxjh5RBlP&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1OtwCeJ5a8VXVDqX1AwaY3Ed1mCmWeDXA&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1H0eqs1fjQSFBnk2Hu5ABw015TKPzxf-Q&sz=w1000",
+        "https://drive.google.com/thumbnail?id=18-zbBgPAuHM7sUU19DGpTUd8JchXqrl7&sz=w1000"
+      ],
+      "drive_folder_id": "1TteY4h7rVE_muP61hyUwEurdDnnKEuHP",
+      "drive_video_id": "1BN6zRBg5owRF5tOYgq9OqjoiL33WmCBW",
+      "video_public": true,
+      "stockdyali_photo_count": 2
     },
     {
       "name_ar": "سورڨيت إلورا",
@@ -510,12 +671,29 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "سورڨيت إلورا — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "أسود",
+        "بلومرين",
+        "غرونة",
+        "بني",
+        "زيتي",
+        "أبيض"
+      ],
+      "description_ar": "سورفيت إلورا مريحة وأنيقة، قماش دافئ.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=10pckpElWwVM8JZ4lx0jG0TrRBTrxpdoH&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1qPFI6Wy1Pscc_WLtWR_Lo83zm2yoz8KS&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1ek21re3r5v16jpY0hHBcUxAN8CAeZ4ay&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1gvCTRERcPXE3uP5hO4LKSlAfI9ULvQJR&sz=w1000",
+        "https://drive.google.com/thumbnail?id=12fNKsyRNKa9EhdpJ4D4szovRjcWIY6b5&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1TPSabFOQ5FE5EjmdISFD9tfYZ_gxdJNS&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1hlGCY9WYprDMYFBwlfDACqwGk-eenUbT&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1R7-VsZ9dlA6oND0WVgo_luuW0g1QsES4&sz=w1000"
+      ],
+      "drive_folder_id": "1CXF2NVq0frJGou9u4sExUUOKNAH_GW_E",
+      "drive_video_id": "1MoANHyNUsa4PEVITadQw9yUDd-Qi0di6",
+      "video_public": true,
+      "stockdyali_photo_count": 7
     },
     {
       "name_ar": "أونسومبل نوبل",
@@ -531,12 +709,24 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "أونسومبل نوبل — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج"
+      ],
+      "description_ar": "أونسومبل نوبل راقٍ ومريح.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1I_Uazkg-qev8I9_T7_9i9RGmA4dxfhTP&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1hUNui39QfV8oPzO9uB0n-9CWMyFOErOg&sz=w1000",
+        "https://drive.google.com/thumbnail?id=13QWjopRhvyw4-nvPjofgvDxS6C9OaFNp&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1QzTWpNx2b-wqn4aYm2Fgsdf1_iGcYQpB&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1WHWxCxC0xMgmY-OyPdlnj4_VBJ-QQG_H&sz=w1000",
+        "https://drive.google.com/thumbnail?id=18ir3EzUSACKycpSarbbSQCr6dpHIo-u-&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1utUSQRlNdIPrWT1yLrez6GySJjJMjvSO&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1lI-8bur-8fpItTZVWBn7Mbjo8idHhF-j&sz=w1000"
+      ],
+      "drive_folder_id": "1Q-Q33FEAztDTfYj5RF-8dHebIMgTbwEF",
+      "drive_video_id": "1TQJcHHKrbIdZM1_zpAPLHGiglUOQckwX",
+      "video_public": true,
+      "stockdyali_photo_count": 2
     },
     {
       "name_ar": "أونسومبل أميرة",
@@ -552,12 +742,30 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "أونسومبل أميرة — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "أسود",
+        "بلومرين",
+        "بلو غوا",
+        "وردي",
+        "أخضر",
+        "أوبالين",
+        "أبيض"
+      ],
+      "description_ar": "أونسومبل أميرة أنيق ومريح بتصميم أنثوي عصري.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1LnbSl_pxCevdT9rP3cJHjEvbzcR-JhuT&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1fXxhM6g90LC8lGUe39dM5m-l9bmXUfNP&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1YNV9WcOet-v2gcphi5eihofLqJR1sRql&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1j1l_TF55HkumFsGOltWwXp2xlSOiIq_O&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1mjn41J9H9ugOXLlKU9SNUUwig0wdnmX7&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1gB2dIQzif3GTlKWnTdXnIK7XNOsGsW6y&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1e-g-r9cbcMjaxxg9O6wZ3WBwqAGD4s91&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1H279ShQ7w2B1yjaMvjn-Spp0W-RHzYBS&sz=w1000"
+      ],
+      "drive_folder_id": "1jw2O3VsKNqZFvcvKETjrsctTqu1kCy3H",
+      "drive_video_id": "1qGx9HXenHjwNgV93ap6N_43fF8qBG5WA",
+      "video_public": true,
+      "stockdyali_photo_count": 8
     },
     {
       "name_ar": "مجموعة قمصان نسائية أنوتة",
@@ -573,12 +781,26 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "مجموعة قمصان نسائية أنوتة — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "غرونة",
+        "ترابي",
+        "زيتي"
+      ],
+      "description_ar": "مجموعة قمصان نسائية أنوتة، مقاس موحد.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1ceZoKo4DcACSfzUO9b8s5wwl2GxoxoLq&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1-ImnXqtRUhDt5IMPFMtYLi5dbTdE7yNk&sz=w1000",
+        "https://drive.google.com/thumbnail?id=14kUwKSxvLtLrNvHxhtKSIhrTvymmA-yE&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1gmzy6KzhdTaLmKMm2pd9a9NdrxbfDuqM&sz=w1000",
+        "https://drive.google.com/thumbnail?id=13mxWfpHAxmSxzQ0MYrWK458D0tpMarsA&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1_cuF1l-UQWo8WC7nU2ElnJ1gNB-dvsvT&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1JUpcK2ZMFnQEah8kIeEpau_JD9nbRPQX&sz=w1000",
+        "https://drive.google.com/thumbnail?id=150hYcyluOf2-BnstXwvn1H9dAFQbk6SZ&sz=w1000"
+      ],
+      "drive_folder_id": "1LjRi0zzWD089EnUQ6LprasCMm28UOT7R",
+      "drive_video_id": "1RLtu-ibjBkJgPzzal5pF2KsmQfpxQ5b0",
+      "video_public": true,
+      "stockdyali_photo_count": 1
     },
     {
       "name_ar": "أونسومبل جود",
@@ -594,12 +816,27 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "أونسومبل جود — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "أسود",
+        "ترابي",
+        "غوز سومو",
+        "أبيض"
+      ],
+      "description_ar": "أونسومبل جود أنيق ومريح.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1VgWbc01cuxCD0x9IgOabfedX3IMA2orw&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1Z2HeRAsV8AjV-gJuLikjFDVv7GV6YDgX&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1dJXak6gfP_8ENMqYrNc5knhQZ4a1r1-M&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1_BtJeVZ8GuwUACMHkRUmpq2barU0W7-j&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1uL-VME9FVfjuJctcFlSGJo1qTOJjNkyI&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1BRN_AwIteRKdec6ekqbzFn22cbqtwgKI&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1I3-ej7C5QU1DcLiWqdnFM16smq4riyPw&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1vDE7eEv5eZzqMKTeqbok46822UVI-5NC&sz=w1000"
+      ],
+      "drive_folder_id": "1Ic2bcjks2Y-jXceAQxxENhCkrw8jnV9m",
+      "drive_video_id": "1pGoOrJuqXcOP_LsNOhKpavXkVpcvL7wu",
+      "video_public": true,
+      "stockdyali_photo_count": 5
     },
     {
       "name_ar": "أوسومبل دنيم",
@@ -615,12 +852,27 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "أوسومبل دنيم — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "أسود",
+        "جينز أزرق",
+        "أزرق فاتح",
+        "أزرق"
+      ],
+      "description_ar": "أونسومبل دنيم عصري ومريح.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1w9WiofxbMfuyyvbNVBoAhp7IAMHlz5Qe&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1on9KsavOONNZ2vRODJT5rfsTTcTZUnw2&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1B44DxLFuRTyOkbW-EXzNFaM4LnuvHjGO&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1VmU0wObfQ0BAup4KEkvwWkwU22FNBWOa&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1aOxiBUcvh7HsxpIgrFzn9GH-0X3FjzCS&sz=w1000",
+        "https://drive.google.com/thumbnail?id=17kyoTPwgPrF8LNmcJNPSgWaoMiySWq_r&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1FfengrvK0qNlmJbgLrbbGedAMx6HwZkx&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1zLlZrkR--2ZRdbcPm6mnT5Pb87VBJq89&sz=w1000"
+      ],
+      "drive_folder_id": "1mn58O9jfZF0R2DfUPMANAC70ltBhtpOs",
+      "drive_video_id": "17ym_wJfiObWQWXIWGPvUusoJFZrLrPkt",
+      "video_public": true,
+      "stockdyali_photo_count": 8
     },
     {
       "name_ar": "غوب إڨورا",
@@ -636,12 +888,30 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "غوب إڨورا — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
+      "colors": [
+        "بيج",
+        "أسود",
+        "الرمادي الداكن",
+        "رمادي مفتوح",
+        "بني",
+        "زيتي",
+        "أبيض"
+      ],
+      "description_ar": "غوب إڨورا أنيقة بقصّة انسيابية.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=17WNPaFhs_mnePYYMFeYt15TyXlarrmRV&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1cwkcSLx9u1EUcUbj6Ib9JQ6Q6LInEYfJ&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1rShbvuVvJp2dXmQky3Ib9DNW4pifyGf2&sz=w1000",
+        "https://drive.google.com/thumbnail?id=15DOHrWn2LRfRKEWtEgxZ4M1M52KdGK2g&sz=w1000",
+        "https://drive.google.com/thumbnail?id=17lI0cJnw1iZYbf4qW0s_d-m2aEv2R8i6&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1haQKslqXIBN_h2G8XzXUZY1_CpXK4thw&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1GUL71hs5QrrVw9nnRhjewfFHYMZYkC_y&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1eX0WaeZye61syd1yGjlg9IWt0mdA5_yu&sz=w1000"
+      ],
+      "drive_folder_id": "1MK4DDMrL-WFKWp_J3t9N79nxCJ167P1I",
       "drive_video_id": null,
-      "video_public": null
+      "video_public": false,
+      "stockdyali_photo_count": 8
     },
     {
       "name_ar": "غوب يارا",
@@ -657,12 +927,29 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "غوب يارا — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج",
+        "أسود",
+        "بلومرين",
+        "رمادي",
+        "غرونة",
+        "بني"
+      ],
+      "description_ar": "غوب يارا أنيقة ومريحة.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=182SoKRMAamQPMNku7FMLalZ1HWAXo1V9&sz=w1000",
+        "https://drive.google.com/thumbnail?id=15YRK9238OCt1BgQOfBgpTS_kWfgyAxZm&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1iq64pgYSIs-Il6bFI-GcvpszIVFEM0gU&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1zKlKcv3hkMs7JsQBPo6wj_LvzppbSM8T&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1JVzeUEwXyXYU561di5jpPbrr2zsnlpVW&sz=w1000",
+        "https://drive.google.com/thumbnail?id=12-9w5tocNig5on0DtQuad8jsuHMRkDl-&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1LQZ7ja_QgG6RSGPj13ZGIcuOWdooaxiN&sz=w1000",
+        "https://drive.google.com/thumbnail?id=15CDVYY5ebVnzQh9pb2YxqtSOeXjcK20W&sz=w1000"
+      ],
+      "drive_folder_id": "1MNg0PfjwEsAouiezEMrg6psWF_D6zVdW",
+      "drive_video_id": "1agD012N8CZY8Lr0wzwkZ3n72TgLp1ZYm",
+      "video_public": true,
+      "stockdyali_photo_count": 7
     },
     {
       "name_ar": "شوميز نوڤا روز",
@@ -678,12 +965,27 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "شوميز نوڤا روز — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "أسود",
+        "بلومرين",
+        "ازرق سماوي",
+        "وردي"
+      ],
+      "description_ar": "شوميز نوڤا روز أنيقة بقماش مريح.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1d0IOQOKhDysh04vwXW1zr_9ke2OAg95U&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1FzJcnzXMqb4oDG9UnWT818A6cUtlAj7t&sz=w1000",
+        "https://drive.google.com/thumbnail?id=15fHovi0GM_9ahYj8Sgp6HjJZM7XIJa9R&sz=w1000",
+        "https://drive.google.com/thumbnail?id=18bV1Gzt44_R8XecoQfNGAWpD_nRfXTcP&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1O0Ui1VqeVu1ipgTt2Gm6vXQlt9JA4-hj&sz=w1000",
+        "https://drive.google.com/thumbnail?id=148HOcVyKl8uvFVAECH2aPbb8cEPQ_Xmz&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1o8RlGrAg95385Rd1jHTyZ66uaae0uVpx&sz=w1000",
+        "https://drive.google.com/thumbnail?id=13xltYFkKn92wYpEZloyNXMQWydr6CsSr&sz=w1000"
+      ],
+      "drive_folder_id": "1YukavI1MiYZnTSxxdbqvznwQMn0FG5mR",
+      "drive_video_id": "1gsfyC79ikGXNg7nHKTQhA7cXzP8CECPG",
+      "video_public": true,
+      "stockdyali_photo_count": 15
     },
     {
       "name_ar": "أونسومبل كولومبيا",
@@ -699,12 +1001,26 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "أونسومبل كولومبيا — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "أسود",
+        "بلومرين",
+        "رمادي"
+      ],
+      "description_ar": "أونسومبل كولومبيا دافئ وأنيق.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=10nxG6iYq3Dtn13mSHF9n7-mO-xqXsy_G&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1h5JnLOQo9zM82O8NHOAnpb0i3UpNev-l&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1hMwLVgQQODejIVqMcCx-S7gFicqijbvU&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1svtDvvtsGrr4_rD9vrV6WFMMjR7072Nl&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1asfXicgxEJHk6q7z4NUBpWcDP7UGSLoj&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1L6v3Vd02TZ3u8pfYHGDglxvkERP19uiE&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1Ee-1HDg-9QSDfW-p_vnlKQqBXPZVbNx4&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1hyF1LasBVA4ytx0Zl2lvsIM--lLU-GsO&sz=w1000"
+      ],
+      "drive_folder_id": "19Itzjxr-6j5-TMRlUNG6w3PafllwfEvL",
+      "drive_video_id": "1xV_fIa5cjB-XNBXoZKuQoSJpSjqhX8oj",
+      "video_public": true,
+      "stockdyali_photo_count": 11
     },
     {
       "name_ar": "أونسومبل كلاسي",
@@ -720,12 +1036,27 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "أونسومبل كلاسي — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "أسود",
+        "ازرق سماوي",
+        "رمادي",
+        "أبيض"
+      ],
+      "description_ar": "أونسومبل كلاسي أنيق ومريح.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1Sy8aPVozdAZoS2B_DYEOpv44kFmkdFUZ&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1s6tWVxZojGrLmT5X32a7RrauTygVwMAW&sz=w1000",
+        "https://drive.google.com/thumbnail?id=12Kk7-d3HuTIhkU6Dwrmjj3t80i1OekIp&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1nyfEGv0sYmkYczyma7cJ5ZJuU2-cJpr1&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1WB4AL79UrKPAErsWZ0klQaq52cWhhpoI&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1pcdILFhU2SNpg_KyFBN3OvjJ_pq_Rx6G&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1SsyLw4pVC51T39hnVJrFCZrhtUCJ91OZ&sz=w1000",
+        "https://drive.google.com/thumbnail?id=17d967D34RkYt3V-pdi9BOhehViyCYPNC&sz=w1000"
+      ],
+      "drive_folder_id": "1B-6oVrz2rn7_7tgsxrUeG4edlFPEALsD",
+      "drive_video_id": "1VojSpF2UrXc4AgZ3jtPZLb4lrIOjsC4l",
+      "video_public": true,
+      "stockdyali_photo_count": 13
     },
     {
       "name_ar": "أونسومبل أنفينيتي",
@@ -741,12 +1072,27 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "أونسومبل أنفينيتي — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
-      "photos": [],
-      "drive_folder_id": null,
-      "drive_video_id": null,
-      "video_public": null
+      "colors": [
+        "بيج",
+        "أسود",
+        "رمادي مفتوح",
+        "أبيض"
+      ],
+      "description_ar": "أونسومبل أنفينيتي راقٍ ومريح.",
+      "photos": [
+        "https://drive.google.com/thumbnail?id=1WYaV8gmBOMVNzjupjvnc--JCp5vBP-9S&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1GRDmsmseQLB3x3w47cYSsxDHJEeoANPN&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1o5yzoI-lGcPefsUFzknIbrdN9wBYxsvW&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1QEGj72OwC4aVF2MBm-sIwCWumYmae8eA&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1WfVEWogMClgzRQJznP3Gn4j6iKPR7-2U&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1K6H_8pkmIGnPpAMpF3gwzo7lizbtMAxA&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1op-OygjYycfBa-daghdMIMubMzg__5Wh&sz=w1000",
+        "https://drive.google.com/thumbnail?id=1TYJbLq2qvRdLt91p_2Khr-F5WswWsQIG&sz=w1000"
+      ],
+      "drive_folder_id": "1-0lKOitutLTKAdkS-f4SnLRzldFlKaB_",
+      "drive_video_id": "1ihL9z_EmxMI2KwoGtOmJ58WAyEmr4grM",
+      "video_public": true,
+      "stockdyali_photo_count": 13
     },
     {
       "name_ar": "غوب ديڨين",
@@ -762,12 +1108,22 @@
         "2XL",
         "3XL"
       ],
-      "colors": [],
-      "description_ar": "غوب ديڨين — ملابس نسائية، الدفع عند الاستلام والتوصيل لجميع المدن.",
+      "colors": [
+        "بيج",
+        "أسود",
+        "أبيض مصفر",
+        "غرونة",
+        "ترابي",
+        "وردي",
+        "أخضر",
+        "أبيض"
+      ],
+      "description_ar": "غوب ديڨين أنيقة بقصّة انسيابية.",
       "photos": [],
       "drive_folder_id": null,
       "drive_video_id": null,
-      "video_public": null
+      "video_public": false,
+      "stockdyali_photo_count": 19
     }
   ]
 }
