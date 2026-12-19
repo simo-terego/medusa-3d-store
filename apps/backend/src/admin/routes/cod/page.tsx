@@ -18,6 +18,10 @@ const T: Record<Lang, any> = {
     abandoned:"سلال متروكة", visitor:"زائر", product:"منتج", noAbandoned:"حتى سلة متروكة ما كاينة.", settings:"إعدادات COD", freeOver:"توصيل مجاني فوق", sdIncluded:"منتجات الأفيلييت (Stock Dyali + COD Outfit): التوصيل داخل في الثمن (0) ديما", loyalty:"الولاء: نقطة لكل", loyalty2:"نقطة = 10 د.م.",
     bulk:"إجراءات جماعية", selected:"مختار", applyStage:"طبّق المرحلة", exportCsv:"تصدير CSV", printLabel:"اطبع ملصق", note:"ملاحظة", addNote:"زيد ملاحظة للطلب",
     tasks:"مهام اليوم", addTask:"زيد مهمة…", add:"زيد", templates:"قوالب واتساب", tplConfirm:"تأكيد", tplShipped:"تصيفط", tplDelivered:"توصل",
+affTitle:"💰 أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)", affPending:"كنستنى يتصرف (تأكد/في الطريق)", affInConf:"في التأكيد", affLost:"ضاع في الإرجاع", affCancelled:"ضاع في الإلغاء", affBySource:"حسب المصدر", affByProduct:"حسب المنتج", affPerUnit:"ربح/قطعة", affUnits:"قطعة توصلات", affNote:"الربح كيتحسب غير ملي الطلب كيوصل. اللي تأكد ولا في الطريق هو اللي كنستناو يتصرف.", affUnknown:"قطع بلا عمولة معروفة",
+    alertsTitle:"🔔 تنبيهات مباشرة", alertsNone:"حتى تنبيه ما كاين 🎉", alNew:"طلب جديد", alUnconf:"ما تأكدش", alOut:"سالا الستوك", alLow:"ستوك قليل", alCart:"سلة متروكة", hours:"ساعة", attempts:"محاولات",
+    remindersTitle:"⏰ تذكير التأكيد — طلبات ما تأكداتش", remindersNone:"كلشي تأكد 🎉", age:"العمر", waStage:"واتساب حسب المرحلة",
+        syncTitle:"🔄 مركز المزامنة مع المنصات", syncNote:"طلبات تأكدات وجاهزة تصيفط لـStock Dyali / COD Outfit. التحضير فقط — ما كيتصيفط حتى حاجة بوحدها.", syncReady:"جاهز للمزامنة", syncSent:"تصيفط", syncMark:"علّم كمصيفط", syncCsv:"CSV للمصدر", syncCopy:"انسخ JSON", syncNone:"حتى طلب ما جاهز للمزامنة — أكّد طلبات أولاً.",
     msgConfirm:(n:string,id:any,total:string)=>`سلام ${n}، معاك لمسة. الطلب #${id} بمبلغ ${total}، الدفع عند الاستلام. واش نأكدو الطلب؟`,
     msgShipped:(n:string,id:any)=>`سلام ${n}، الطلب #${id} تصيفط وغادي يوصلك في 24–48 ساعة. الدفع عند الاستلام.`,
     msgDelivered:(n:string)=>`سلام ${n}، شكراً على ثقتك في لمسة! إلا عجبك المنتج، مرحبا بيك في أي وقت.` },
@@ -28,6 +32,10 @@ const T: Record<Lang, any> = {
     abandoned:"Paniers abandonnés", visitor:"Visiteur", product:"produit(s)", noAbandoned:"Aucun panier abandonné.", settings:"Réglages COD", freeOver:"Livraison gratuite dès", sdIncluded:"Affiliation (Stock Dyali + COD Outfit) : livraison incluse dans le prix (0)", loyalty:"Fidélité : 1 point par", loyalty2:"points = 10 DH",
     bulk:"Actions groupées", selected:"sélectionné(s)", applyStage:"Appliquer l'étape", exportCsv:"Exporter CSV", printLabel:"Imprimer étiquette", note:"Note", addNote:"Ajouter une note",
     tasks:"Tâches du jour", addTask:"Ajouter une tâche…", add:"Ajouter", templates:"Modèles WhatsApp", tplConfirm:"Confirmation", tplShipped:"Expédié", tplDelivered:"Livré",
+    affTitle:"💰 Gains affiliation", affEarned:"Gagné (livré)", affPending:"En attente de paiement (confirmé/en route)", affInConf:"En confirmation", affLost:"Perdu en retours", affCancelled:"Perdu en annulations", affBySource:"Par source", affByProduct:"Par produit", affPerUnit:"Gain/pièce", affUnits:"pièces livrées", affNote:"Le gain ne compte qu'à la livraison. Confirmé/en route = en attente de paiement.", affUnknown:"pièces sans commission connue",
+    alertsTitle:"🔔 Alertes en direct", alertsNone:"Aucune alerte 🎉", alNew:"Nouvelle commande", alUnconf:"Non confirmée", alOut:"Rupture de stock", alLow:"Stock faible", alCart:"Panier abandonné", hours:"h", attempts:"tentatives",
+    remindersTitle:"⏰ Rappels de confirmation", remindersNone:"Tout est confirmé 🎉", age:"Âge", waStage:"WhatsApp selon l'étape",
+    syncTitle:"🔄 Centre de synchronisation plateformes", syncNote:"Commandes confirmées prêtes pour Stock Dyali / COD Outfit. Préparation seulement — rien n'est envoyé automatiquement.", syncReady:"Prêt à synchroniser", syncSent:"Envoyé", syncMark:"Marquer envoyé", syncCsv:"CSV par source", syncCopy:"Copier JSON", syncNone:"Aucune commande prête — confirmez d'abord.",
     msgConfirm:(n:string,id:any,total:string)=>`Bonjour ${n}, LAMSA. Commande #${id} de ${total}, paiement à la livraison. On confirme ?`,
     msgShipped:(n:string,id:any)=>`Bonjour ${n}, commande #${id} expédiée, livraison sous 24–48h. Paiement à la livraison.`,
     msgDelivered:(n:string)=>`Bonjour ${n}, merci pour votre confiance en LAMSA !` },
@@ -38,6 +46,10 @@ const T: Record<Lang, any> = {
     abandoned:"Abandoned carts", visitor:"Visitor", product:"item(s)", noAbandoned:"No abandoned carts.", settings:"COD settings", freeOver:"Free shipping over", sdIncluded:"Affiliate (Stock Dyali + COD Outfit): delivery included in price (0)", loyalty:"Loyalty: 1 point per", loyalty2:"points = 10 MAD",
     bulk:"Bulk actions", selected:"selected", applyStage:"Apply stage", exportCsv:"Export CSV", printLabel:"Print label", note:"Note", addNote:"Add order note",
     tasks:"Today's tasks", addTask:"Add a task…", add:"Add", templates:"WhatsApp templates", tplConfirm:"Confirm", tplShipped:"Shipped", tplDelivered:"Delivered",
+    affTitle:"💰 Affiliate profit", affEarned:"Earned (delivered)", affPending:"Awaiting payout (confirmed/on the way)", affInConf:"In confirmation", affLost:"Lost in returns", affCancelled:"Lost in cancellations", affBySource:"By source", affByProduct:"By product", affPerUnit:"Profit/unit", affUnits:"units delivered", affNote:"Profit counts only when delivered. Confirmed/on the way = awaiting payout.", affUnknown:"units with unknown commission",
+    alertsTitle:"🔔 Live alerts", alertsNone:"No alerts 🎉", alNew:"New order", alUnconf:"Unconfirmed", alOut:"Out of stock", alLow:"Low stock", alCart:"Abandoned cart", hours:"h", attempts:"attempts",
+    remindersTitle:"⏰ Confirmation reminders", remindersNone:"All confirmed 🎉", age:"Age", waStage:"WhatsApp by stage",
+    syncTitle:"🔄 Platform sync center", syncNote:"Confirmed orders ready for Stock Dyali / COD Outfit. Prepare-only — nothing is submitted automatically.", syncReady:"Ready to sync", syncSent:"Sent", syncMark:"Mark sent", syncCsv:"CSV by source", syncCopy:"Copy JSON", syncNone:"No orders ready — confirm orders first.",
     msgConfirm:(n:string,id:any,total:string)=>`Hi ${n}, LAMSA. Order #${id} for ${total}, cash on delivery. Shall we confirm?`,
     msgShipped:(n:string,id:any)=>`Hi ${n}, order #${id} shipped, arrives in 24–48h. Cash on delivery.`,
     msgDelivered:(n:string)=>`Hi ${n}, thanks for trusting LAMSA!` },
@@ -46,6 +58,15 @@ const money = (n: any) => `${Number(n || 0).toLocaleString("fr-MA", { maximumFra
 const card: React.CSSProperties = { border:"1px solid rgba(128,128,128,.25)", borderRadius:14, padding:16, background:"rgba(128,128,128,.06)" }
 const grid = (min:number): React.CSSProperties => ({ display:"grid", gap:12, gridTemplateColumns:`repeat(auto-fit,minmax(${min}px,1fr))` })
 const wa = (phone:string, text?:string) => `https://wa.me/212${String(phone).replace(/\D/g,"").replace(/^212/,"").replace(/^0/,"")}${text ? `?text=${encodeURIComponent(text)}` : ""}`
+const stageMsg = (t:any, o:any) => {
+  const n = o.name || t.customer
+  switch (o.stage) {
+    case "confirmed": return t.msgConfirm(n, o.display_id, money(o.total))
+    case "ready_to_ship": case "dispatched": return t.msgShipped(n, o.display_id)
+    case "delivered": return t.msgDelivered(n)
+    default: return t.msgConfirm(n, o.display_id, money(o.total))
+  }
+}
 
 
 const LIVE_T: Record<Lang, any> = {
@@ -97,7 +118,7 @@ const CodPage = () => {
   const load = () => fetch("/admin/cod", { credentials:"include" })
     .then(async r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() })
     .then(setData).catch(e => setErr(String(e)))
-  useEffect(() => { load() }, [])
+  useEffect(() => { load(); const id = setInterval(load, 30000); return () => clearInterval(id) }, [])
   const post = async (body:any) => {
     const r = await fetch("/admin/cod", { method:"POST", credentials:"include", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) })
     if (!r.ok) throw new Error(`HTTP ${r.status}`); await load()
@@ -148,7 +169,7 @@ const CodPage = () => {
       <Container>
         <div style={{ display:"flex", justifyContent:"space-between", gap:12, flexWrap:"wrap", alignItems:"center" }}>
           <div><Heading>{t.title}</Heading><Text size="small">{t.sub}</Text></div>
-          <div style={{ display:"flex", gap:8, alignItems:"center", flexWrap:"wrap" }}><LangSwitch /><Button variant="secondary" onClick={load}>{t.refresh}</Button></div>
+          <div style={{ display:"flex", gap:8, alignItems:"center", flexWrap:"wrap" }}><LangSwitch />{!!data.alerts?.length && <Badge color="red">🔔 {data.alerts.length}</Badge>}<Button variant="secondary" onClick={load}>{t.refresh}</Button></div>
         </div>
         <div style={{ ...grid(170), marginTop:16 }}>
           {kpis.map(k => (<div key={k.label} style={{ ...card, borderTop:"3px solid #ccff00" }}><Text size="small">{k.label}</Text><div style={{ fontSize:26, fontWeight:800, lineHeight:1.3 }}>{k.value}</div><Text size="small">{k.hint}</Text></div>))}
@@ -160,6 +181,99 @@ const CodPage = () => {
       </Container>
 
       <LivePanel lang={lang} />
+
+      <Container>
+        <Heading level="h2">{t.alertsTitle} ({data.alerts?.length || 0})</Heading>
+        <div style={{ display:"grid", gap:8, marginTop:12 }}>
+          {(data.alerts||[]).map((a:any,i:number)=>(
+            <div key={i} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap", borderInlineStart:`4px solid ${a.type==="new_order"?"#38bdf8":a.type==="unconfirmed"?"#facc15":a.type==="abandoned_cart"?"#818cf8":"#f87171"}` }}>
+              <Text size="small"><strong>{a.type==="new_order"?t.alNew:a.type==="unconfirmed"?t.alUnconf:a.type==="out_of_stock"?t.alOut:a.type==="low_stock"?t.alLow:t.alCart}</strong>
+              {a.display_id?` · #${a.display_id} ${a.name||""} ${a.city||""} · ${money(a.total)}`:""}
+              {a.age_hours!=null?` · ${a.age_hours} ${t.hours} · ${a.call_attempts} ${t.attempts}`:""}
+              {a.title?` · ${a.title} (${a.stock})`:""}
+              {a.items?` · ${a.phone||a.email||t.visitor} · ${a.items} ${t.product}`:""}</Text>
+              {!!a.phone && <a href={wa(a.phone)} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
+            </div>
+          ))}
+          {!data.alerts?.length && <Text size="small">{t.alertsNone}</Text>}
+        </div>
+      </Container>
+
+      {!!data.affiliate && (
+      <Container>
+        <Heading level="h2">{t.affTitle}</Heading>
+        <div style={{ ...grid(170), marginTop:14 }}>
+          {[[t.affEarned, data.affiliate.total.earned, "#22c55e"],[t.affPending, data.affiliate.total.pending, "#facc15"],[t.affInConf, data.affiliate.total.in_confirmation, "#38bdf8"],[t.affLost, data.affiliate.total.lost_returned, "#fb923c"],[t.affCancelled, data.affiliate.total.lost_cancelled, "#f87171"]].map(([l,v,c]:any)=>(
+            <div key={l} style={{ ...card, borderTop:`3px solid ${c}` }}><Text size="small">{l}</Text><div style={{ fontSize:24, fontWeight:800 }}>{money(v)}</div></div>
+          ))}
+        </div>
+        <Text size="small" style={{ marginTop:8 }}>{t.affNote}{data.affiliate.unknown_profit_units?` · ${data.affiliate.unknown_profit_units} ${t.affUnknown}`:""}</Text>
+        <div style={{ ...grid(300), marginTop:12 }}>
+          <div style={card}><strong>{t.affBySource}</strong>
+            {data.affiliate.by_source.map((x:any)=>(
+              <div key={x.source} style={{ display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
+                <Text size="small"><strong>{x.source}</strong> · {x.units_delivered} {t.affUnits}</Text>
+                <Text size="small">✅ {money(x.earned)} · ⏳ {money(x.pending)} · ↩️ {money(x.lost_returned)}</Text>
+              </div>))}
+            {!data.affiliate.by_source.length && <Text size="small">—</Text>}
+          </div>
+          <div style={card}><strong>{t.affByProduct}</strong>
+            {data.affiliate.by_product.slice(0,10).map((x:any)=>(
+              <div key={x.id} style={{ display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
+                <Text size="small">{x.title} <span style={{ opacity:.65 }}>({x.source} · {t.affPerUnit} {money(x.profit_per_unit)})</span></Text>
+                <Text size="small">✅ {money(x.earned)} · ⏳ {money(x.pending)}</Text>
+              </div>))}
+            {!data.affiliate.by_product.length && <Text size="small">—</Text>}
+          </div>
+        </div>
+      </Container>)}
+
+      <Container>
+        <Heading level="h2">{t.remindersTitle} ({data.reminders?.length || 0})</Heading>
+        <div style={{ display:"grid", gap:8, marginTop:12 }}>
+          {(data.reminders||[]).map((o:any)=>(
+            <div key={o.id} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap", alignItems:"center" }}>
+              <Text size="small"><strong>#{o.display_id} · {o.name||t.customer}</strong> · {o.city} · {money(o.total)} · {t.age}: {o.age_hours} {t.hours} · {o.call_attempts} {t.attempts}</Text>
+              <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
+                {!!o.phone && <a href={`tel:${o.phone}`}><Button size="small" variant="secondary">{t.call}</Button></a>}
+                {!!o.phone && <a href={wa(o.phone, stageMsg(t,o))} target="_blank" rel="noreferrer"><Button size="small" style={{ background:"#22c55e", color:"#fff" }}>{t.whatsapp}</Button></a>}
+                <Button size="small" variant="secondary" disabled={busy===o.id} onClick={()=>update(o.id,{ call_attempts:o.call_attempts+1 })}>{t.called} ({o.call_attempts})</Button>
+              </div>
+            </div>
+          ))}
+          {!data.reminders?.length && <Text size="small">{t.remindersNone}</Text>}
+        </div>
+      </Container>
+
+
+
+      <Container>
+        <Heading level="h2">{t.syncTitle} ({(data.sync_queue||[]).filter((x:any)=>!x.sync_sent_at).length})</Heading>
+        <Text size="small">{t.syncNote}</Text>
+        <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginTop:10 }}>
+          {[...new Set((data.sync_queue||[]).map((x:any)=>x.source))].map((src:any)=>(
+            <Button key={src} size="small" variant="secondary" onClick={()=>{
+              const rows=(data.sync_queue||[]).filter((x:any)=>x.source===src)
+              const csv=[["order","source","name","phone","city","address","quartier","product","quantity","unit_price_mad","total_mad","payment"],
+                ...rows.flatMap((x:any)=>x.items.map((i:any)=>[x.display_id,x.source,x.customer.name,x.customer.phone,x.customer.city,x.customer.address,x.customer.quartier,i.product,i.quantity,i.unit_price_mad,x.total_mad,x.payment]))]
+                .map((r:any[])=>r.map((c:any)=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n")
+              const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"})); a.download=`lamsa-sync-${src}.csv`; a.click()
+            }}>{t.syncCsv}: {src}</Button>
+          ))}
+        </div>
+        <div style={{ display:"grid", gap:8, marginTop:12 }}>
+          {(data.sync_queue||[]).map((x:any,i:number)=>(
+            <div key={i} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap", alignItems:"center", opacity:x.sync_sent_at?.65:1 }}>
+              <Text size="small"><strong>#{x.display_id} · {x.source}</strong> · {x.customer.name} · {x.customer.phone} · {x.customer.city} · {x.items.map((i:any)=>`${i.product} ×${i.quantity}`).join("، ")} · {money(x.total_mad)} · {x.sync_sent_at?`✅ ${t.syncSent}`:t.syncReady}</Text>
+              <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
+                <Button size="small" variant="secondary" onClick={()=>navigator.clipboard?.writeText(JSON.stringify(x,null,2))}>{t.syncCopy}</Button>
+                {!x.sync_sent_at && <Button size="small" onClick={()=>post({ order_id:x.order_id, mark_sync:true })}>{t.syncMark}</Button>}
+              </div>
+            </div>
+          ))}
+          {!data.sync_queue?.length && <Text size="small">{t.syncNone}</Text>}
+        </div>
+      </Container>
 
       <Container>
         <Heading level="h2">{t.analytics}</Heading>
@@ -221,7 +335,7 @@ const CodPage = () => {
                 <Button size="small" variant="secondary" onClick={()=>{ const n=window.prompt(t.addNote, o.notes||""); if(n!==null) update(o.id,{ notes:n }) }}>{t.note}</Button>
                 <Button size="small" variant="secondary" onClick={()=>printLabel(o)}>{t.printLabel}</Button>
                 {!!o.phone && <a href={`tel:${o.phone}`}><Button size="small" variant="secondary">{t.call}</Button></a>}
-                {!!o.phone && <a href={wa(o.phone)} target="_blank" rel="noreferrer"><Button size="small" style={{ background:"#22c55e", color:"#fff" }}>{t.whatsapp}</Button></a>}
+                {!!o.phone && <a href={wa(o.phone, stageMsg(t,o))} target="_blank" rel="noreferrer"><Button size="small" style={{ background:"#22c55e", color:"#fff" }}>{t.whatsapp}</Button></a>}
               </div>
               {!!o.phone && (
                 <div style={{ width:"100%", display:"flex", gap:6, flexWrap:"wrap", alignItems:"center" }}>

@@ -611,3 +611,33 @@ export async function listCartOptions() {
     cache: "force-cache",
   })
 }
+
+/** Landing-page order: fresh cart with only this product, then COD flow. */
+export async function placeLpOrder(currentState: unknown, formData: FormData) {
+  const variantId = String(formData.get("variant_id") || "")
+  const quantity = Math.max(1, Number(formData.get("quantity") || 1))
+  const countryCode = String(formData.get("country_code") || "ma")
+  if (!variantId) return "generic"
+  try {
+    const region = await getRegion(countryCode)
+    if (!region) return "generic"
+    const headers = { ...(await getAuthHeaders()) }
+    const locale = await getLocale()
+    const { cart } = await sdk.store.cart.create(
+      { region_id: region.id, locale: locale || undefined },
+      {},
+      headers
+    )
+    await setCartId(cart.id)
+    await sdk.store.cart.createLineItem(
+      cart.id,
+      { variant_id: variantId, quantity },
+      {},
+      headers
+    )
+  } catch (e: any) {
+    if (e?.digest?.startsWith?.("NEXT_REDIRECT")) throw e
+    return "generic"
+  }
+  return placeCodOrder(currentState, formData)
+}

@@ -10,6 +10,7 @@ import {
   getPricedVariants,
   toJsonLd,
 } from "@lib/util/product-structured-data"
+import TrackEvent from "@modules/pixels/track-event"
 import { getSiteOrigin, listCountryCodes, STORE_NAME } from "@lib/util/site"
 
 type Props = {
@@ -136,11 +137,11 @@ export default async function ProductPage(props: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
       />
-      <ProductTemplate
+      <><TrackEvent event="ViewContent" contentIds={[pricedProduct.id]} contentName={pricedProduct.title} /><ProductTemplate
         product={pricedProduct}
         region={region}
         countryCode={params.countryCode}
-      />
+      /></>
     </>
   )
 }

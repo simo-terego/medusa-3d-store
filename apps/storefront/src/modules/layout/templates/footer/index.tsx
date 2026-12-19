@@ -25,6 +25,7 @@ export default async function Footer() {
     { label: strings.privacy, href: "/privacy" },
     { label: strings.contact, href: "/contact" },
     { label: strings.search, href: "/search" },
+    { label: strings.trackOrder, href: "/track" },
   ]
 
   return (

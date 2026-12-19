@@ -2,6 +2,23 @@ import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { Modules, ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { COD_ZONES, FREE_SHIPPING_THRESHOLD_MAD, LOYALTY, CONFIRMATION_STAGES } from "../../../lib/cod-config"
 
+
+const sourceBrand = (md: any): string => {
+  const sup = String(md?.supplier || "")
+  if (/stock ?dyali/i.test(sup) || md?.affiliate_platform === "Stock Dyali") return "Stock Dyali"
+  if (/broxe/i.test(sup)) return "BROXE"
+  if (/azclassic/i.test(sup)) return "AZClassic"
+  if (/samara/i.test(sup)) return "Samara"
+  if (/cod ?outfit/i.test(sup) || md?.affiliate_platform === "COD Outfit") return "COD Outfit"
+  return sup ? sup.split(" via ")[0] : "أخرى"
+}
+const profitOf = (p: any, price: number | null): number | null => {
+  const commission = Number(p.metadata?.commission_mad || p.metadata?.benefit_mad || p.metadata?.commission || 0)
+  if (commission > 0) return commission
+  const cost = p.metadata?.cost_mad != null ? Number(p.metadata.cost_mad) : null
+  return price != null && cost != null ? price - cost : null
+}
+
 /** COD admin API (like cod/Bagisto): pipeline, cash ledger, abandoned carts, product helpers. */
 export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const orderModule: any = req.scope.resolve(Modules.ORDER)
@@ -38,8 +55,11 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
       phone_risk: o.metadata?.cod_phone_risk || "ok",
       call_attempts: Number(o.metadata?.cod_call_attempts || 0),
       notes: o.metadata?.cod_notes || "",
-      city: o.shipping_address?.city || "", name: [o.shipping_address?.first_name, o.shipping_address?.last_name].filter(Boolean).join(" "),
-      created_at: o.created_at, items: (o.items||[]).map((i:any)=>`${i.title||i.product_title||"منتج"} ×${i.quantity||1}`) }
+      city: o.shipping_address?.city || "", address: o.shipping_address?.address_1 || "", quartier: o.shipping_address?.address_2 || "",
+      sync_sent_at: o.metadata?.cod_sync_sent_at || null, name: [o.shipping_address?.first_name, o.shipping_address?.last_name].filter(Boolean).join(" "),
+      created_at: o.created_at, stage_updated_at: o.metadata?.cod_stage_updated_at || o.updated_at || o.created_at,
+      items: (o.items||[]).map((i:any)=>`${i.title||i.product_title||"منتج"} ×${i.quantity||1}`),
+      item_details: (o.items||[]).map((i:any)=>({ product_id: i.product_id || null, title: i.title||i.product_title||"", quantity: Number(i.quantity||1), unit_price: Number(i.unit_price||0) })) }
   })
   const productRows = products.map((p: any) => {
     const commission = Number(p.metadata?.commission_mad || p.metadata?.commission || 0)
@@ -50,7 +70,8 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
       margin_mad: price != null && cost != null ? price - cost : (commission || null),
       photo_warning: (p.images?.length || 0) < 3,
       cost_mad: p.metadata?.cost_mad ?? null, commission_mad: commission || null,
-      supplier: p.metadata?.supplier || p.metadata?.source || "", stock: stockByProduct[p.id] ?? null }
+      supplier: p.metadata?.supplier || p.metadata?.source || "", stock: stockByProduct[p.id] ?? null,
+      source_brand: sourceBrand(p.metadata), profit_mad: profitOf(p, price) }
   })
   const abandoned = carts.filter((c: any) => !c.completed_at && (c.items?.length || 0) > 0)
     .map((c: any) => ({ id: c.id, email: c.email || "", phone: c.shipping_address?.phone || c.metadata?.phone || "",
@@ -87,7 +108,78 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   }
   const customers = Object.values(custMap).sort((a:any,b:any)=>b.orders-a.orders).slice(0,30)
   const lowStock = productRows.filter((p:any)=>p.status==="published" && p.stock!=null && p.stock<=5)
-  res.json({ stages: CONFIRMATION_STAGES, stage_counts: stageCounts, orders: orderRows,
+
+  // Affiliate profit: earned only on delivered; pending = confirmed..dispatched;
+  // in-confirmation = new/calling; lost = returned (cancelled shown apart).
+  const prodById: Record<string, any> = Object.fromEntries(productRows.map((p: any) => [p.id, p]))
+  const prodByTitle: Record<string, any> = Object.fromEntries(productRows.map((p: any) => [String(p.title).toLowerCase(), p]))
+  const blank = () => ({ earned: 0, pending: 0, in_confirmation: 0, lost_returned: 0, lost_cancelled: 0, units_delivered: 0, orders_delivered: 0 })
+  const affTotal = blank()
+  const bySource: Record<string, any> = {}
+  const byProduct: Record<string, any> = {}
+  let unknownProfitUnits = 0
+  for (const o of orderRows) {
+    const bucket = o.stage === "delivered" ? "earned"
+      : ["confirmed", "ready_to_ship", "dispatched"].includes(o.stage) ? "pending"
+      : ["new", "calling"].includes(o.stage) ? "in_confirmation"
+      : o.stage === "returned" ? "lost_returned" : "lost_cancelled"
+    const seenSources = new Set<string>()
+    for (const it of o.item_details || []) {
+      const prod = (it.product_id && prodById[it.product_id]) || prodByTitle[String(it.title).toLowerCase()]
+      if (!prod || prod.profit_mad == null) { unknownProfitUnits += it.quantity; continue }
+      const amount = prod.profit_mad * it.quantity
+      const src = prod.source_brand
+      bySource[src] = bySource[src] || { source: src, ...blank() }
+      byProduct[prod.id] = byProduct[prod.id] || { id: prod.id, title: prod.title, source: src, profit_per_unit: prod.profit_mad, ...blank() }
+      for (const agg of [affTotal, bySource[src], byProduct[prod.id]]) {
+        agg[bucket] += amount
+        if (bucket === "earned") agg.units_delivered += it.quantity
+      }
+      if (bucket === "earned" && !seenSources.has(src)) { bySource[src].orders_delivered++; seenSources.add(src) }
+    }
+    if (bucket === "earned") affTotal.orders_delivered++
+  }
+  const affiliate = {
+    total: affTotal,
+    by_source: Object.values(bySource).sort((a: any, b: any) => (b.earned + b.pending) - (a.earned + a.pending)),
+    by_product: Object.values(byProduct).sort((a: any, b: any) => (b.earned + b.pending) - (a.earned + a.pending)).slice(0, 20),
+    unknown_profit_units: unknownProfitUnits,
+  }
+  // Confirmation reminders: unconfirmed orders, oldest first, with age + attempts.
+  const now = Date.now()
+  const reminders = orderRows
+    .filter((o: any) => ["new", "calling"].includes(o.stage))
+    .map((o: any) => ({ ...o, age_hours: Math.round((now - new Date(o.created_at).getTime()) / 360000) / 10 }))
+    .sort((a: any, b: any) => b.age_hours - a.age_hours)
+  // Live alerts: new orders, unconfirmed >2h, out/low stock, abandoned carts >1h.
+  const alerts: any[] = []
+  for (const o of orderRows.filter((x: any) => x.stage === "new").slice(0, 10))
+    alerts.push({ type: "new_order", id: o.id, display_id: o.display_id, name: o.name, city: o.city, total: o.total, phone: o.phone, at: o.created_at })
+  for (const o of reminders.filter((x: any) => x.age_hours >= 2).slice(0, 10))
+    alerts.push({ type: "unconfirmed", id: o.id, display_id: o.display_id, name: o.name, age_hours: o.age_hours, call_attempts: o.call_attempts, phone: o.phone, total: o.total, at: o.created_at })
+  for (const p of productRows.filter((x: any) => x.status === "published" && x.stock != null && x.stock <= 5))
+    alerts.push({ type: p.stock <= 0 ? "out_of_stock" : "low_stock", id: p.id, title: p.title, stock: p.stock })
+  for (const c of abandoned.filter((x: any) => now - new Date(x.created_at).getTime() > 3600000).slice(0, 10))
+    alerts.push({ type: "abandoned_cart", id: c.id, phone: c.phone, email: c.email, items: c.items, at: c.created_at })
+
+  // Sync center: confirmed+ orders ready to send to affiliate platforms.
+  // Prepare-only (CSV / API payload + mark sent) — never submits itself.
+  const syncQueue: any[] = []
+  for (const o of orderRows) {
+    if (!["confirmed", "ready_to_ship", "dispatched"].includes(o.stage)) continue
+    const bySrc: Record<string, any[]> = {}
+    for (const it of o.item_details || []) {
+      const prod = (it.product_id && prodById[it.product_id]) || prodByTitle[String(it.title).toLowerCase()]
+      const src = prod?.source_brand || "أخرى"
+      ;(bySrc[src] = bySrc[src] || []).push({ product: it.title, sku: prod?.id || "", quantity: it.quantity, unit_price_mad: it.unit_price, profit_mad: prod?.profit_mad ?? null })
+    }
+    for (const [source, items] of Object.entries(bySrc)) {
+      syncQueue.push({ order_id: o.id, display_id: o.display_id, source, stage: o.stage, sync_sent_at: o.sync_sent_at,
+        customer: { name: o.name, phone: o.phone, city: o.city, address: o.address, quartier: o.quartier },
+        items, total_mad: o.total, payment: "COD", created_at: o.created_at })
+    }
+  }
+  res.json({ sync_queue: syncQueue, affiliate, reminders, alerts, stages: CONFIRMATION_STAGES, stage_counts: stageCounts, orders: orderRows,
     ledger: { delivered_total: deliveredTotal, delivered_shipping: deliveredShipping,
       cash_to_collect: pendingCash, net_after_shipping: deliveredTotal - deliveredShipping },
     products: productRows, abandoned_carts: abandoned, analytics: { days, rates, top_products: topProducts, top_cities: topCities }, customers, low_stock: lowStock,
@@ -96,7 +188,15 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 }
 
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
-  const { order_id, order_ids, stage, call_attempts, notes } = (req.body || {}) as any
+  const { order_id, order_ids, stage, call_attempts, notes, mark_sync } = (req.body || {}) as any
+  if (mark_sync && (order_id || (Array.isArray(order_ids) && order_ids.length))) {
+    const om: any = req.scope.resolve(Modules.ORDER)
+    for (const id of (order_ids?.length ? order_ids : [order_id]).slice(0, 100)) {
+      const ord = await om.retrieveOrder(id).catch(() => null); if (!ord) continue
+      await om.updateOrders(id, { metadata: { ...(ord.metadata || {}), cod_sync_sent_at: new Date().toISOString() } })
+    }
+    return res.json({ ok: true, marked_sync: true })
+  }
 
   if (Array.isArray(order_ids) && order_ids.length) {
     if (stage && !CONFIRMATION_STAGES.includes(stage)) return res.status(400).json({ message: "invalid stage" })

@@ -1,6 +1,7 @@
 "use client"
 
 import { addToCart } from "@lib/data/cart"
+import { trackPixel } from "@lib/pixels"
 import { useIntersection } from "@lib/hooks/use-in-view"
 import { notifyCartUpdated } from "@lib/util/cart-events"
 import { isVariantInStock } from "@lib/util/inventory"
@@ -130,6 +131,7 @@ export default function ProductActions({
 
     setIsAdding(true)
     try {
+      trackPixel("AddToCart")
       await addToCart({
         variantId: selectedVariant.id,
         quantity,
@@ -152,6 +154,7 @@ export default function ProductActions({
     if (!selectedVariant?.id) return
     setIsBuying(true)
     try {
+      trackPixel("AddToCart")
       await addToCart({
         variantId: selectedVariant.id,
         quantity,

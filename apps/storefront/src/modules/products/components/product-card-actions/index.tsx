@@ -1,6 +1,7 @@
 "use client"
 
 import { addToCart } from "@lib/data/cart"
+import { trackPixel } from "@lib/pixels"
 import { t } from "@lib/i18n"
 import { notifyCartUpdated } from "@lib/util/cart-events"
 import { useParams, useRouter } from "next/navigation"
@@ -42,6 +43,8 @@ export default function ProductCardActions({
   const add = async () => {
     if (!variantId) return false
     try {
+      trackPixel("AddToCart")
+      trackPixel("AddToCart")
       await addToCart({ variantId, quantity: 1, countryCode })
       notifyCartUpdated()
       return true

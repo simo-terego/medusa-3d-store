@@ -3,6 +3,7 @@ import { getLocale } from "@lib/data/locale-actions"
 import { isEnglish, isFrench } from "@lib/i18n"
 import { Metadata } from "next"
 import "styles/globals.css"
+import PixelLoader from "@modules/pixels/pixel-loader"
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
@@ -25,6 +26,7 @@ export default async function RootLayout(props: {
         <link rel="ucp" href="/.well-known/ucp" />
       </head>
       <body>
+        <PixelLoader />
         <main className="relative">{props.children}</main>
       </body>
     </html>
