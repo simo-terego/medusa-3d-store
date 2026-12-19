@@ -70,7 +70,7 @@ export default function ProductCardActions({
   }
 
   const base =
-    "h-8 px-1 rounded-md text-xs font-semibold leading-tight transition disabled:opacity-40 disabled:cursor-not-allowed"
+    "cj-btn h-8 px-1 rounded-md text-xs font-semibold leading-tight disabled:opacity-40 disabled:cursor-not-allowed"
 
   return (
     <div className="grid grid-cols-2 gap-1.5 mt-2">
@@ -94,7 +94,7 @@ export default function ProductCardActions({
         onClick={handleBuyNow}
         disabled={disabled}
         data-testid="card-buy-now-button"
-        className={`${base} bg-[#ccff00] text-[#121216] hover:brightness-110`}
+        className={`${base} bg-[#ccff00] text-[#121216]`}
       >
         {!inStock || !variantId
           ? strings.outOfStock

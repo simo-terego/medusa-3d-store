@@ -167,3 +167,81 @@ footer { background: #121216 !important; border-color: #30303a !important; }
 /* Checkout + order confirmation: never white (Simo screenshots 2026-12-18) */
 [data-testid="checkout-container"], [data-testid="order-complete-container"] { background: #121216; color: #f2f2f2; }
 [data-testid="checkout-container"] table, [data-testid="order-complete-container"] table { color: #f2f2f2; }
+
+/* Casa Jemla motion: product cards + buttons (Simo, 2026-12-19).
+   CSS transforms/opacity only — light, no JS animation library. */
+.cj-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+.cj-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(204, 255, 0, 0.65);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(204, 255, 0, 0.25), 0 0 22px rgba(204, 255, 0, 0.14);
+}
+.cj-card img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cj-card:hover img { transform: scale(1.07); }
+
+/* Entrance: fade-up when the card scrolls into view (Reveal component) */
+.cj-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.cj-reveal.cj-visible { opacity: 1; transform: translateY(0); }
+/* Hover lift must win over the entrance transform once visible */
+.cj-reveal.cj-visible:hover { transform: translateY(-6px); transition-delay: 0ms !important; }
+
+/* Buttons: shine sweep + grow on hover, press on click */
+.cj-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, filter 0.18s ease,
+    background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.cj-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%,
+    rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+[dir="rtl"] .cj-btn::after { transform: translateX(120%); }
+.cj-btn:hover:not(:disabled) { transform: translateY(-1px) scale(1.02); filter: brightness(1.08); }
+.cj-btn:hover:not(:disabled)::after { transform: translateX(120%); }
+[dir="rtl"] .cj-btn:hover:not(:disabled)::after { transform: translateX(-120%); }
+.cj-btn:active:not(:disabled) { transform: translateY(0) scale(0.97); }
+
+/* WhatsApp CTA: gentle attention pulse (glow only, no layout shift) */
+@keyframes cj-wa-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(204, 255, 0, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(204, 255, 0, 0); }
+}
+.cj-btn-wa { animation: cj-wa-pulse 2.4s ease-in-out infinite; }
+.cj-btn-wa:hover { animation: none; }
+
+/* Free-shipping / COD badge: subtle breathing */
+@keyframes cj-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.cj-badge { animation: cj-badge-pulse 2.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cj-card, .cj-card img, .cj-reveal, .cj-btn, .cj-btn::after {
+    transition: none !important;
+  }
+  .cj-reveal { opacity: 1; transform: none; }
+  .cj-card:hover, .cj-card:hover img, .cj-btn:hover, .cj-btn:active {
+    transform: none;
+  }
+  .cj-btn-wa, .cj-badge { animation: none; }
+}

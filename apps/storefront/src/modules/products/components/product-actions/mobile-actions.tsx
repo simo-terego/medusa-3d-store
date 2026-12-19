@@ -149,7 +149,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 type="button"
                 onClick={handleBuyNow}
                 disabled={!inStock || !variant || isAdding || isBuying}
-                className="w-full h-11 px-2 rounded-md text-sm font-semibold bg-[#ccff00] text-[#121216] disabled:opacity-40"
+                className="cj-btn w-full h-11 px-2 rounded-md text-sm font-semibold bg-[#ccff00] text-[#121216] disabled:opacity-40"
                 data-testid="mobile-buy-now-button"
               >
                 {!variant

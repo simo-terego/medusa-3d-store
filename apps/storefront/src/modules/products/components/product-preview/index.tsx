@@ -5,6 +5,7 @@ import { isVariantInStock } from "@lib/util/inventory"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ProductCardActions from "../product-card-actions"
+import Reveal from "@modules/common/components/reveal"
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
 import { isFreeShippingProduct, whatsappLink } from "@lib/cod"
@@ -31,8 +32,8 @@ export default async function ProductPreview({
 
   if (variant === "related") {
     return (
-      <div
-        className="group flex h-full flex-col rounded-2xl border border-[#30303a] bg-[#1a1a20] p-2"
+      <Reveal
+        className="cj-card group flex h-full flex-col rounded-2xl border border-[#30303a] bg-[#1a1a20] p-2"
         data-testid="related-product-card"
       >
         <LocalizedClientLink href={`/products/${product.handle}`} className="relative block">
@@ -43,7 +44,7 @@ export default async function ProductPreview({
             size="full"
             isFeatured={isFeatured}
           />
-          <span className="absolute top-2 start-2 rounded-full bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-[#f2f2f2]">
+          <span className="cj-badge absolute top-2 start-2 rounded-full bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-[#f2f2f2]">
             {isFreeShippingProduct(product)
               ? strings.freeShippingIncluded
               : strings.codBadge}
@@ -68,7 +69,7 @@ export default async function ProductPreview({
           )}
           target="_blank"
           rel="noreferrer"
-          className="mt-2 flex h-9 items-center justify-center rounded-md bg-[#ccff00] text-sm font-black text-black hover:brightness-110 transition"
+          className="cj-btn cj-btn-wa mt-2 flex h-9 items-center justify-center rounded-md bg-[#ccff00] text-sm font-black text-black"
         >
           {strings.whatsappOrder}
         </a>
@@ -79,16 +80,16 @@ export default async function ProductPreview({
         />
         <LocalizedClientLink
           href={`/products/${product.handle}`}
-          className="mt-1.5 flex h-8 items-center justify-center rounded-md border border-[#30303a] text-xs font-semibold text-[#c9c9d1] hover:border-[#ccff00] hover:text-[#ccff00] transition"
+          className="cj-btn mt-1.5 flex h-8 items-center justify-center rounded-md border border-[#30303a] text-xs font-semibold text-[#c9c9d1] hover:border-[#ccff00] hover:text-[#ccff00]"
         >
           {strings.productDetails}
         </LocalizedClientLink>
-      </div>
+      </Reveal>
     )
   }
 
   return (
-    <div className="group" data-testid="product-wrapper">
+    <Reveal className="cj-card group h-full rounded-2xl border border-transparent p-2" data-testid="product-wrapper">
       <LocalizedClientLink href={`/products/${product.handle}`}>
         <Thumbnail
           thumbnail={product.thumbnail}
@@ -107,7 +108,7 @@ export default async function ProductPreview({
         </div>
       </LocalizedClientLink>
       {isFreeShippingProduct(product) && (
-        <span className="inline-block mt-1 rounded-full bg-[#ccff00] text-black text-[11px] font-semibold px-2 py-0.5">
+        <span className="cj-badge inline-block mt-1 rounded-full bg-[#ccff00] text-black text-[11px] font-semibold px-2 py-0.5">
           {t(locale).freeShippingIncluded}
         </span>
       )}
@@ -116,6 +117,6 @@ export default async function ProductPreview({
         inStock={isVariantInStock(defaultVariant)}
         currentLocale={locale}
       />
-    </div>
+    </Reveal>
   )
 }
