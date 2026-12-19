@@ -1,4 +1,4 @@
-/** Casa Jemla COD rules ported from cod/Bagisto. Single source of truth. */
+/** LAMSA COD rules ported from cod/Bagisto. Single source of truth. */
 export const COD_ZONES = [
   { code: "casablanca", name: "توصيل الدار البيضاء — الدفع عند الاستلام", feeMad: 20 },
   { code: "big-cities", name: "توصيل المدن الكبرى — الدفع عند الاستلام", feeMad: 35 },

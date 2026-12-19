@@ -13,10 +13,10 @@ export default async function CodWhatsApp() {
         : "طلب عبر واتساب"
   const message =
     locale?.startsWith("fr")
-      ? "Bonjour Casa Jemla, je veux commander (paiement à la livraison)."
+      ? "Bonjour LAMSA, je veux commander (paiement à la livraison)."
       : locale?.startsWith("en")
-        ? "Hello Casa Jemla, I want to order (cash on delivery)."
-        : "سلام Casa Jemla، بغيت نطلب بالدفع عند الاستلام."
+        ? "Hello LAMSA, I want to order (cash on delivery)."
+        : "سلام لمسة، بغيت نطلب بالدفع عند الاستلام."
   void t(locale)
   return (
     <a

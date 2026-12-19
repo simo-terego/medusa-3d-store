@@ -77,7 +77,7 @@ export default async function Footer() {
               <ul className="grid grid-cols-1 gap-y-2 text-ui-fg-subtle txt-small">
                 <li>
                   <a
-                    href={whatsappLink(strings.whatsappProductMsg.replace("{title}", "Casa Jemla").replace(" — {price}", ""))}
+                    href={whatsappLink(strings.whatsappProductMsg.replace("{title}", "LAMSA").replace(" — {price}", ""))}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-[#ccff00] font-semibold"

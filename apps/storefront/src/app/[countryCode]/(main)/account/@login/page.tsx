@@ -4,7 +4,7 @@ import LoginTemplate from "@modules/account/templates/login-template"
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Casa Jemla — كازا جملة",
+  description: "لمسة — LAMSA",
 }
 
 export default function Login() {

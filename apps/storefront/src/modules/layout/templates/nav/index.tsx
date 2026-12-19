@@ -36,39 +36,46 @@ export default async function Nav() {
         </div>
       </div>
       <header className="relative h-16 mx-auto border-b duration-200 bg-[#121216] border-[#30303a]">
-        <nav className="content-container txt-xsmall-plus text-ui-fg-subtle flex items-center justify-between w-full h-full text-small-regular">
-          <div className="flex-1 basis-0 h-full flex items-center">
+        <nav className="content-container txt-xsmall-plus text-ui-fg-subtle relative flex items-center w-full h-full text-small-regular">
+          {/* Menu + category links together at the start side */}
+          <div className="flex items-center gap-x-6 h-full">
             <div className="h-full">
               <SideMenu regions={regions} locales={locales} currentLocale={currentLocale} />
             </div>
+            <div className="hidden medium:flex items-center gap-x-6 h-full uppercase text-xs font-semibold whitespace-nowrap">
+              <LocalizedClientLink href="/store" className="hover:text-[#ccff00]">
+                {strings.navAll}
+              </LocalizedClientLink>
+              <LocalizedClientLink href="/categories/women-clothing" className="hover:text-[#ccff00]">
+                {strings.navWomen}
+              </LocalizedClientLink>
+              <LocalizedClientLink href="/categories/men-clothing" className="hover:text-[#ccff00]">
+                {strings.navMen}
+              </LocalizedClientLink>
+              <LocalizedClientLink href="/store" className="hover:text-[#ccff00]">
+                {strings.navPromos}
+              </LocalizedClientLink>
+            </div>
           </div>
 
-          <div className="flex items-center h-full">
+          {/* Logo truly centered */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center h-full">
             <LocalizedClientLink
               href="/"
-              className="txt-compact-large-plus small:txt-compact-xlarge-plus hover:text-ui-fg-base uppercase whitespace-nowrap"
+              className="flex items-center hover:opacity-90"
               data-testid="nav-store-link"
+              aria-label={strings.storeName}
             >
-              {strings.storeName}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/lamsa-logo-header.png"
+                alt={strings.storeName}
+                className="h-12 w-auto object-contain"
+              />
             </LocalizedClientLink>
           </div>
 
-          <div className="hidden medium:flex items-center gap-x-6 h-full uppercase text-xs font-semibold">
-            <LocalizedClientLink href="/store" className="hover:text-[#ccff00]">
-              {strings.navAll}
-            </LocalizedClientLink>
-            <LocalizedClientLink href="/categories/women-clothing" className="hover:text-[#ccff00]">
-              {strings.navWomen}
-            </LocalizedClientLink>
-            <LocalizedClientLink href="/categories/men-clothing" className="hover:text-[#ccff00]">
-              {strings.navMen}
-            </LocalizedClientLink>
-            <LocalizedClientLink href="/store" className="hover:text-[#ccff00]">
-              {strings.navPromos}
-            </LocalizedClientLink>
-          </div>
-
-          <div className="flex items-center gap-x-3 small:gap-x-6 h-full flex-1 basis-0 justify-end">
+          <div className="flex items-center gap-x-3 small:gap-x-6 h-full ms-auto justify-end">
             <div className="hidden xsmall:block">
               <LanguageToggle currentLocale={currentLocale} />
             </div>

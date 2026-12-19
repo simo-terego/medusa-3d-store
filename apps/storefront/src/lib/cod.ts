@@ -1,4 +1,4 @@
-/** Casa Jemla COD rules (from cod/Bagisto): config in one place. */
+/** LAMSA COD rules (from cod/Bagisto): config in one place. */
 export const COD_ZONES = [
   { code: "casablanca", feeMad: 20, ar: "الدار البيضاء", fr: "Casablanca", en: "Casablanca" },
   { code: "big-cities", feeMad: 35, ar: "المدن الكبرى", fr: "Grandes villes", en: "Big cities" },

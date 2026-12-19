@@ -1,5 +1,5 @@
 /**
- * Casa Jemla women-only focus (Simo, 2026-12-19): men's products are set
+ * LAMSA women-only focus (Simo, 2026-12-19): men's products are set
  * to DRAFT (never deleted, data kept for a possible later men's section),
  * non-women categories are deactivated, and the Stock Dyali women's
  * products get real subcategories (pyjamas / trenches & coats / sets &

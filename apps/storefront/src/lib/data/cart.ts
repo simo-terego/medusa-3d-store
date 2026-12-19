@@ -368,7 +368,7 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
         phone,
       },
       email:
-        formData.get("email") || `guest-${phone}@casajemla.ma`,
+        formData.get("email") || `guest-${phone}@lamsa.ma`,
     } as any
 
     const sameAsBilling = formData.get("same_as_billing")
@@ -455,7 +455,7 @@ export async function placeCodOrder(currentState: unknown, formData: FormData) {
     await updateCart({
       shipping_address: shippingAddress,
       billing_address: shippingAddress,
-      email: String(formData.get("email") || "") || `guest-${phone}@casajemla.ma`,
+      email: String(formData.get("email") || "") || `guest-${phone}@lamsa.ma`,
     } as any)
 
     // Auto shipping: zone option matching the city (unknown -> big cities).

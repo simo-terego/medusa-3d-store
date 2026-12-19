@@ -10,7 +10,7 @@ import { retrieveCustomer } from "@lib/data/customer"
 
 export const metadata: Metadata = {
   title: "Profile",
-  description: "Casa Jemla — كازا جملة",
+  description: "لمسة — LAMSA",
 }
 
 export default async function Profile() {

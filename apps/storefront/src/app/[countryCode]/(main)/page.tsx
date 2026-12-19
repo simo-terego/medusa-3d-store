@@ -27,10 +27,10 @@ export async function generateMetadata(props: {
 
   return {
     title: isFrench(locale)
-      ? "Casa Jemla — Mode femme, livraison gratuite"
+      ? "LAMSA — Mode femme, livraison gratuite"
       : isEnglish(locale)
-        ? "Casa Jemla — Women's fashion, free delivery"
-        : "Casa Jemla — ملابس نسائية، توصيل مجاني",
+        ? "LAMSA — Women's fashion, free delivery"
+        : "LAMSA — ملابس نسائية، توصيل مجاني",
     description: isFrench(locale)
       ? "Mode femme : pyjamas, trenchs, ensembles et robes avec photos et vidéo. Livraison gratuite incluse, paiement à la livraison."
       : isEnglish(locale)

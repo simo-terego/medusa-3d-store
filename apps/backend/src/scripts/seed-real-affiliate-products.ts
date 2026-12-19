@@ -28,7 +28,7 @@ import type { ExecArgs } from "@medusajs/framework/types"
 const FR_LOCALE = "fr-FR"
 const COLLECTION_HANDLE = "new-drop"
 // Hidden: no real photo yet, not clothing, or men's (Simo 2026-12-19:
-// Casa Jemla is women-only; men's products stay draft, data kept)
+// LAMSA is women-only; men's products stay draft, data kept)
 const NO_PHOTO_HANDLES = ["codoutfit-pack-3-jeans", "codoutfit-jean", "codoutfit-pack-4-chemises", "ktof-ensemble-femme",
   "simac-sabot-femme", "simac-sabot-homme",
   "tg-k12-karaoke", "tg-waist-trainer", "tg-posture-belt", "tg-popit-game",
@@ -135,7 +135,7 @@ const PRODUCTS: Def[] = [
     sizeOption: "مقاس الجينز", colorOption: "لون الملابس",
     thumbnail: "/products/codoutfit-jean.svg",
     images: ["/products/codoutfit-jean.svg"],
-    ar: { title: "جينز رجالي COD Outfit", description: "جينز رجالي مريح بثمن الجملة من مستودع الدار البيضاء. الدفع عند الاستلام." },
+    ar: { title: "جينز رجالي COD Outfit", description: "جينز رجالي مريح بثمن مناسب من مستودع الدار البيضاء. الدفع عند الاستلام." },
     fr: { title: "Jean homme COD Outfit", description: "Jean homme confortable au prix de gros, depuis l'entrepôt de Casablanca. Paiement à la livraison." } },
   { handle: "codoutfit-pack-4-chemises", category: "حوايج", price: 499, cost: "360",
     supplier: "COD Outfit (Casablanca) via Affipartner",
@@ -249,7 +249,7 @@ export default async function seedRealAffiliateProducts({ container }: ExecArgs)
   const { data: stores } = await query.graph({ entity: "store", fields: ["id"] })
   if (!stores[0]) throw new MedusaError(MedusaError.Types.NOT_FOUND, "No store found.")
   await storeService.updateStores(stores[0].id, {
-    name: "Casa Jemla — كازا جملة",
+    name: "لمسة — LAMSA",
     supported_locales: [{ locale_code: "ar-MA" }, { locale_code: FR_LOCALE }],
   })
 
