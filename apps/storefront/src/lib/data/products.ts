@@ -58,6 +58,8 @@ export const listProducts = async ({
 
   const next = {
     ...(await getCacheOptions("products")),
+    // No revalidation webhook: expire so newly seeded products appear.
+    revalidate: 60,
   }
 
   return sdk.client
