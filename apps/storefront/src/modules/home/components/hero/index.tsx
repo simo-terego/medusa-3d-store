@@ -32,7 +32,7 @@ const Hero = async () => {
           </span>
           <Heading
             level="h1"
-            className="text-5xl small:text-7xl leading-[1.08] font-black text-[#f2f2f2]"
+            className="text-5xl small:text-6xl leading-[1.12] font-black text-[#f2f2f2]"
           >
             {strings.heroTitle2}
             <span className="cj-grad-text block">{strings.heroTitle}</span>

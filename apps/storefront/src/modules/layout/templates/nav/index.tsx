@@ -28,7 +28,7 @@ export default async function Nav() {
           <span className="hidden small:block absolute start-6 text-[#a7a7b3]" dir="ltr">DH · MAD</span>
           <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center whitespace-nowrap">
             {strings.topCod}{" "}
-            <LocalizedClientLink href="/store" className="underline font-semibold hover:text-[#ccff00]">
+            <LocalizedClientLink href="/store" className="rounded-full bg-[#ccff00] px-2.5 py-0.5 font-black text-[#121216] transition hover:brightness-110">
               {strings.topCodCta}
             </LocalizedClientLink>
           </p>
