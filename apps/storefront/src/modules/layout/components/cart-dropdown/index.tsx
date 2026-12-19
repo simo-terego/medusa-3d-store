@@ -39,7 +39,10 @@ const CartDropdown = ({
   )
   const [cartDropdownOpen, setCartDropdownOpen] = useState(false)
 
-  const open = () => setCartDropdownOpen(true)
+  const pathname = usePathname()
+  const open = () => {
+    if (!pathname.includes("/cart")) setCartDropdownOpen(true)
+  }
   const close = () => setCartDropdownOpen(false)
 
   const totalItems = countItems(cartState)
@@ -79,6 +82,7 @@ const CartDropdown = ({
   }
 
   const openAndCancel = () => {
+    if (pathname.includes("/cart")) return
     if (activeTimer) {
       clearTimeout(activeTimer)
     }
@@ -94,8 +98,6 @@ const CartDropdown = ({
       }
     }
   }, [activeTimer])
-
-  const pathname = usePathname()
 
   // open cart dropdown when modifying the cart items, but only if we're not on the cart page
   useEffect(() => {
@@ -131,7 +133,7 @@ const CartDropdown = ({
         >
           <PopoverPanel
             static
-            className="hidden small:block absolute top-[calc(100%+1px)] right-0 bg-[#1a1a20] border-x border-b border-[#30303a] w-[420px] text-ui-fg-base"
+            className="hidden small:block absolute top-[calc(100%+1px)] end-0 bg-[#1a1a20] border-x border-b border-[#30303a] w-[420px] max-w-[calc(100vw-2rem)] text-ui-fg-base shadow-2xl z-50"
             data-testid="nav-cart-dropdown"
           >
             <div className="p-4 flex items-center justify-center">
@@ -165,7 +167,7 @@ const CartDropdown = ({
                         <div className="flex flex-col justify-between flex-1">
                           <div className="flex flex-col flex-1">
                             <div className="flex items-start justify-between">
-                              <div className="flex flex-col overflow-ellipsis whitespace-nowrap mr-4 w-[180px]">
+                              <div className="flex flex-col overflow-ellipsis whitespace-nowrap me-4 w-[180px] max-w-full">
                                 <h3 className="text-base-regular overflow-hidden text-ellipsis">
                                   <LocalizedClientLink
                                     href={`/products/${item.product_handle}`}
@@ -183,7 +185,7 @@ const CartDropdown = ({
                                   data-testid="cart-item-quantity"
                                   data-value={item.quantity}
                                 >
-                                  Quantity: {item.quantity}
+                                  {strings.quantity}: {item.quantity}
                                 </span>
                               </div>
                               <div className="flex justify-end">
@@ -200,7 +202,7 @@ const CartDropdown = ({
                             className="mt-1"
                             data-testid="cart-item-remove-button"
                           >
-                            Remove
+                            {strings.remove}
                           </DeleteButton>
                         </div>
                       </div>
@@ -210,7 +212,7 @@ const CartDropdown = ({
                   <div className="flex items-center justify-between">
                     <span className="text-ui-fg-base font-semibold">
                       {strings.subtotal}{" "}
-                      <span className="font-normal">(excl. taxes)</span>
+                      <span className="font-normal">{strings.exclTaxes}</span>
                     </span>
                     <span
                       className="text-large-semi"

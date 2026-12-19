@@ -16,8 +16,8 @@ const CartTemplate = ({
     <div className="py-12">
       <div className="content-container" data-testid="cart-container">
         {cart?.items?.length ? (
-          <div className="grid grid-cols-1 small:grid-cols-[1fr_360px] gap-x-40">
-            <div className="flex flex-col bg-[#1a1a20] py-6 gap-y-6">
+          <div className="grid grid-cols-1 small:grid-cols-[minmax(0,1fr)_360px] gap-8 items-start">
+            <div className="flex flex-col bg-[#1a1a20] rounded-2xl p-4 small:p-6 gap-y-6 min-w-0">
               {!customer && (
                 <>
                   <SignInPrompt />
@@ -26,11 +26,11 @@ const CartTemplate = ({
               )}
               <ItemsTemplate cart={cart} />
             </div>
-            <div className="relative">
+            <div className="relative min-w-0">
               <div className="flex flex-col gap-y-8 sticky top-12">
                 {cart && cart.region && (
                   <>
-                    <div className="bg-[#1a1a20] py-6">
+                    <div className="bg-[#1a1a20] rounded-2xl p-4 small:p-6">
                       <Summary cart={cart} />
                     </div>
                   </>

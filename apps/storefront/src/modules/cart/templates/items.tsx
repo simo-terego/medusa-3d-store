@@ -19,16 +19,17 @@ const ItemsTemplate = async ({ cart }: ItemsTemplateProps) => {
       <div className="pb-3 flex items-center">
         <Heading className="text-[2rem] leading-[2.75rem]">{strings.cart}</Heading>
       </div>
-      <Table>
+      <div className="overflow-x-auto -mx-1 px-1">
+      <Table className="min-w-[520px]">
         <Table.Header className="border-t-0">
           <Table.Row className="text-ui-fg-subtle txt-medium-plus">
-            <Table.HeaderCell className="!pl-0">{strings.product}</Table.HeaderCell>
+            <Table.HeaderCell className="!ps-0 text-start">{strings.product}</Table.HeaderCell>
             <Table.HeaderCell></Table.HeaderCell>
             <Table.HeaderCell>{strings.quantity}</Table.HeaderCell>
             <Table.HeaderCell className="hidden small:table-cell">
               {strings.price}
             </Table.HeaderCell>
-            <Table.HeaderCell className="!pr-0 text-right">
+            <Table.HeaderCell className="!pe-0 text-end">
               {strings.total}
             </Table.HeaderCell>
           </Table.Row>
@@ -53,6 +54,7 @@ const ItemsTemplate = async ({ cart }: ItemsTemplateProps) => {
               })}
         </Table.Body>
       </Table>
+      </div>
     </div>
   )
 }
