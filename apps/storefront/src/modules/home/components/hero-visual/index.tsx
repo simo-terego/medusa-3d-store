@@ -95,6 +95,11 @@ export default function HeroVisual({
         onPointerLeave={onLeave}
       >
         <div ref={stageRef} className="cj-hero-3d">
+          <div className="cj-hero-arch" aria-hidden="true" />
+          <div className="cj-hero-watermark" aria-hidden="true">
+            لمسة
+          </div>
+          <div className="cj-hero-sparkles" aria-hidden="true" />
           <div className="cj-hero-glow" aria-hidden="true" />
           <div className="cj-hero-ring" aria-hidden="true" />
           <div className="cj-hero-floor" aria-hidden="true" />
