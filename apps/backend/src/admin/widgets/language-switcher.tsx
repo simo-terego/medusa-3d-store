@@ -25,7 +25,6 @@ const LanguageSwitcher = () => {
     const onLang = (e: any) => { if (e.detail) apply(e.detail) }
     window.addEventListener("lamsa-lang", onLang)
     return () => window.removeEventListener("lamsa-lang", onLang)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const switchLang = async (code: string) => {
     try { localStorage.setItem("cod_admin_lang", code) } catch {}
