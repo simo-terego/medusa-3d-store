@@ -2,8 +2,8 @@
  * BROXE men's section via COD Outfit (Simo, 2026-12-19): women's store
  * stays main, men's section added with these 5 products. Prices are the
  * customer recommended prices; cost/benefit live in admin metadata only.
- * Delivery is NOT included (unlike Stock Dyali): zone shipping applies,
- * free over 300 MAD. Publish only >=3 verified real Drive photos.
+ * Delivery included in price (benefit net of fees, Simo 2026-12-19):
+ * shipping 0 + free-shipping badge, like Stock Dyali. Publish only >=3 verified real Drive photos.
  * Idempotent.
  *
  *   npx medusa exec ./src/scripts/seed-broxe-men.ts
@@ -137,10 +137,10 @@ export default async function seedBroxeMen({ container }: ExecArgs) {
     cost_mad: String(p.cost_mad),
     benefit_mad: String(p.benefit_mad),
     commission_mad: String(p.benefit_mad),
-    delivery_included_in_price: "false",
-    free_shipping: "false",
-    shipping_included: "false",
-    commission_note: "Delivery NOT included: zone shipping, free over 300 MAD",
+    delivery_included_in_price: "true",
+    free_shipping: "true",
+    shipping_included: "true",
+    commission_note: "Delivery included in price: benefit is net of confirmation + delivery fees, shipping 0",
     ...(p.colors ? { colors: p.colors } : {}),
     source_url: "https://sell.codoutfit.ma/affiliate/broxe/offers/list",
     ...(p.drive_folder_id ? { drive_folder_id: p.drive_folder_id } : {}),

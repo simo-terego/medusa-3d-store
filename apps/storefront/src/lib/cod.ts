@@ -51,7 +51,8 @@ export const CONFIRMATION_STAGES = [
   "dispatched", "delivered", "returned", "cancelled",
 ] as const
 
-/** Stock Dyali delivery is included in product price: SD-only cart ships 0. */
+/** Affiliate delivery is included in product price (Stock Dyali + COD
+ * Outfit/BROXE/AZClassic/Samara): free-shipping-only cart ships 0. */
 export const isFreeShippingProduct = (product: any) =>
   product?.metadata?.free_shipping === "true" ||
   product?.metadata?.free_shipping === true ||
@@ -68,5 +69,7 @@ export const isStockDyaliItem = (item: any) => {
     String(metadata.supplier ?? "").includes("Stock Dyali")
   )
 }
-export const isStockDyaliOnlyCart = (items?: any[] | null) =>
+export const isFreeShippingOnlyCart = (items?: any[] | null) =>
   Boolean(items?.length) && items!.every(isStockDyaliItem)
+/** @deprecated alias: now covers all affiliate free-shipping products. */
+export const isStockDyaliOnlyCart = isFreeShippingOnlyCart

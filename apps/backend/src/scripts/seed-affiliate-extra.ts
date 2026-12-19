@@ -1,9 +1,9 @@
 /**
  * Extra affiliate products via COD Outfit (Simo, 2026-12-19): AZClassic
  * men's, Samara women's, COD Outfit women's dress. Customer prices;
- * cost/benefit in admin metadata only. Delivery NOT included (zone
- * shipping, free over 300 MAD) — free-shipping badge stays Stock Dyali
- * only. force_draft products (out of stock / photo mismatch) stay draft.
+ * cost/benefit in admin metadata only. Delivery included in price
+ * (benefit net of confirmation + delivery, Simo 2026-12-19):
+ * shipping 0 + free-shipping badge, like Stock Dyali. force_draft products (out of stock / photo mismatch) stay draft.
  * Idempotent.
  *
  *   npx medusa exec ./src/scripts/seed-affiliate-extra.ts
@@ -119,10 +119,10 @@ export default async function seedAffiliateExtra({ container }: ExecArgs) {
     cost_mad: String(p.cost_mad),
     benefit_mad: String(p.benefit_mad),
     commission_mad: String(p.benefit_mad),
-    delivery_included_in_price: "false",
-    free_shipping: "false",
-    shipping_included: "false",
-    commission_note: "Delivery NOT included: zone shipping, free over 300 MAD",
+    delivery_included_in_price: "true",
+    free_shipping: "true",
+    shipping_included: "true",
+    commission_note: "Delivery included in price: benefit is net of confirmation + delivery fees, shipping 0",
     ...(p.colors ? { colors: p.colors } : {}),
     ...(p.force_draft ? { draft_reason: p.photos.length ? "out of stock at supplier" : "Drive photos mismatch, awaiting correct photos" } : {}),
     source_url: "https://sell.codoutfit.ma",
