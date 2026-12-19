@@ -313,7 +313,7 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   background: radial-gradient(closest-side, rgba(204,255,0,.34), rgba(204,255,0,.10) 55%, transparent 72%);
   filter: blur(18px); transform: translateZ(-70px) translate(calc(var(--hpx) * -0.5), calc(var(--hpy) * -0.5));
   transition: transform .35s ease; }
-.cj-hero-ring { position: absolute; top: 4%; left: 50%; width: min(430px, 88%); aspect-ratio: 1;
+.cj-hero-ring { position: absolute; top: 4%; left: 50%; width: min(400px, 78%); aspect-ratio: 1;
   border-radius: 999px; border: 2px dashed rgba(204,255,0,.35); pointer-events: none;
   transform: translateX(-50%) translateZ(-45px); animation: cj-ring-spin 46s linear infinite; }
 @keyframes cj-ring-spin { to { transform: translateX(-50%) translateZ(-45px) rotate(360deg); } }
@@ -332,11 +332,11 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
 .cj-hero-chip { position: absolute; z-index: 3; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 800;
   background: rgba(18,18,22,.88); color: #ccff00; border: 1px solid rgba(204,255,0,.55);
   box-shadow: 0 12px 30px rgba(0,0,0,.5); backdrop-filter: blur(6px); animation: cj-float 4.5s ease-in-out infinite; }
-.cj-hero-chip-1 { top: 9%; inset-inline-start: 0; transform: translateZ(85px); }
-.cj-hero-chip-2 { top: 40%; inset-inline-end: -6px; transform: translateZ(95px); animation-delay: 1.1s; }
-.cj-hero-chip-3 { bottom: 17%; inset-inline-start: -4px; transform: translateZ(75px); animation-delay: 2s; }
+.cj-hero-chip-1 { top: 9%; inset-inline-start: 7%; transform: translateZ(85px); }
+.cj-hero-chip-2 { top: 40%; inset-inline-end: 5%; transform: translateZ(95px); animation-delay: 1.1s; }
+.cj-hero-chip-3 { bottom: 17%; inset-inline-start: 6%; transform: translateZ(75px); animation-delay: 2s; }
 @keyframes cj-float { 0%,100% { margin-top: 0; } 50% { margin-top: -10px; } }
-.cj-hero-tag { position: absolute; z-index: 4; bottom: 4%; inset-inline-end: 2%;
+.cj-hero-tag { position: absolute; z-index: 4; bottom: 4%; inset-inline-end: 6%;
   display: flex; flex-direction: column; gap: 1px; border-radius: 18px; padding: 10px 16px;
   background: rgba(18,18,22,.86); border: 1px solid rgba(204,255,0,.55);
   box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 30px rgba(204,255,0,.14); backdrop-filter: blur(8px);
