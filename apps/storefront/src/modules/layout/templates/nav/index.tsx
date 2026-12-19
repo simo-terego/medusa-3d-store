@@ -1,7 +1,6 @@
 import { Suspense } from "react"
 
 import { listLocales } from "@lib/data/locales"
-import { listCategories } from "@lib/data/categories"
 import { getLocale } from "@lib/data/locale-actions"
 import { listRegions } from "@lib/data/regions"
 import { StoreRegion } from "@medusajs/types"
@@ -12,18 +11,12 @@ import SideMenu from "@modules/layout/components/side-menu"
 import LanguageToggle from "@modules/layout/components/language-toggle"
 import { t } from "@lib/i18n"
 
-const WOMEN_CAT = /نسائ|بيجامات|ترنش|أونسومبل|فساتين|قمصان|femme|women|pyjama|trench|robe|ensemble|chemise|dress|shirt|coat/i
-
 export default async function Nav() {
-  const [regions, locales, currentLocale, categories] = await Promise.all([
+  const [regions, locales, currentLocale] = await Promise.all([
     listRegions().then((regions: StoreRegion[]) => regions),
     listLocales(),
     getLocale(),
-    listCategories().catch(() => []),
   ])
-  const topCategories = categories
-    .filter((c) => !c.parent_category_id && WOMEN_CAT.test(`${c.name} ${c.handle}`))
-    .slice(0, 4)
 
   const strings = t(currentLocale)
 
@@ -53,7 +46,7 @@ export default async function Nav() {
           <div className="flex items-center h-full">
             <LocalizedClientLink
               href="/"
-              className="txt-compact-xlarge-plus hover:text-ui-fg-base uppercase"
+              className="txt-compact-large-plus small:txt-compact-xlarge-plus hover:text-ui-fg-base uppercase whitespace-nowrap"
               data-testid="nav-store-link"
             >
               {strings.storeName}
@@ -64,22 +57,21 @@ export default async function Nav() {
             <LocalizedClientLink href="/store" className="hover:text-[#ccff00]">
               {strings.navAll}
             </LocalizedClientLink>
-            {topCategories.map((c) => (
-              <LocalizedClientLink
-                key={c.id}
-                href={`/categories/${c.handle}`}
-                className="hover:text-[#ccff00]"
-              >
-                {c.name}
-              </LocalizedClientLink>
-            ))}
+            <LocalizedClientLink href="/categories/women-clothing" className="hover:text-[#ccff00]">
+              {strings.navWomen}
+            </LocalizedClientLink>
+            <LocalizedClientLink href="/categories/men-clothing" className="hover:text-[#ccff00]">
+              {strings.navMen}
+            </LocalizedClientLink>
             <LocalizedClientLink href="/store" className="hover:text-[#ccff00]">
               {strings.navPromos}
             </LocalizedClientLink>
           </div>
 
-          <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-end">
-            <LanguageToggle currentLocale={currentLocale} />
+          <div className="flex items-center gap-x-3 small:gap-x-6 h-full flex-1 basis-0 justify-end">
+            <div className="hidden xsmall:block">
+              <LanguageToggle currentLocale={currentLocale} />
+            </div>
             <Search currentLocale={currentLocale} />
             <div className="hidden small:flex items-center gap-x-6 h-full">
               <LocalizedClientLink
