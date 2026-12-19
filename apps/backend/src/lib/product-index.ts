@@ -45,9 +45,38 @@ export async function getProductIndex(scope: any): Promise<IndexedProduct[]> {
     }
   } catch { /* prices optional */ }
 
+  // Arabic title keywords -> French/English synonyms so search works in
+  // every language even though titles are stored in Arabic.
+  const SYNONYMS: [RegExp, string][] = [
+    [/بيجام/, "pyjama pajama"],
+    [/ترنش|معطف|مونطو/, "trench manteau coat"],
+    [/قميص|قمصان|شوميز/, "chemise shirt"],
+    [/سروال|سراويل|بنطلون/, "pantalon trousers"],
+    [/شورت/, "short"],
+    [/سويت|هودي/, "sweat hoodie"],
+    [/جاكيت|جاكيطة|فيست/, "veste jacket"],
+    [/فستان|غوب|كسوة/, "robe dress"],
+    [/أونسومبل|اونسومبل|أنسمبل/, "ensemble set"],
+    [/سورفيت|سيرفيت/, "survetement tracksuit"],
+    [/بولو/, "polo"],
+    [/تيشيرت|تيشرت/, "tshirt tee"],
+    [/كارجو/, "cargo"],
+    [/جينز/, "jean jeans denim"],
+    [/تريكو|بولات|بولة/, "pull tricot knit"],
+    [/صدري|جيلي/, "gilet vest"],
+    [/تايغر/, "tigre tiger"],
+    [/نسائي|نسائية/, "femme women"],
+    [/رجالي|رجالية/, "homme men"],
+    [/شتوي|شتوية/, "hiver winter"],
+    [/صيفي|صيفية/, "ete summer"],
+    [/كشمير|كاشمير/, "cachemire cashmere"],
+    [/جلد/, "cuir leather"],
+    [/كتان/, "lin linen"],
+  ]
   const items: IndexedProduct[] = products.map((p: any) => {
     const m = p.metadata || {}
-    const names = [p.title, m.name_fr, m.name_en, m.title_fr, m.title_en, p.handle?.replace(/-/g, " ")]
+    const synonyms = SYNONYMS.filter(([re]) => re.test(p.title || "")).map(([, s]) => s).join(" ")
+    const names = [p.title, m.name_fr, m.name_en, m.title_fr, m.title_en, p.handle?.replace(/-/g, " "), synonyms]
       .filter(Boolean)
       .join(" ")
     const cats = (p.categories || []).map((c: any) => c.name).join(" ")

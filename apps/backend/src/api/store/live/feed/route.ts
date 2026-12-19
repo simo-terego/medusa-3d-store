@@ -33,7 +33,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
         at: new Date(o.created_at).getTime(),
       }))
       .filter((e: any) => e.product_title)
-    send("seed", { events: [...recentEvents(5), ...seed].slice(0, 8), viewers_now: liveStats().viewers_now })
+    send("seed", { events: [...recentEvents(5).filter((e) => e.type === "order"), ...seed].slice(0, 8), viewers_now: liveStats().viewers_now })
   } catch {
     send("seed", { events: recentEvents(8), viewers_now: liveStats().viewers_now })
   }
