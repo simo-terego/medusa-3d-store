@@ -10,6 +10,7 @@
  *   npx medusa exec ./src/scripts/seed-stockdyali-products.ts
  */
 import {
+  createCollectionsWorkflow,
   createInventoryLevelsWorkflow,
   createProductCategoriesWorkflow,
   createProductOptionsWorkflow,
@@ -27,6 +28,9 @@ import type { ExecArgs } from "@medusajs/framework/types"
 import { STOCKDYALI_PRODUCTS } from "./stockdyali-data"
 
 const FR_LOCALE = "fr-FR"
+const EN_LOCALE = "en-US"
+const COLLECTION_HANDLE = "stockdyali-women"
+const COLLECTION_TITLE = "ملابس نسائية — توصيل مجاني"
 const CATEGORY = "ملابس نسائية"
 const SIZE_OPTION = "مقاس نسائي ملابس"
 const MIN_PHOTOS_TO_PUBLISH = 3
@@ -69,6 +73,34 @@ export default async function seedStockDyaliProducts({ container }: ExecArgs) {
     }))
   }
   const categoryId = categories.find((c: any) => c.name === CATEGORY)!.id
+
+  // English as third storefront language.
+  try {
+    const storeService: any = container.resolve(Modules.STORE)
+    const stores = await storeService.listStores()
+    const locales = stores[0]?.supported_locales ?? []
+    if (stores[0] && !locales.some((l: any) => l.locale_code === EN_LOCALE)) {
+      await storeService.updateStores(stores[0].id, {
+        supported_locales: [
+          ...locales.map((l: any) => ({ locale_code: l.locale_code })),
+          { locale_code: EN_LOCALE },
+        ],
+      })
+    }
+  } catch (e) { logger.warn(`en locale: ${e}`) }
+
+  let { data: collections } = await query.graph({
+    entity: "product_collection", fields: ["id", "handle", "title"],
+  })
+  if (!collections.some((c: any) => c.handle === COLLECTION_HANDLE)) {
+    await createCollectionsWorkflow(container).run({
+      input: { collections: [{ title: COLLECTION_TITLE, handle: COLLECTION_HANDLE }] },
+    })
+    ;({ data: collections } = await query.graph({
+      entity: "product_collection", fields: ["id", "handle", "title"],
+    }))
+  }
+  const collectionId = collections.find((c: any) => c.handle === COLLECTION_HANDLE)!.id
 
   let { data: options } = await query.graph({
     entity: "product_option",
@@ -132,6 +164,7 @@ export default async function seedStockDyaliProducts({ container }: ExecArgs) {
           thumbnail: thumbnailFor(p),
           images: p.photos.map((url) => ({ url })),
           category_ids: [categoryId],
+          collection_id: collectionId,
           weight: 500,
           status: statusFor(p),
           shipping_profile_id: shippingProfiles[0].id,
@@ -152,7 +185,7 @@ export default async function seedStockDyaliProducts({ container }: ExecArgs) {
 
   const { data: all } = await query.graph({
     entity: "product",
-    fields: ["id", "handle", "status", "thumbnail", "images.url", "metadata"],
+    fields: ["id", "handle", "status", "thumbnail", "images.url", "metadata", "collection_id"],
   })
   const toSync = STOCKDYALI_PRODUCTS.map((def) => {
     const product = all.find((p: any) => p.handle === def.handle)
@@ -166,6 +199,7 @@ export default async function seedStockDyaliProducts({ container }: ExecArgs) {
       product.status === wanted &&
       product.thumbnail === thumbnailFor(def) &&
       (product.images?.length ?? 0) === def.photos.length &&
+      product.collection_id === collectionId &&
       !metaChanged
     ) {
       return null
@@ -177,6 +211,8 @@ export default async function seedStockDyaliProducts({ container }: ExecArgs) {
       thumbnail: thumbnailFor(def),
       images: def.photos.map((url) => ({ url })),
       status: wanted,
+      collection_id: collectionId,
+      category_ids: [categoryId],
       metadata: { ...(product.metadata ?? {}), ...meta },
     }
   }).filter(Boolean)
@@ -209,34 +245,24 @@ export default async function seedStockDyaliProducts({ container }: ExecArgs) {
     }
   }
 
-  // French fallback titles until real FR names are collected.
-  for (const def of STOCKDYALI_PRODUCTS) {
+  // Real FR/EN names: ar page all Arabic, fr all French, en all English.
+  const upsert = async (reference: string, id: string, locale: string, translations: any) => {
+    const rows = await translationService.listTranslations({
+      reference, reference_id: id, locale_code: locale,
+    })
+    if (rows.length) await translationService.updateTranslations({ id: rows[0].id, translations })
+    else await translationService.createTranslations({ reference, reference_id: id, locale_code: locale, translations })
+  }
+  for (const def of STOCKDYALI_PRODUCTS as any[]) {
     const product = all.find((p: any) => p.handle === def.handle)
     if (!product) continue
-    const translations = {
-      title: `${def.name_ar} — mode femme`,
-      description:
-        "Mode femme, paiement à la livraison partout au Maroc.",
-    }
-    const rows = await translationService.listTranslations({
-      reference: "product",
-      reference_id: product.id,
-      locale_code: FR_LOCALE,
-    })
-    if (rows.length) {
-      await translationService.updateTranslations({
-        id: rows[0].id,
-        translations,
-      })
-    } else {
-      await translationService.createTranslations({
-        reference: "product",
-        reference_id: product.id,
-        locale_code: FR_LOCALE,
-        translations,
-      })
-    }
+    await upsert("product", product.id, FR_LOCALE, { title: def.name_fr, description: def.description_fr })
+    await upsert("product", product.id, EN_LOCALE, { title: def.name_en, description: def.description_en })
   }
+  await upsert("product_collection", collectionId, FR_LOCALE, { title: "Mode femme — livraison gratuite" })
+  await upsert("product_collection", collectionId, EN_LOCALE, { title: "Women's fashion — free shipping" })
+  await upsert("product_category", categoryId, FR_LOCALE, { name: "Mode femme" })
+  await upsert("product_category", categoryId, EN_LOCALE, { name: "Women's clothing" })
 
   const published = STOCKDYALI_PRODUCTS.filter(
     (p) => statusFor(p) === ProductStatus.PUBLISHED

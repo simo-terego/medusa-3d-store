@@ -33,7 +33,11 @@
       ],
       "drive_folder_id": "10hY8OpqWb2XitY26i5zJrAsoUwj2HgYT",
       "drive_video_id": "12mWU59PWiGee1OOHgxvoKDGORwuO8Z-L",
-      "video_public": true
+      "video_public": true,
+      "name_fr": "Pyjama Tigre",
+      "name_en": "Tiger Pyjama",
+      "description_fr": "Pyjama Tigre — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Tiger Pyjama — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "فيلارو جاكيت",
@@ -67,7 +71,11 @@
       ],
       "drive_folder_id": "1-eUI_HfCLOMV9wS-GDa5jaByLZRbNGhd",
       "drive_video_id": "1MyxCKvRI_4hKTKZQ6wD-NfK8oGm70WLX",
-      "video_public": true
+      "video_public": true,
+      "name_fr": "Veste Velaro",
+      "name_en": "Velaro Jacket",
+      "description_fr": "Veste Velaro — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Velaro Jacket — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "ترانش سكاي",
@@ -101,7 +109,11 @@
       ],
       "drive_folder_id": "15IVpDt7wZJ-PmqMkK_M4D2-x6pzmVuRy",
       "drive_video_id": "18wlTEQIeiIEMPN6VM345g30AaLven1Ql",
-      "video_public": true
+      "video_public": true,
+      "name_fr": "Trench Sky",
+      "name_en": "Sky Trench Coat",
+      "description_fr": "Trench Sky — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Sky Trench Coat — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "مونطو ألكسندرا",
@@ -138,7 +150,11 @@
       ],
       "drive_folder_id": "1-DnVfftkD1xNXXPGy5nlw9Cj-CyqLQj-",
       "drive_video_id": "1cjMKddlU0RhvgYKTLzl5SffPkq2q5deo",
-      "video_public": true
+      "video_public": true,
+      "name_fr": "Manteau Alessandra",
+      "name_en": "Alessandra Coat",
+      "description_fr": "Manteau Alessandra — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Alessandra Coat — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "ترنش فيرا",
@@ -174,7 +190,11 @@
       ],
       "drive_folder_id": "13Shj0Dt7v0pRLgBwRsHbeIVYR5biRB-A",
       "drive_video_id": "1hvUWB9Xk7D77ptyluwX0hpBWrZ2WNC4V",
-      "video_public": true
+      "video_public": true,
+      "name_fr": "Trench Vera",
+      "name_en": "Vera Trench Coat",
+      "description_fr": "Trench Vera — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Vera Trench Coat — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "ترنش أليسيا",
@@ -210,7 +230,11 @@
       ],
       "drive_folder_id": "1sXMpo28G2s6iHkZtBTsaOpYd7eB_IU1J",
       "drive_video_id": "1vNVod4BMnKhg-Fu2h1h86P6u1DuqKpb9",
-      "video_public": true
+      "video_public": true,
+      "name_fr": "Trench Alessia",
+      "name_en": "Alessia Trench Coat",
+      "description_fr": "Trench Alessia — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Alessia Trench Coat — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "أونسومبل رياضي",
@@ -244,7 +268,11 @@
       ],
       "drive_folder_id": "1qqHzk4Kq1cY4chDF5Fe9VwJvniv4ZFNB",
       "drive_video_id": "1vgERm5OEGhg-UBy5HU5ioNw4cEp8w1A7",
-      "video_public": true
+      "video_public": true,
+      "name_fr": "Ensemble Sport",
+      "name_en": "Sport Set",
+      "description_fr": "Ensemble Sport — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Sport Set — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "أونسومبل كوين",
@@ -284,7 +312,11 @@
       ],
       "drive_folder_id": "1QUkkkA0hdlZ_u2KPuqID6sVGWBjpqqXO",
       "drive_video_id": "1WKiA3rIZcKEsYW44RigMFCsOQ7prJWDl",
-      "video_public": true
+      "video_public": true,
+      "name_fr": "Ensemble Queen",
+      "name_en": "Queen Set",
+      "description_fr": "Ensemble Queen — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Queen Set — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "غوب إفورا صولد",
@@ -317,7 +349,11 @@
       "drive_folder_id": "1MK4DDMrL-WFKWp_J3t9N79nxCJ167P1I",
       "drive_video_id": null,
       "video_public": false,
-      "stockdyali_photo_count": 7
+      "stockdyali_photo_count": 7,
+      "name_fr": "Robe Evora — Solde",
+      "name_en": "Evora Dress — Sale",
+      "description_fr": "Robe Evora — Solde — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Evora Dress — Sale — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "ترنش إليز",
@@ -354,7 +390,11 @@
       "drive_folder_id": "17jRrK9qICfyUgaR6R97RNTW_qqSan76_",
       "drive_video_id": "1cn7vEw-3JHuyNOk1_BTIQrp9B3vk82AB",
       "video_public": true,
-      "stockdyali_photo_count": 7
+      "stockdyali_photo_count": 7,
+      "name_fr": "Trench Élise",
+      "name_en": "Elise Trench Coat",
+      "description_fr": "Trench Élise — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Elise Trench Coat — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "هودي أوڨر سايز",
@@ -394,7 +434,11 @@
       "drive_folder_id": "1Csratz2Qfw5kudspKjEW5TWa0e8mo1uR",
       "drive_video_id": "15fR2JvH8Yb6yA1p_0C1p7Fy3t7z0pBvL",
       "video_public": true,
-      "stockdyali_photo_count": 8
+      "stockdyali_photo_count": 8,
+      "name_fr": "Hoodie Oversize",
+      "name_en": "Oversize Hoodie",
+      "description_fr": "Hoodie Oversize — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Oversize Hoodie — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "شوميز ميلانو",
@@ -431,7 +475,11 @@
       "drive_folder_id": "1fGMpos2UE4x8eFft8X8nCblJ0U2q5iVr",
       "drive_video_id": "1PYwXzjP4xkpzrDnfKish6Q2grh9i6ONF",
       "video_public": true,
-      "stockdyali_photo_count": 6
+      "stockdyali_photo_count": 6,
+      "name_fr": "Chemise Milano",
+      "name_en": "Milano Shirt",
+      "description_fr": "Chemise Milano — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Milano Shirt — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "شوميز رويال",
@@ -468,7 +516,11 @@
       "drive_folder_id": "1ATT70NOUABzeOcaFbBX5tNAVahI_pkjR",
       "drive_video_id": "1z5b2CHjiomD6bdxHHR1L-tiVqGsvgypF",
       "video_public": true,
-      "stockdyali_photo_count": 6
+      "stockdyali_photo_count": 6,
+      "name_fr": "Chemise Royale",
+      "name_en": "Royal Shirt",
+      "description_fr": "Chemise Royale — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Royal Shirt — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "سورفيت إكلت",
@@ -506,7 +558,11 @@
       "drive_folder_id": "1rMR6BoTYbqsGWRhh6m0g5ZEg3uK2e2pi",
       "drive_video_id": "1ydqSKSEEEmUCJRpL6LoJha5Y159v_gd7",
       "video_public": true,
-      "stockdyali_photo_count": 7
+      "stockdyali_photo_count": 7,
+      "name_fr": "Survêtement Eclat",
+      "name_en": "Eclat Tracksuit",
+      "description_fr": "Survêtement Eclat — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Eclat Tracksuit — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "سورفيت نوريا",
@@ -542,7 +598,11 @@
       "drive_folder_id": "1zNJmz4ZKFoTrDPjXpyNiY2jeYnMvwgTB",
       "drive_video_id": "1ZhhJ5dMKzWqIHCxChiJKSFSux6hByB2W",
       "video_public": true,
-      "stockdyali_photo_count": 5
+      "stockdyali_photo_count": 5,
+      "name_fr": "Survêtement Nouria",
+      "name_en": "Nouria Tracksuit",
+      "description_fr": "Survêtement Nouria — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Nouria Tracksuit — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "سورفيت سوبليم",
@@ -579,7 +639,11 @@
       "drive_folder_id": "1L-pQHrARa5GcdjSoZswZ0PlBYZza7G4e",
       "drive_video_id": "1_c2EDf_PU_P-9ojuomKSQ9vm4_LPH3bN",
       "video_public": true,
-      "stockdyali_photo_count": 7
+      "stockdyali_photo_count": 7,
+      "name_fr": "Survêtement Sublime",
+      "name_en": "Sublime Tracksuit",
+      "description_fr": "Survêtement Sublime — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Sublime Tracksuit — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "أونسومبل أميرة صولد",
@@ -624,7 +688,11 @@
       "drive_folder_id": "1jw2O3VsKNqZFvcvKETjrsctTqu1kCy3H",
       "drive_video_id": "1qGx9HXenHjwNgV93ap6N_43fF8qBG5WA",
       "video_public": true,
-      "stockdyali_photo_count": 1
+      "stockdyali_photo_count": 1,
+      "name_fr": "Ensemble Amira — Solde",
+      "name_en": "Amira Set — Sale",
+      "description_fr": "Ensemble Amira — Solde — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Amira Set — Sale — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "أونسومبل بلو إليت",
@@ -655,7 +723,11 @@
       "drive_folder_id": "1TteY4h7rVE_muP61hyUwEurdDnnKEuHP",
       "drive_video_id": "1BN6zRBg5owRF5tOYgq9OqjoiL33WmCBW",
       "video_public": true,
-      "stockdyali_photo_count": 2
+      "stockdyali_photo_count": 2,
+      "name_fr": "Ensemble Bleu Élite",
+      "name_en": "Blue Elite Set",
+      "description_fr": "Ensemble Bleu Élite — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Blue Elite Set — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "سورڨيت إلورا",
@@ -693,7 +765,11 @@
       "drive_folder_id": "1CXF2NVq0frJGou9u4sExUUOKNAH_GW_E",
       "drive_video_id": "1MoANHyNUsa4PEVITadQw9yUDd-Qi0di6",
       "video_public": true,
-      "stockdyali_photo_count": 7
+      "stockdyali_photo_count": 7,
+      "name_fr": "Survêtement Elora",
+      "name_en": "Elora Tracksuit",
+      "description_fr": "Survêtement Elora — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Elora Tracksuit — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "أونسومبل نوبل",
@@ -726,7 +802,11 @@
       "drive_folder_id": "1Q-Q33FEAztDTfYj5RF-8dHebIMgTbwEF",
       "drive_video_id": "1TQJcHHKrbIdZM1_zpAPLHGiglUOQckwX",
       "video_public": true,
-      "stockdyali_photo_count": 2
+      "stockdyali_photo_count": 2,
+      "name_fr": "Ensemble Noble",
+      "name_en": "Noble Set",
+      "description_fr": "Ensemble Noble — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Noble Set — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "أونسومبل أميرة",
@@ -765,7 +845,11 @@
       "drive_folder_id": "1jw2O3VsKNqZFvcvKETjrsctTqu1kCy3H",
       "drive_video_id": "1qGx9HXenHjwNgV93ap6N_43fF8qBG5WA",
       "video_public": true,
-      "stockdyali_photo_count": 8
+      "stockdyali_photo_count": 8,
+      "name_fr": "Ensemble Amira",
+      "name_en": "Amira Set",
+      "description_fr": "Ensemble Amira — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Amira Set — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "مجموعة قمصان نسائية أنوتة",
@@ -800,7 +884,11 @@
       "drive_folder_id": "1LjRi0zzWD089EnUQ6LprasCMm28UOT7R",
       "drive_video_id": "1RLtu-ibjBkJgPzzal5pF2KsmQfpxQ5b0",
       "video_public": true,
-      "stockdyali_photo_count": 1
+      "stockdyali_photo_count": 1,
+      "name_fr": "Lot de chemises Anouta",
+      "name_en": "Anouta Shirt Set",
+      "description_fr": "Lot de chemises Anouta — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Anouta Shirt Set — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "أونسومبل جود",
@@ -836,7 +924,11 @@
       "drive_folder_id": "1Ic2bcjks2Y-jXceAQxxENhCkrw8jnV9m",
       "drive_video_id": "1pGoOrJuqXcOP_LsNOhKpavXkVpcvL7wu",
       "video_public": true,
-      "stockdyali_photo_count": 5
+      "stockdyali_photo_count": 5,
+      "name_fr": "Ensemble Joud",
+      "name_en": "Joud Set",
+      "description_fr": "Ensemble Joud — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Joud Set — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "أوسومبل دنيم",
@@ -872,7 +964,11 @@
       "drive_folder_id": "1mn58O9jfZF0R2DfUPMANAC70ltBhtpOs",
       "drive_video_id": "17ym_wJfiObWQWXIWGPvUusoJFZrLrPkt",
       "video_public": true,
-      "stockdyali_photo_count": 8
+      "stockdyali_photo_count": 8,
+      "name_fr": "Ensemble Denim",
+      "name_en": "Denim Set",
+      "description_fr": "Ensemble Denim — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Denim Set — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "غوب إڨورا",
@@ -911,7 +1007,11 @@
       "drive_folder_id": "1MK4DDMrL-WFKWp_J3t9N79nxCJ167P1I",
       "drive_video_id": null,
       "video_public": false,
-      "stockdyali_photo_count": 8
+      "stockdyali_photo_count": 8,
+      "name_fr": "Robe Evora",
+      "name_en": "Evora Dress",
+      "description_fr": "Robe Evora — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Evora Dress — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "غوب يارا",
@@ -949,7 +1049,11 @@
       "drive_folder_id": "1MNg0PfjwEsAouiezEMrg6psWF_D6zVdW",
       "drive_video_id": "1agD012N8CZY8Lr0wzwkZ3n72TgLp1ZYm",
       "video_public": true,
-      "stockdyali_photo_count": 7
+      "stockdyali_photo_count": 7,
+      "name_fr": "Robe Yara",
+      "name_en": "Yara Dress",
+      "description_fr": "Robe Yara — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Yara Dress — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "شوميز نوڤا روز",
@@ -985,7 +1089,11 @@
       "drive_folder_id": "1YukavI1MiYZnTSxxdbqvznwQMn0FG5mR",
       "drive_video_id": "1gsfyC79ikGXNg7nHKTQhA7cXzP8CECPG",
       "video_public": true,
-      "stockdyali_photo_count": 15
+      "stockdyali_photo_count": 15,
+      "name_fr": "Chemise Nova Rose",
+      "name_en": "Nova Rose Shirt",
+      "description_fr": "Chemise Nova Rose — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Nova Rose Shirt — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "أونسومبل كولومبيا",
@@ -1020,7 +1128,11 @@
       "drive_folder_id": "19Itzjxr-6j5-TMRlUNG6w3PafllwfEvL",
       "drive_video_id": "1xV_fIa5cjB-XNBXoZKuQoSJpSjqhX8oj",
       "video_public": true,
-      "stockdyali_photo_count": 11
+      "stockdyali_photo_count": 11,
+      "name_fr": "Ensemble Colombia",
+      "name_en": "Colombia Set",
+      "description_fr": "Ensemble Colombia — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Colombia Set — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "أونسومبل كلاسي",
@@ -1056,7 +1168,11 @@
       "drive_folder_id": "1B-6oVrz2rn7_7tgsxrUeG4edlFPEALsD",
       "drive_video_id": "1VojSpF2UrXc4AgZ3jtPZLb4lrIOjsC4l",
       "video_public": true,
-      "stockdyali_photo_count": 13
+      "stockdyali_photo_count": 13,
+      "name_fr": "Ensemble Classy",
+      "name_en": "Classy Set",
+      "description_fr": "Ensemble Classy — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Classy Set — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "أونسومبل أنفينيتي",
@@ -1092,7 +1208,11 @@
       "drive_folder_id": "1-0lKOitutLTKAdkS-f4SnLRzldFlKaB_",
       "drive_video_id": "1ihL9z_EmxMI2KwoGtOmJ58WAyEmr4grM",
       "video_public": true,
-      "stockdyali_photo_count": 13
+      "stockdyali_photo_count": 13,
+      "name_fr": "Ensemble Infinity",
+      "name_en": "Infinity Set",
+      "description_fr": "Ensemble Infinity — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Infinity Set — women's fashion, delivery included in the price, cash on delivery across Morocco."
     },
     {
       "name_ar": "غوب ديڨين",
@@ -1123,7 +1243,11 @@
       "drive_folder_id": null,
       "drive_video_id": null,
       "video_public": false,
-      "stockdyali_photo_count": 19
+      "stockdyali_photo_count": 19,
+      "name_fr": "Robe Divine",
+      "name_en": "Divine Dress",
+      "description_fr": "Robe Divine — mode femme, livraison incluse dans le prix, paiement à la livraison partout au Maroc.",
+      "description_en": "Divine Dress — women's fashion, delivery included in the price, cash on delivery across Morocco."
     }
   ]
 }
