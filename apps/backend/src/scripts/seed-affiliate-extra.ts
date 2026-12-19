@@ -14,6 +14,7 @@ import {
   createProductOptionsWorkflow,
   createProductsWorkflow,
   updateProductCategoriesWorkflow,
+  updateProductOptionsWorkflow,
   updateProductsWorkflow,
 } from "@medusajs/medusa/core-flows"
 import {
@@ -95,6 +96,17 @@ export default async function seedAffiliateExtra({ container }: ExecArgs) {
     fields: ["id", "title", "values.value"],
     filters: { is_exclusive: false },
   }))
+  // Ensure every size value exists (e.g. 5XL added later).
+  const ALL_SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"]
+  for (const cat of Object.values(CATEGORIES)) {
+    const opt = options.find((o: any) => o.title === cat.sizeOption)
+    const have = new Set((opt?.values ?? []).map((v: any) => v.value))
+    if (opt && ALL_SIZES.some((size) => !have.has(size))) {
+      await updateProductOptionsWorkflow(container).run({
+        input: { selector: { id: opt.id }, update: { values: ALL_SIZES } } as any,
+      })
+    }
+  }
   const sizeOptionIdFor = (gender: string) =>
     options.find(
       (o: any) => o.title === CATEGORIES[gender as keyof typeof CATEGORIES].sizeOption
