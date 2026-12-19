@@ -1,5 +1,6 @@
 import { defineWidgetConfig } from "@medusajs/admin-sdk"
 import { useTranslation } from "react-i18next"
+import { useEffect } from "react"
 
 const LANGS = [
   { code: "ar", label: "العربية" },
@@ -11,11 +12,24 @@ const LanguageSwitcher = () => {
   const { i18n } = useTranslation()
   const current = (i18n.language || "ar").slice(0, 2)
 
-  const switchLang = async (code: string) => {
-    try {
-      localStorage.setItem("cod_admin_lang", code)
-    } catch {}
+  const apply = async (code: string) => {
     await i18n.changeLanguage(code)
+    try { document.documentElement.dir = code === "ar" ? "rtl" : "ltr"; document.documentElement.lang = code } catch {}
+  }
+  // Whole panel follows the saved language, not only the COD page.
+  useEffect(() => {
+    let saved = "ar"
+    try { saved = localStorage.getItem("cod_admin_lang") || "ar" } catch {}
+    if (["ar","fr","en"].includes(saved) && (i18n.language || "").slice(0,2) !== saved) apply(saved)
+    else { try { document.documentElement.dir = saved === "ar" ? "rtl" : "ltr" } catch {} }
+    const onLang = (e: any) => { if (e.detail) apply(e.detail) }
+    window.addEventListener("lamsa-lang", onLang)
+    return () => window.removeEventListener("lamsa-lang", onLang)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const switchLang = async (code: string) => {
+    try { localStorage.setItem("cod_admin_lang", code) } catch {}
+    await apply(code)
   }
 
   return (

@@ -105,10 +105,11 @@ const LivePanel = ({ lang }: { lang: Lang }) => {
   )
 }
 
-const CodPage = () => {
+const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
+  const show = (...xs: string[]) => xs.includes(section)
   const [lang, setLang] = useState<Lang>(() => (typeof localStorage !== "undefined" && (localStorage.getItem("cod_admin_lang") as Lang)) || "ar")
   const t = T[lang]; const dir = lang === "ar" ? "rtl" : "ltr"
-  const switchLang = (l: Lang) => { setLang(l); try { localStorage.setItem("cod_admin_lang", l) } catch {} }
+  const switchLang = (l: Lang) => { setLang(l); try { localStorage.setItem("cod_admin_lang", l); document.documentElement.dir = l === "ar" ? "rtl" : "ltr" } catch {}; window.dispatchEvent(new CustomEvent("lamsa-lang", { detail: l })) }
   const [data, setData] = useState<any>(null); const [err, setErr] = useState("")
   const [q, setQ] = useState(""); const [stageFilter, setStageFilter] = useState("all"); const [busy, setBusy] = useState("")
   const [checked, setChecked] = useState<Record<string,boolean>>({}); const [bulkStage, setBulkStage] = useState("confirmed")
@@ -180,8 +181,14 @@ const CodPage = () => {
         </div>
       </Container>
 
-      <LivePanel lang={lang} />
+      <Container><div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
+        {[["cod","📊 لوحة القيادة"],["cod-orders","🧾 طلبات COD"],["cod-profits","💰 الأرباح"],["cod-alerts","🔔 التنبيهات"],["cod-sync","🔄 المزامنة"],["cod-analytics","📈 التحليلات"],["cod-customers","👥 الزبناء والإرجاع"],["cod-products","📦 المنتجات والستوك"],["store-settings","🎨 إعدادات الواجهة"],["pixels","🎯 البيكسلات"]].map(([href,label])=>(
+          <a key={href} href={`/app/${href}`} style={{ border:"1px solid rgba(128,128,128,.4)", borderRadius:999, padding:"7px 14px", fontWeight:700, background: section===href||(section==="dashboard"&&href==="cod")?"#ccff00":"transparent", color: section===href||(section==="dashboard"&&href==="cod")?"#111":"inherit", textDecoration:"none" }}>{label}</a>
+        ))}</div></Container>
 
+      {show("dashboard","analytics") && <LivePanel lang={lang} />}
+
+      {show("dashboard","alerts") && (<>
       <Container>
         <Heading level="h2">{t.alertsTitle} ({data.alerts?.length || 0})</Heading>
         <div style={{ display:"grid", gap:8, marginTop:12 }}>
@@ -199,6 +206,9 @@ const CodPage = () => {
         </div>
       </Container>
 
+      </>)}
+
+      {show("dashboard","profits") && (<>
       {!!data.affiliate && (
       <Container>
         <Heading level="h2">{t.affTitle}</Heading>
@@ -228,6 +238,9 @@ const CodPage = () => {
         </div>
       </Container>)}
 
+      </>)}
+
+      {show("orders","alerts") && (<>
       <Container>
         <Heading level="h2">{t.remindersTitle} ({data.reminders?.length || 0})</Heading>
         <div style={{ display:"grid", gap:8, marginTop:12 }}>
@@ -247,6 +260,9 @@ const CodPage = () => {
 
 
 
+      </>)}
+
+      {show("sync") && (<>
       <Container>
         <Heading level="h2">{t.syncTitle} ({(data.sync_queue||[]).filter((x:any)=>!x.sync_sent_at).length})</Heading>
         <Text size="small">{t.syncNote}</Text>
@@ -275,6 +291,9 @@ const CodPage = () => {
         </div>
       </Container>
 
+      </>)}
+
+      {show("analytics") && (<>
       <Container>
         <Heading level="h2">{t.analytics}</Heading>
         <div style={{ display:"flex", gap:6, alignItems:"flex-end", height:120, marginTop:14, direction:"ltr" }}>
@@ -296,6 +315,9 @@ const CodPage = () => {
         </div>
       </Container>
 
+      </>)}
+
+      {show("orders") && (<>
       <Container>
         <div style={{ display:"flex", justifyContent:"space-between", gap:12, flexWrap:"wrap", alignItems:"center" }}>
           <Heading level="h2">{t.orders} ({orders.length})</Heading>
@@ -351,6 +373,9 @@ const CodPage = () => {
         </div>
       </Container>
 
+      </>)}
+
+      {show("customers","products","alerts","settings") && (<>
       <div style={grid(340)}>
         <Container>
           <Heading level="h2">{t.customers} ({(data.customers||[]).length})</Heading>
@@ -424,9 +449,11 @@ const CodPage = () => {
           </Container>
         </div>
       </div>
+      </>)}
+
       {!!err && <Container><Text>{err}</Text></Container>}
     </div>
   )
 }
-export const config = defineRouteConfig({ label: "COD — الطلبات والفلوس" })
+export const config = defineRouteConfig({ label: "📊 لوحة قيادة COD" })
 export default CodPage
