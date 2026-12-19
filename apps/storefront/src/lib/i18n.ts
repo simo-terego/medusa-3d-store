@@ -396,12 +396,18 @@ export const t = (locale?: string | null): Strings =>
 
 export const optionTitle = (title: string, locale?: string) => {
   const map: Record<string, Record<string,string>> = {
-    "المقاس": { fr: "la taille", en: "size" }, "مقاس نسائي": { fr: "la pointure", en: "size" },
+    "المقاس": { fr: "la taille", en: "size" }, "مقاس نسائي": { fr: "la pointure", en: "size" }, "مقاس نسائي ملابس": { fr: "la taille", en: "size" }, "مقاس رجالي ملابس": { fr: "la taille", en: "size" }, "لون نسائي": { fr: "la couleur", en: "color" },
     "مقاس الجينز": { fr: "la taille", en: "size" }, "مقاس القمصان": { fr: "la taille", en: "size" },
     "اللون": { fr: "la couleur", en: "color" }, "لون الجلد": { fr: "la couleur du cuir", en: "leather color" },
     "لون الملابس": { fr: "la couleur", en: "color" }, "لون الساعة": { fr: "la couleur", en: "color" },
     "النوع": { fr: "le type", en: "type" }, "الاختيار": { fr: "l'option", en: "option" },
   }
   const lang = (locale || "ar").slice(0,2)
-  return map[title]?.[lang] ?? title
+  if (map[title]?.[lang]) return map[title][lang]
+  if (lang === "ar") return title
+  // Keyword fallback so no Arabic option title leaks into fr/en
+  if (/مقاس|حجم/.test(title)) return lang === "fr" ? "la taille" : "size"
+  if (/لون/.test(title)) return lang === "fr" ? "la couleur" : "color"
+  if (/نوع/.test(title)) return lang === "fr" ? "le type" : "type"
+  return lang === "fr" ? "l'option" : "option"
 }

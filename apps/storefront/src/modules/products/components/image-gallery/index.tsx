@@ -5,6 +5,7 @@ import Image from "next/image"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import { t } from "@lib/i18n"
+import { driveImageUrl } from "@lib/util/drive-image"
 import DriveVideoFacade from "@modules/products/components/drive-video-facade"
 import ModelViewer3D from "@modules/products/components/model-viewer-3d"
 
@@ -101,10 +102,7 @@ const ImageGallery = ({
       {/* Main stage */}
       <div
         className={
-          "relative order-1 small:order-2 min-w-0 flex-1 aspect-square small:max-h-[640px] overflow-hidden rounded-2xl border border-[#30303a] select-none " +
-          (current.kind === "image" || current.kind === "model3d"
-            ? "bg-white"
-            : "bg-[#1a1a20]")
+          "relative order-1 small:order-2 min-w-0 flex-1 aspect-[4/5] small:max-h-[560px] overflow-hidden rounded-2xl border border-[#30303a] select-none bg-[#1a1a20]"
         }
         data-testid="product-gallery"
         tabIndex={0}
@@ -136,12 +134,12 @@ const ImageGallery = ({
         {current.kind === "image" && (
           <Image
             key={current.id}
-            src={current.url}
+            src={driveImageUrl(current.url, 900)!}
             alt={title || `Product image ${safeIndex + 1}`}
             fill
             priority={safeIndex === 0}
             sizes="(max-width: 768px) 100vw, 700px"
-            className="object-contain transition-transform duration-200"
+            className="object-cover object-top transition-transform duration-200"
             style={{
               transform: zoom ? "scale(1.7)" : "scale(1)",
               transformOrigin: origin,
@@ -163,11 +161,11 @@ const ImageGallery = ({
                 the viewer only takes over after an explicit click. */}
             {firstImageUrl && (
               <Image
-                src={firstImageUrl}
+                src={driveImageUrl(firstImageUrl, 900)!}
                 alt={title}
                 fill
                 sizes="(max-width: 768px) 100vw, 700px"
-                className="object-contain"
+                className="object-cover object-top"
               />
             )}
             <ModelViewer3D
@@ -233,7 +231,7 @@ const ImageGallery = ({
             >
               {slide.kind === "image" && (
                 <Image
-                  src={slide.url}
+                  src={driveImageUrl(slide.url, 160)!}
                   alt=""
                   fill
                   loading="lazy"
@@ -245,9 +243,7 @@ const ImageGallery = ({
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={`https://drive.google.com/thumbnail?id=${encodeURIComponent(
-                      slide.fileId
-                    )}&sz=w200`}
+                    src={`https://lh3.googleusercontent.com/d/${encodeURIComponent(slide.fileId)}=w200`}
                     alt=""
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover"
@@ -263,7 +259,7 @@ const ImageGallery = ({
                 <>
                   {firstImageUrl && (
                     <Image
-                      src={firstImageUrl}
+                      src={driveImageUrl(firstImageUrl, 160)!}
                       alt=""
                       fill
                       loading="lazy"

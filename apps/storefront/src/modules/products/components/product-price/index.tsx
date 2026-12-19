@@ -2,17 +2,20 @@ import { clx } from "@modules/common/components/ui"
 
 import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
+import { getLocale } from "@lib/data/locale-actions"
 
-export default function ProductPrice({
+export default async function ProductPrice({
   product,
   variant,
 }: {
   product: HttpTypes.StoreProduct
   variant?: HttpTypes.StoreProductVariant
 }) {
+  const locale = await getLocale()
   const { cheapestPrice, variantPrice } = getProductPrice({
     product,
     variantId: variant?.id,
+    locale,
   })
 
   const selectedPrice = variant ? variantPrice : cheapestPrice
@@ -28,7 +31,7 @@ export default function ProductPrice({
           "text-ui-fg-interactive": selectedPrice.price_type === "sale",
         })}
       >
-        {!variant && "From "}
+        {!variant && (locale?.startsWith("fr") ? "À partir de " : locale?.startsWith("en") ? "From " : "ابتداءً من ")}
         <span
           data-testid="product-price"
           data-value={selectedPrice.calculated_price_number}

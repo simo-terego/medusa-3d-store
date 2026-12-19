@@ -49,6 +49,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
   const price = getProductPrice({
     product: product,
     variantId: variant?.id,
+    locale: currentLocale,
   })
 
   const selectedPrice = useMemo(() => {

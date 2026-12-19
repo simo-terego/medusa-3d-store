@@ -19,10 +19,8 @@ export default async function ProductPreview({
   isFeatured?: boolean
   region: HttpTypes.StoreRegion
 }) {
-  const { cheapestPrice } = getProductPrice({
-    product,
-  })
   const locale = await getLocale()
+  const { cheapestPrice } = getProductPrice({ product, locale })
   // Default variant on cards: first in-stock size/colour.
   const defaultVariant =
     product.variants?.find(isVariantInStock) ?? product.variants?.[0]

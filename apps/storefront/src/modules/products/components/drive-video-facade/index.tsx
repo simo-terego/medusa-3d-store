@@ -53,7 +53,7 @@ export default function DriveVideoFacade({
           no next/image optimisation needed for a click-to-play facade. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`https://drive.google.com/thumbnail?id=${safeId}&sz=w800`}
+        src={`https://lh3.googleusercontent.com/d/${safeId}=w600`}
         alt={alt}
         loading="lazy"
         className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
