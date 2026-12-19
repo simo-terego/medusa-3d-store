@@ -47,21 +47,28 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
 
 export default function HeroVisual({
   featured,
-  productName,
-  price,
+  products,
   chips,
   stats,
   dragHint,
 }: {
   featured: string
-  productName: string
-  price: string
+  products: { name: string; price: string; img: string; href: string; w: number }[]
   chips: string[]
   stats: { value: number; suffix: string; label: string }[]
   dragHint: string
 }) {
   const stageRef = useRef<HTMLDivElement>(null)
   const raf = useRef(0)
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  useEffect(() => {
+    if (paused || products.length < 2) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const id = setInterval(() => setActive((a) => (a + 1) % products.length), 4500)
+    return () => clearInterval(id)
+  }, [paused, products.length])
+  const product = products[active]
 
   const onMove = (e: React.PointerEvent) => {
     const el = stageRef.current
@@ -92,7 +99,8 @@ export default function HeroVisual({
       <div
         className="cj-hero-stage"
         onPointerMove={onMove}
-        onPointerLeave={onLeave}
+        onPointerLeave={() => { onLeave(); setPaused(false) }}
+        onPointerEnter={() => setPaused(true)}
       >
         <div ref={stageRef} className="cj-hero-3d">
           <div className="cj-hero-arch" aria-hidden="true" />
@@ -103,33 +111,44 @@ export default function HeroVisual({
           <div className="cj-hero-glow" aria-hidden="true" />
           <div className="cj-hero-ring" aria-hidden="true" />
           <div className="cj-hero-floor" aria-hidden="true" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/hero-trench-cutout.webp"
-            alt={productName}
-            width={797}
-            height={1200}
-            fetchPriority="high"
-            className="cj-hero-cutout"
-          />
+          {products.map((pr, i) => (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              key={pr.img}
+              src={pr.img}
+              alt={pr.name}
+              width={pr.w}
+              height={1200}
+              fetchPriority={i === 0 ? "high" : "low"}
+              loading={i === 0 ? "eager" : "lazy"}
+              className={`cj-hero-cutout ${i === active ? "cj-hero-on" : "cj-hero-off"}`}
+            />
+          ))}
           {chips.map((chip, i) => (
             <span key={chip} className={`cj-hero-chip cj-hero-chip-${i + 1}`}>
               {chip}
             </span>
           ))}
           <LocalizedClientLink
-            href="/products/stockdyali-10000199"
+            href={product.href}
             className="cj-hero-tag"
           >
             <span className="cj-hero-tag-label">✦ {featured}</span>
-            <span className="cj-hero-tag-name">{productName}</span>
+            <span className="cj-hero-tag-name" key={product.name}>{product.name}</span>
             <span className="cj-hero-tag-price" dir="ltr">
-              {price}
+              {product.price}
             </span>
           </LocalizedClientLink>
         </div>
       </div>
-      <div className="mt-2 grid grid-cols-3 gap-3 text-center">
+      <div className="mt-1 flex items-center justify-center gap-2" role="tablist" aria-label={featured}>
+        {products.map((pr, i) => (
+          <button key={pr.img} type="button" role="tab" aria-selected={i === active} aria-label={pr.name}
+            onClick={() => setActive(i)}
+            className={`h-2 rounded-full transition-all duration-500 ${i === active ? "w-8 bg-[#ccff00]" : "w-2 bg-[#3a3a44] hover:bg-[#55555f]"}`} />
+        ))}
+      </div>
+      <div className="mt-3 grid grid-cols-3 gap-3 text-center">
         {stats.map((s) => (
           <div
             key={s.label}

@@ -25,21 +25,21 @@ const Hero = async () => {
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 start-1/3 h-96 w-96 rounded-full bg-[#ccff00]/10 blur-3xl"
       />
-      <div className="content-container grid small:grid-cols-2 gap-10 items-center py-16 small:py-24 relative">
+      <div className="content-container grid small:grid-cols-[1.05fr_0.95fr] gap-6 small:gap-8 items-center py-10 small:py-14 relative">
         <div className="flex flex-col gap-6">
           <span className="w-fit rounded-full border border-[#ccff00]/50 bg-[#ccff00]/10 px-4 py-1 text-sm font-bold text-[#ccff00]">
             {strings.heroBadge}
           </span>
           <Heading
             level="h1"
-            className="text-5xl small:text-6xl leading-tight font-black text-[#f2f2f2]"
+            className="text-5xl small:text-7xl leading-[1.08] font-black text-[#f2f2f2]"
           >
             {strings.heroTitle2}
             <span className="cj-grad-text block">{strings.heroTitle}</span>
           </Heading>
           <Heading
             level="h2"
-            className="text-2xl small:text-3xl leading-10 text-ui-fg-subtle font-normal"
+            className="text-xl small:text-2xl leading-9 max-w-xl text-ui-fg-subtle font-normal"
           >
             {strings.heroSubtitle}
           </Heading>
@@ -59,8 +59,11 @@ const Hero = async () => {
 
         <HeroVisual
           featured={strings.heroFeatured}
-          productName={strings.heroProductName}
-          price={strings.heroPrice}
+          products={[
+            { name: strings.heroProductName, price: strings.heroPrice, img: "/hero-trench-cutout.webp", href: "/products/stockdyali-10000199", w: 797 },
+            { name: strings.heroProduct2Name, price: strings.heroPrice2, img: "/hero-alex-cutout.webp", href: "/products/stockdyali-10000192", w: 365 },
+            { name: strings.heroProduct3Name, price: strings.heroPrice3, img: "/hero-queen-cutout.webp", href: "/products/stockdyali-10000186", w: 555 },
+          ]}
           chips={[strings.trustFree, strings.trustCod, strings.trustExchange]}
           stats={[
             { value: 101, suffix: "+", label: strings.statProducts },

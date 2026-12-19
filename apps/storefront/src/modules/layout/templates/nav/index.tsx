@@ -24,15 +24,15 @@ export default async function Nav() {
     <div className="sticky top-0 inset-x-0 z-50 group">
       {/* Top COD bar, like jemlaenligne */}
       <div className="bg-[#0c0c0f] border-b border-[#30303a] text-xs text-[#f2f2f2]">
-        <div className="content-container flex items-center justify-between gap-4 py-1.5">
-          <span className="hidden small:block text-[#a7a7b3]">DH · MAD</span>
-          <p className="mx-auto small:mx-0 text-center">
+        <div className="content-container relative flex items-center justify-center py-1.5">
+          <span className="hidden small:block absolute start-6 text-[#a7a7b3]" dir="ltr">DH · MAD</span>
+          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center whitespace-nowrap">
             {strings.topCod}{" "}
             <LocalizedClientLink href="/store" className="underline font-semibold hover:text-[#ccff00]">
               {strings.topCodCta}
             </LocalizedClientLink>
           </p>
-          <span className="hidden small:block w-16" />
+          
         </div>
       </div>
       <header className="relative h-16 mx-auto border-b duration-200 bg-[#121216] border-[#30303a]">

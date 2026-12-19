@@ -284,10 +284,10 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
 /* Hero 3D stage: background-erased product cutout floating in 3D */
 .cj-hero-stage { perspective: 1200px; }
 .cj-hero-3d { --hrx: 0deg; --hry: 0deg; --hpx: 0px; --hpy: 0px; position: relative;
-  height: min(580px, 118vw); transform: rotateX(var(--hrx)) rotateY(var(--hry));
+  height: min(620px, 128vw); transform: rotateX(var(--hrx)) rotateY(var(--hry));
   transform-style: preserve-3d; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform; }
-.cj-hero-arch { position: absolute; top: 2%; left: 50%; width: min(400px, 84%); height: 94%;
+.cj-hero-arch { position: absolute; top: 1%; left: 50%; width: min(460px, 92%); height: 94%;
   border-radius: 999px 999px 28px 28px; pointer-events: none;
   background: linear-gradient(175deg, rgba(204,255,0,.20), rgba(204,255,0,.05) 42%, rgba(26,26,32,.0) 78%),
     linear-gradient(180deg, #23232c, #17171d);
@@ -313,7 +313,7 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   background: radial-gradient(closest-side, rgba(204,255,0,.34), rgba(204,255,0,.10) 55%, transparent 72%);
   filter: blur(18px); transform: translateZ(-70px) translate(calc(var(--hpx) * -0.5), calc(var(--hpy) * -0.5));
   transition: transform .35s ease; }
-.cj-hero-ring { position: absolute; top: 4%; left: 50%; width: min(400px, 78%); aspect-ratio: 1;
+.cj-hero-ring { position: absolute; top: 4%; left: 50%; width: min(470px, 88%); aspect-ratio: 1;
   border-radius: 999px; border: 2px dashed rgba(204,255,0,.35); pointer-events: none;
   transform: translateX(-50%) translateZ(-45px); animation: cj-ring-spin 46s linear infinite; }
 @keyframes cj-ring-spin { to { transform: translateX(-50%) translateZ(-45px) rotate(360deg); } }
@@ -323,11 +323,13 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   transform: translateX(-50%) translateZ(-20px) scaleX(calc(1 - var(--hpy) * 0.004));
   animation: cj-floor 5s ease-in-out infinite; }
 @keyframes cj-floor { 0%,100% { opacity: .95; } 50% { opacity: .62; } }
-.cj-hero-cutout { position: absolute; bottom: 3%; left: 50%; height: 97%; width: auto; max-width: 92%;
+.cj-hero-cutout { position: absolute; bottom: 1%; left: 50%; height: 99%; width: auto; max-width: 92%;
   object-fit: contain; pointer-events: none; user-select: none;
   filter: drop-shadow(0 26px 34px rgba(0,0,0,.62)) drop-shadow(0 0 26px rgba(204,255,0,.16));
   transform: translateX(-50%) translateZ(55px) translate(var(--hpx), var(--hpy));
-  transition: transform .35s ease; animation: cj-bob 5s ease-in-out infinite; }
+  transition: transform .35s ease, opacity .7s ease; animation: cj-bob 5s ease-in-out infinite; }
+.cj-hero-on { opacity: 1; }
+.cj-hero-off { opacity: 0; pointer-events: none; }
 @keyframes cj-bob { 0%,100% { margin-bottom: 0; } 50% { margin-bottom: 13px; } }
 .cj-hero-chip { position: absolute; z-index: 3; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 800;
   background: rgba(18,18,22,.88); color: #ccff00; border: 1px solid rgba(204,255,0,.55);
@@ -343,7 +345,7 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   transform: translateZ(110px); transition: filter .25s ease; }
 .cj-hero-tag:hover { filter: brightness(1.18); }
 .cj-hero-tag-label { font-size: 11px; font-weight: 800; letter-spacing: .04em; color: #8affd1; }
-.cj-hero-tag-name { font-size: 17px; font-weight: 900; color: #f2f2f2; line-height: 1.25; }
+.cj-hero-tag-name { animation: cj-tag-in .5s ease; font-size: 17px; font-weight: 900; color: #f2f2f2; line-height: 1.25; }
 .cj-hero-tag-price { font-size: 19px; font-weight: 900; color: #ccff00; line-height: 1.2; }
 @media (max-width: 640px) { .cj-hero-chip-1 { inset-inline-start: 2px; } .cj-hero-chip-2 { inset-inline-end: 2px; }
   .cj-hero-chip-3 { inset-inline-start: 2px; } .cj-hero-tag { inset-inline-end: 2px; padding: 8px 12px; } }
@@ -385,3 +387,5 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   .cj-hero-3d, .cj-card:hover, .cj-reveal.cj-visible:hover { transform: none; }
   .cj-cursor-glow { display: none; }
 }
+
+@keyframes cj-tag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
