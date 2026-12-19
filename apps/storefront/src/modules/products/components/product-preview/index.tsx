@@ -7,23 +7,85 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import ProductCardActions from "../product-card-actions"
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
-import { isFreeShippingProduct } from "@lib/cod"
+import { isFreeShippingProduct, whatsappLink } from "@lib/cod"
 import { t } from "@lib/i18n"
 
 export default async function ProductPreview({
   product,
   isFeatured,
   region: _region,
+  variant,
 }: {
   product: HttpTypes.StoreProduct
   isFeatured?: boolean
   region: HttpTypes.StoreRegion
+  variant?: "related"
 }) {
   const locale = await getLocale()
   const { cheapestPrice } = getProductPrice({ product, locale })
   // Default variant on cards: first in-stock size/colour.
   const defaultVariant =
     product.variants?.find(isVariantInStock) ?? product.variants?.[0]
+
+  const strings = t(locale)
+
+  if (variant === "related") {
+    return (
+      <div
+        className="group flex h-full flex-col rounded-2xl border border-[#30303a] bg-[#1a1a20] p-2"
+        data-testid="related-product-card"
+      >
+        <LocalizedClientLink href={`/products/${product.handle}`} className="relative block">
+          <Thumbnail
+            thumbnail={product.thumbnail}
+            images={product.images}
+            alt={product.title}
+            size="full"
+            isFeatured={isFeatured}
+          />
+          <span className="absolute top-2 start-2 rounded-full bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-[#f2f2f2]">
+            {isFreeShippingProduct(product)
+              ? strings.freeShippingIncluded
+              : strings.codBadge}
+          </span>
+        </LocalizedClientLink>
+        <LocalizedClientLink href={`/products/${product.handle}`}>
+          <Text
+            className="mt-2 text-sm leading-snug text-[#f2f2f2] line-clamp-2 min-h-10"
+            data-testid="product-title"
+          >
+            {product.title}
+          </Text>
+        </LocalizedClientLink>
+        <div className="mt-1 flex items-center gap-x-2 font-extrabold text-[#ccff00]">
+          {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
+        </div>
+        <a
+          href={whatsappLink(
+            strings.whatsappProductMsg
+              .replace("{title}", product.title)
+              .replace("{price}", cheapestPrice?.calculated_price ?? "")
+          )}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-2 flex h-9 items-center justify-center rounded-md bg-[#ccff00] text-sm font-black text-black hover:brightness-110 transition"
+        >
+          {strings.whatsappOrder}
+        </a>
+        <ProductCardActions
+          variantId={defaultVariant?.id}
+          inStock={isVariantInStock(defaultVariant)}
+          currentLocale={locale}
+        />
+        <LocalizedClientLink
+          href={`/products/${product.handle}`}
+          className="mt-1.5 flex h-8 items-center justify-center rounded-md border border-[#30303a] text-xs font-semibold text-[#c9c9d1] hover:border-[#ccff00] hover:text-[#ccff00] transition"
+        >
+          {strings.productDetails}
+        </LocalizedClientLink>
+      </div>
+    )
+  }
 
   return (
     <div className="group" data-testid="product-wrapper">

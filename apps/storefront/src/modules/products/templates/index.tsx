@@ -2,14 +2,15 @@ import React, { Suspense } from "react"
 
 import VariantImageGallery from "@modules/products/components/image-gallery/variant-image-gallery"
 import ProductActions from "@modules/products/components/product-actions"
-import ProductOnboardingCta from "@modules/products/components/product-onboarding-cta"
 import ProductTabs from "@modules/products/components/product-tabs"
 import RelatedProducts from "@modules/products/components/related-products"
 import ProductInfo from "@modules/products/templates/product-info"
 import SkeletonRelatedProducts from "@modules/skeletons/templates/skeleton-related-products"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
 import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
 
 type ProductTemplateProps = {
   product: HttpTypes.StoreProduct
@@ -17,37 +18,87 @@ type ProductTemplateProps = {
   countryCode: string
 }
 
+/**
+ * Product page arranged like jemlaenligne (Simo, 2026-12-19):
+ * breadcrumb, thumbnails + main image on one side, title / price /
+ * short description / options / quantity / cart + buy + WhatsApp /
+ * share on the other, then Description / Additional information / FAQ
+ * tabs and a related-products grid. Arabic is the default language;
+ * French and English stay pure.
+ */
 const ProductTemplate: React.FC<ProductTemplateProps> = async ({
   product,
   region,
   countryCode,
 }) => {
   const locale = await getLocale()
+  const strings = t(locale)
   if (!product || !product.id) {
     return notFound()
   }
 
+  const category = (product as any).categories?.[0]
+
   return (
     <>
-      <div
-        className="content-container  flex flex-col small:flex-row small:items-start py-6 relative"
-        data-testid="product-container"
-      >
-        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-6">
-          <ProductInfo product={product} />
-          <ProductTabs product={product} locale={locale} />
+      <div className="content-container py-4" data-testid="product-container">
+        <nav
+          aria-label="breadcrumb"
+          className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#a7a7b3] mb-6"
+        >
+          <LocalizedClientLink href="/" className="hover:text-[#ccff00]">
+            {strings.home}
+          </LocalizedClientLink>
+          <span aria-hidden="true" className="rtl:rotate-180 inline-block">
+            ›
+          </span>
+          {category?.handle ? (
+            <>
+              <LocalizedClientLink
+                href={`/categories/${category.handle}`}
+                className="hover:text-[#ccff00]"
+              >
+                {category.name}
+              </LocalizedClientLink>
+              <span aria-hidden="true" className="rtl:rotate-180 inline-block">
+                ›
+              </span>
+            </>
+          ) : product.collection ? (
+            <>
+              <LocalizedClientLink
+                href={`/collections/${product.collection.handle}`}
+                className="hover:text-[#ccff00]"
+              >
+                {product.collection.title}
+              </LocalizedClientLink>
+              <span aria-hidden="true" className="rtl:rotate-180 inline-block">
+                ›
+              </span>
+            </>
+          ) : null}
+          <span className="text-[#f2f2f2]">{product.title}</span>
+        </nav>
+
+        <div className="grid grid-cols-1 small:grid-cols-2 gap-x-10 gap-y-8 items-start">
+          <div className="min-w-0 small:sticky small:top-32">
+            <VariantImageGallery product={product} currentLocale={locale} />
+          </div>
+          <div className="flex flex-col gap-y-5 min-w-0">
+            <ProductInfo product={product} />
+            <ProductActions
+              product={product}
+              region={region}
+              currentLocale={locale}
+            />
+          </div>
         </div>
-        <div className="block w-full min-w-0 flex-1 relative">
-          {/* Gallery includes video + 3D as extra slides (lazy on click) */}
-          <VariantImageGallery product={product} currentLocale={locale} />
-        </div>
-        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-12">
-          <ProductOnboardingCta />
-          <ProductActions product={product} region={region} currentLocale={locale} />
-        </div>
+
+        <ProductTabs product={product} locale={locale} />
       </div>
+
       <div
-        className="content-container my-16 small:my-32"
+        className="content-container my-10 small:my-16"
         data-testid="related-products-container"
       >
         <Suspense fallback={<SkeletonRelatedProducts />}>

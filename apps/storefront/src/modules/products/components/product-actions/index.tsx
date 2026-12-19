@@ -14,6 +14,8 @@ import ProductPrice from "../product-price"
 import MobileActions from "./mobile-actions"
 import { useRouter } from "next/navigation"
 import { t } from "@lib/i18n"
+import { isFreeShippingProduct, whatsappLink } from "@lib/cod"
+import { getProductPrice } from "@lib/util/get-product-price"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
@@ -51,6 +53,9 @@ export default function ProductActions({
   const [isAdding, setIsAdding] = useState(false)
   const [isBuying, setIsBuying] = useState(false)
   const [added, setAdded] = useState(false)
+  const [quantity, setQuantity] = useState(1)
+  const [pageUrl, setPageUrl] = useState("")
+  useEffect(() => setPageUrl(window.location.href), [])
   const countryCode = useParams().countryCode as string
 
   const selectedVariant = useMemo(() => {
@@ -127,7 +132,7 @@ export default function ProductActions({
     try {
       await addToCart({
         variantId: selectedVariant.id,
-        quantity: 1,
+        quantity,
         countryCode,
       })
       notifyCartUpdated()
@@ -149,7 +154,7 @@ export default function ProductActions({
     try {
       await addToCart({
         variantId: selectedVariant.id,
-        quantity: 1,
+        quantity,
         countryCode,
       })
       notifyCartUpdated()
@@ -184,7 +189,25 @@ export default function ProductActions({
             name="variant_id"
             value={isValidVariant ? selectedVariant?.id ?? "" : ""}
           />
-          <input type="hidden" name="quantity" value="1" />
+          <input type="hidden" name="quantity" value={quantity} />
+          <ProductPrice product={product} variant={selectedVariant} locale={currentLocale} />
+          {product.description && (
+            <p className="text-[15px] leading-relaxed text-[#c9c9d1] whitespace-pre-line" data-testid="product-short-description">
+              {product.description.length > 260
+                ? product.description.slice(0, 260).trimEnd() + "…"
+                : product.description}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            {isFreeShippingProduct(product) && (
+              <span className="rounded-full bg-[#ccff00] px-3 py-1 text-xs font-black text-black">
+                {strings.freeShippingIncluded}
+              </span>
+            )}
+            <span className="rounded-full border border-[#30303a] bg-[#1a1a20] px-3 py-1 text-xs font-semibold text-[#f2f2f2]">
+              {strings.codBadge}
+            </span>
+          </div>
           <div>
             {(product.variants?.length ?? 0) > 1 && (
               <div className="flex flex-col gap-y-4">
@@ -210,8 +233,6 @@ export default function ProductActions({
             )}
           </div>
 
-          <ProductPrice product={product} variant={selectedVariant} locale={currentLocale} />
-
           {selectedVariant && isValidVariant && (
             <p
               className="text-small-regular text-ui-fg-subtle"
@@ -221,6 +242,11 @@ export default function ProductActions({
             </p>
           )}
 
+          <div className="flex items-center justify-between rounded-md border border-[#30303a] bg-[#1a1a20] px-2 h-11">
+            <button type="button" aria-label="-" onClick={() => setQuantity((q) => Math.max(1, q - 1))} className="w-10 text-xl text-[#f2f2f2] hover:text-[#ccff00]">−</button>
+            <span className="text-sm font-bold text-[#f2f2f2]" data-testid="product-quantity">{quantity}</span>
+            <button type="button" aria-label="+" onClick={() => setQuantity((q) => Math.min(10, q + 1))} className="w-10 text-xl text-[#f2f2f2] hover:text-[#ccff00]">+</button>
+          </div>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="submit"
@@ -269,6 +295,47 @@ export default function ProductActions({
             </button>
           </div>
         </form>
+        <a
+          href={whatsappLink(
+            strings.whatsappProductMsg
+              .replace("{title}", product.title)
+              .replace(
+                "{price}",
+                getProductPrice({ product, variantId: selectedVariant?.id, locale: currentLocale })
+                  .variantPrice?.calculated_price ??
+                  getProductPrice({ product, locale: currentLocale }).cheapestPrice
+                    ?.calculated_price ??
+                  ""
+              ) + (quantity > 1 ? ` × ${quantity}` : "")
+          )}
+          target="_blank"
+          rel="noreferrer"
+          data-testid="whatsapp-order-button"
+          className="flex h-12 items-center justify-center gap-2 rounded-md bg-[#ccff00] text-base font-black text-black hover:brightness-110 transition"
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          {strings.whatsappOrder}
+        </a>
+        <div className="flex items-center gap-2" aria-label={strings.shareLabel}>
+          <a
+            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Facebook"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1877f2] text-white font-black"
+          >
+            f
+          </a>
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(product.title + " " + pageUrl)}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="WhatsApp"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25d366] text-white"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          </a>
+        </div>
         <div className="rounded-2xl border border-[#30303a] bg-[#1a1a20] p-4 flex flex-col gap-2 text-sm">
           <div className="flex items-center gap-2 text-[#f2f2f2] font-bold"><span>🚚</span>{strings.deliveryEst}</div>
           <div className="text-[#a7a7b3]">📞 {strings.orderToday}</div>

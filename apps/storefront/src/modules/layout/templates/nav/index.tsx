@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 
 import { listLocales } from "@lib/data/locales"
+import { listCategories } from "@lib/data/categories"
 import { getLocale } from "@lib/data/locale-actions"
 import { listRegions } from "@lib/data/regions"
 import { StoreRegion } from "@medusajs/types"
@@ -12,16 +13,33 @@ import LanguageToggle from "@modules/layout/components/language-toggle"
 import { t } from "@lib/i18n"
 
 export default async function Nav() {
-  const [regions, locales, currentLocale] = await Promise.all([
+  const [regions, locales, currentLocale, categories] = await Promise.all([
     listRegions().then((regions: StoreRegion[]) => regions),
     listLocales(),
     getLocale(),
+    listCategories().catch(() => []),
   ])
+  const topCategories = categories
+    .filter((c) => !c.parent_category_id)
+    .slice(0, 4)
 
   const strings = t(currentLocale)
 
   return (
     <div className="sticky top-0 inset-x-0 z-50 group">
+      {/* Top COD bar, like jemlaenligne */}
+      <div className="bg-[#0c0c0f] border-b border-[#30303a] text-xs text-[#f2f2f2]">
+        <div className="content-container flex items-center justify-between gap-4 py-1.5">
+          <span className="hidden small:block text-[#a7a7b3]">DH · MAD</span>
+          <p className="mx-auto small:mx-0 text-center">
+            {strings.topCod}{" "}
+            <LocalizedClientLink href="/store" className="underline font-semibold hover:text-[#ccff00]">
+              {strings.topCodCta}
+            </LocalizedClientLink>
+          </p>
+          <span className="hidden small:block w-16" />
+        </div>
+      </div>
       <header className="relative h-16 mx-auto border-b duration-200 bg-[#121216] border-[#30303a]">
         <nav className="content-container txt-xsmall-plus text-ui-fg-subtle flex items-center justify-between w-full h-full text-small-regular">
           <div className="flex-1 basis-0 h-full flex items-center">
@@ -37,6 +55,24 @@ export default async function Nav() {
               data-testid="nav-store-link"
             >
               {strings.storeName}
+            </LocalizedClientLink>
+          </div>
+
+          <div className="hidden medium:flex items-center gap-x-6 h-full uppercase text-xs font-semibold">
+            <LocalizedClientLink href="/store" className="hover:text-[#ccff00]">
+              {strings.navAll}
+            </LocalizedClientLink>
+            {topCategories.map((c) => (
+              <LocalizedClientLink
+                key={c.id}
+                href={`/categories/${c.handle}`}
+                className="hover:text-[#ccff00]"
+              >
+                {c.name}
+              </LocalizedClientLink>
+            ))}
+            <LocalizedClientLink href="/store" className="hover:text-[#ccff00]">
+              {strings.navPromos}
             </LocalizedClientLink>
           </div>
 

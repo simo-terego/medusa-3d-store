@@ -1,115 +1,117 @@
 "use client"
 
-import Back from "@modules/common/icons/back"
-import FastDelivery from "@modules/common/icons/fast-delivery"
-import Refresh from "@modules/common/icons/refresh"
-
-import Accordion from "./accordion"
+import { useState } from "react"
 import { HttpTypes } from "@medusajs/types"
 import { t } from "@lib/i18n"
+import { isFreeShippingProduct } from "@lib/cod"
 
 type ProductTabsProps = {
   product: HttpTypes.StoreProduct
   locale?: string
 }
 
+/**
+ * jemlaenligne-style tabs: Description / Informations complémentaires /
+ * Questions Fréquentes (FAQ) — real content, pure ar/fr/en.
+ */
 const ProductTabs = ({ product, locale }: ProductTabsProps) => {
-  const strings: any = t(locale as any)
+  const strings = t(locale)
+  const [active, setActive] = useState(0)
   const tabs = [
-    {
-      label: strings.productInfo,
-      component: <ProductInfoTab product={product} locale={locale} />,
-    },
-    {
-      label: strings.shippingReturns,
-      component: <ShippingInfoTab locale={locale} />,
-    },
+    strings.descriptionTab,
+    strings.additionalInfoTab,
+    strings.faqTab,
+  ]
+
+  const sku = product.variants?.[0]?.sku
+  const category = (product as any).categories?.[0]?.name
+  const rows: [string, string][] = [
+    [strings.skuLabel, sku ?? ""],
+    [strings.categories, category ?? ""],
+    [strings.collections, product.collection?.title ?? ""],
+    [strings.material, product.material ?? ""],
+    [strings.origin, product.origin_country ?? ""],
+    [strings.type, product.type?.value ?? ""],
+    [strings.weight, product.weight ? `${product.weight} g` : ""],
+    [
+      strings.dimensions,
+      product.length && product.width && product.height
+        ? `${product.length} × ${product.width} × ${product.height}`
+        : "",
+    ],
+    [
+      strings.shipping,
+      isFreeShippingProduct(product)
+        ? strings.freeShippingIncluded
+        : strings.trustFree,
+    ],
+    [strings.cod, strings.codDeliveryNote],
+  ].filter(([, v]) => v) as [string, string][]
+
+  const faqs: [string, string][] = [
+    [strings.faq1q, strings.faq1a],
+    [strings.faq2q, strings.faq2a],
+    [strings.faq3q, strings.faq3a],
+    [strings.sizeGuide, strings.sizeGuideText],
+    [strings.exchanges, strings.exchangesText],
+    [strings.returns, strings.returnsText],
   ]
 
   return (
-    <div className="w-full">
-      <Accordion type="multiple">
-        {tabs.map((tab, i) => (
-          <Accordion.Item
-            key={i}
-            title={tab.label}
-            headingSize="medium"
-            value={tab.label}
+    <section className="mt-12 border-t border-[#30303a]" data-testid="product-tabs">
+      <div
+        role="tablist"
+        className="flex flex-wrap justify-center gap-x-10 gap-y-2 bg-[#1a1a20] px-4"
+      >
+        {tabs.map((label, i) => (
+          <button
+            key={label}
+            role="tab"
+            aria-selected={active === i}
+            onClick={() => setActive(i)}
+            className={
+              "py-4 text-[15px] transition-colors border-b-2 " +
+              (active === i
+                ? "text-[#f2f2f2] font-bold border-[#ccff00]"
+                : "text-[#a7a7b3] border-transparent hover:text-[#f2f2f2]")
+            }
           >
-            {tab.component}
-          </Accordion.Item>
+            {label}
+          </button>
         ))}
-      </Accordion>
-    </div>
-  )
-}
-
-const ProductInfoTab = ({ product, locale }: ProductTabsProps) => {
-  const strings: any = t(locale as any)
-  return (
-    <div className="text-small-regular py-8">
-      <div className="grid grid-cols-2 gap-x-8">
-        <div className="flex flex-col gap-y-4">
-          <div>
-            <span className="font-semibold">{strings.material}</span>
-            <p>{product.material ? product.material : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">{strings.origin}</span>
-            <p>{product.origin_country ? product.origin_country : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">{strings.type}</span>
-            <p>{product.type ? product.type.value : "-"}</p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-y-4">
-          <div>
-            <span className="font-semibold">{strings.weight}</span>
-            <p>{product.weight ? `${product.weight} g` : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">{strings.dimensions}</span>
-            <p>
-              {product.length && product.width && product.height
-                ? `${product.length}L x ${product.width}W x ${product.height}H`
-                : "-"}
-            </p>
-          </div>
-        </div>
       </div>
-    </div>
-  )
-}
 
-const ShippingInfoTab = ({ locale }: { locale?: string }) => {
-  const strings: any = t(locale as any)
-  return (
-    <div className="text-small-regular py-8">
-      <div className="grid grid-cols-1 gap-y-8">
-        <div className="flex items-start gap-x-2">
-          <FastDelivery />
-          <div>
-            <span className="font-semibold">{strings.fastDelivery}</span>
-<p className="max-w-sm">{strings.fastDeliveryText}</p>
+      <div className="mx-auto max-w-3xl py-8 text-[15px] leading-relaxed text-[#c9c9d1]">
+        {active === 0 && (
+          <div className="whitespace-pre-line" data-testid="tab-description">
+            {product.description || product.title}
           </div>
-        </div>
-        <div className="flex items-start gap-x-2">
-          <Refresh />
-          <div>
-            <span className="font-semibold">{strings.exchanges}</span>
-<p className="max-w-sm">{strings.exchangesText}</p>
+        )}
+        {active === 1 && (
+          <dl data-testid="tab-additional-info">
+            {rows.map(([k, v]) => (
+              <div
+                key={k}
+                className="grid grid-cols-[160px_1fr] gap-4 border-b border-[#30303a] py-3"
+              >
+                <dt className="font-bold text-[#f2f2f2]">{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {active === 2 && (
+          <div className="flex flex-col gap-5" data-testid="tab-faq">
+            {faqs.map(([q, a]) => (
+              <div key={q}>
+                <h3 className="font-bold text-[#f2f2f2]">{q}</h3>
+                <p className="mt-1">{a}</p>
+              </div>
+            ))}
           </div>
-        </div>
-        <div className="flex items-start gap-x-2">
-          <Back />
-          <div>
-            <span className="font-semibold">{strings.returns}</span>
-<p className="max-w-sm">{strings.returnsText}</p>
-          </div>
-        </div>
+        )}
       </div>
-    </div>
+    </section>
   )
 }
 
