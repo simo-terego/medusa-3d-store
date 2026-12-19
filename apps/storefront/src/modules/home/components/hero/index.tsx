@@ -1,16 +1,17 @@
 import { getLocale } from "@lib/data/locale-actions"
-import { t } from "@lib/i18n"
-import { Button, Heading } from "@modules/common/components/ui"
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import HeroVisual from "@modules/home/components/hero-visual"
+import { isEnglish, isFrench, t } from "@lib/i18n"
+import { HERO_PRODUCTS } from "@lib/hero-products"
+import HeroClient from "@modules/home/components/hero-client"
 
 /**
- * LAMSA hero (Simo 2026-12-19): interactive 3D visual with parallax,
- * floating trust chips, animated counters and a marquee strip.
+ * LAMSA hero (Simo 2026-12-19): 10 products with clean eraser cutouts,
+ * a random one per refresh (homepage is force-dynamic), headline and
+ * price follow the shown product, in ar/fr/en.
  */
 const Hero = async () => {
   const locale = await getLocale()
   const strings = t(locale)
+  const lang = isFrench(locale) ? "fr" : isEnglish(locale) ? "en" : "ar"
   const marquee = [
     strings.trustCod,
     strings.trustFree,
@@ -18,6 +19,22 @@ const Hero = async () => {
     strings.trustExchange,
     strings.heroBadge,
   ]
+  const slides = HERO_PRODUCTS.map((p) => ({
+    name: p.name[lang],
+    tagline: p.tagline[lang],
+    sub: p.sub[lang],
+    price: lang === "ar" ? `${p.price} د.م.` : `${p.price} MAD`,
+    cta:
+      lang === "ar"
+        ? `اطلب دابا — ${p.price} د.م.`
+        : lang === "fr"
+          ? `Commander — ${p.price} MAD`
+          : `Order now — ${p.price} MAD`,
+    img: p.img,
+    href: `/products/${p.handle}`,
+    w: p.w,
+  }))
+  const initial = Math.floor(Math.random() * slides.length)
 
   return (
     <div className="w-full border-b border-ui-border-base relative bg-[#121216] overflow-hidden">
@@ -25,54 +42,20 @@ const Hero = async () => {
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 start-1/3 h-96 w-96 rounded-full bg-[#ccff00]/10 blur-3xl"
       />
-      <div className="content-container grid small:grid-cols-[1.05fr_0.95fr] gap-6 small:gap-8 items-center py-10 small:py-14 relative">
-        <div className="flex flex-col gap-6">
-          <span className="w-fit rounded-full border border-[#ccff00]/50 bg-[#ccff00]/10 px-4 py-1 text-sm font-bold text-[#ccff00]">
-            {strings.heroBadge}
-          </span>
-          <Heading
-            level="h1"
-            className="text-5xl small:text-6xl leading-[1.12] font-black text-[#f2f2f2]"
-          >
-            {strings.heroTitle2}
-            <span className="cj-grad-text block">{strings.heroTitle}</span>
-          </Heading>
-          <Heading
-            level="h2"
-            className="text-xl small:text-2xl leading-9 max-w-xl text-ui-fg-subtle font-normal"
-          >
-            {strings.heroSubtitle}
-          </Heading>
-          <div className="flex flex-wrap gap-3">
-            <LocalizedClientLink href="/products/stockdyali-10000073">
-              <Button variant="primary" className="cj-btn">
-                {strings.heroCtaMain}
-              </Button>
-            </LocalizedClientLink>
-            <LocalizedClientLink href="/store">
-              <Button variant="secondary" className="cj-btn">
-                {strings.heroCta3d}
-              </Button>
-            </LocalizedClientLink>
-          </div>
-        </div>
-
-        <HeroVisual
-          featured={strings.heroFeatured}
-          products={[
-            { name: strings.heroProductName, price: strings.heroPrice, img: "/hero-tiger-1.webp", href: "/products/stockdyali-10000073", w: 514 },
-            { name: strings.heroProduct2Name, price: strings.heroPrice2, img: "/hero-tiger-2.webp", href: "/products/stockdyali-10000073", w: 602 },
-            { name: strings.heroProduct3Name, price: strings.heroPrice3, img: "/hero-tiger-3.webp", href: "/products/stockdyali-10000073", w: 605 },
-          ]}
-          chips={[strings.trustFree, strings.trustCod, strings.trustExchange]}
-          stats={[
-            { value: 101, suffix: "+", label: strings.statProducts },
-            { value: 0, suffix: "", label: strings.statDelivery },
-            { value: 48, suffix: "", label: strings.statHours },
-          ]}
-          dragHint={strings.dragHint}
-        />
-      </div>
+      <HeroClient
+        slides={slides}
+        initial={initial}
+        badge={strings.heroBadge}
+        seeAll={strings.heroCta3d}
+        featured={strings.heroFeatured}
+        chips={[strings.trustFree, strings.trustCod, strings.trustExchange]}
+        stats={[
+          { value: 101, suffix: "+", label: strings.statProducts },
+          { value: 0, suffix: "", label: strings.statDelivery },
+          { value: 48, suffix: "", label: strings.statHours },
+        ]}
+        dragHint={strings.dragHint}
+      />
 
       <div className="cj-marquee" aria-hidden="true">
         <div className="cj-marquee-track">

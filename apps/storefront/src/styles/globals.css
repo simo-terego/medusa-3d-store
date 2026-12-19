@@ -328,7 +328,9 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   filter: drop-shadow(0 26px 34px rgba(0,0,0,.62)) drop-shadow(0 0 26px rgba(204,255,0,.16));
   transform: translateX(-50%) translateZ(55px) translate(var(--hpx), var(--hpy));
   transition: transform .35s ease, opacity .7s ease; animation: cj-bob 5s ease-in-out infinite; }
-.cj-hero-on { opacity: 1; }
+.cj-hero-on { opacity: 1; animation: cj-bob 5s ease-in-out infinite, cj-hero-in .6s ease; }
+@keyframes cj-hero-in { from { opacity: 0; } to { opacity: 1; } }
+.cj-hero-fade { animation: cj-tag-in .55s ease; }
 .cj-hero-off { opacity: 0; pointer-events: none; }
 @keyframes cj-bob { 0%,100% { margin-bottom: 0; } 50% { margin-bottom: 13px; } }
 .cj-hero-chip { position: absolute; z-index: 3; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 800;
@@ -349,7 +351,7 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
 .cj-hero-tag-price { font-size: 19px; font-weight: 900; color: #ccff00; line-height: 1.2; }
 @media (max-width: 640px) { .cj-hero-chip-1 { inset-inline-start: 2px; } .cj-hero-chip-2 { inset-inline-end: 2px; }
   .cj-hero-chip-3 { inset-inline-start: 2px; } .cj-hero-tag { inset-inline-end: 2px; padding: 8px 12px; } }
-@media (prefers-reduced-motion: reduce) { .cj-hero-cutout, .cj-hero-ring, .cj-hero-chip, .cj-hero-floor, .cj-hero-sparkles { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cj-hero-cutout, .cj-hero-ring, .cj-hero-chip, .cj-hero-floor, .cj-hero-sparkles, .cj-hero-fade { animation: none; } }
 
 /* Marquee strip */
 .cj-marquee { overflow: hidden; border-block: 1px solid #30303a; background: #16161c; padding: 12px 0;
