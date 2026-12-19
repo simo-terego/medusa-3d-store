@@ -1,32 +1,33 @@
-"use client"
-
 import { XMark } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
+import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Help from "@modules/order/components/help"
 import Items from "@modules/order/components/items"
 import OrderDetails from "@modules/order/components/order-details"
 import OrderSummary from "@modules/order/components/order-summary"
 import ShippingDetails from "@modules/order/components/shipping-details"
-import React from "react"
 
 type OrderDetailsTemplateProps = {
   order: HttpTypes.StoreOrder
 }
 
-const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
+export default async function OrderDetailsTemplate({
   order,
-}) => {
+}: OrderDetailsTemplateProps) {
+  const strings = t(await getLocale())
+
   return (
     <div className="flex flex-col justify-center gap-y-4">
       <div className="flex gap-2 justify-between items-center">
-        <h1 className="text-2xl-semi">تفاصيل الطلب</h1>
+        <h1 className="text-2xl-semi">{strings.orderDetailsTitle}</h1>
         <LocalizedClientLink
           href="/account/orders"
           className="flex gap-2 items-center text-ui-fg-subtle hover:text-ui-fg-base"
           data-testid="back-to-overview-button"
         >
-          <XMark /> Back to overview
+          <XMark /> {strings.backToOrders}
         </LocalizedClientLink>
       </div>
       <div
@@ -42,5 +43,3 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
     </div>
   )
 }
-
-export default OrderDetailsTemplate
