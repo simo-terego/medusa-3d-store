@@ -8,6 +8,8 @@ import { getRegion, listRegions } from "@lib/data/regions"
 import { toJsonLd } from "@lib/util/product-structured-data"
 import { getSiteOrigin, listCountryCodes, STORE_NAME } from "@lib/util/site"
 import { buildRegionsReturnPolicies } from "@lib/util/store-policies"
+import { getLocale } from "@lib/data/locale-actions"
+import { isEnglish, isFrench } from "@lib/i18n"
 
 // Dynamic so the language cookie is honoured: Arabic by default,
 // French when the customer chooses it.
@@ -17,12 +19,23 @@ export async function generateMetadata(props: {
   params: Promise<{ countryCode: string }>
 }): Promise<Metadata> {
   const { countryCode } = await props.params
-  const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
+  const [origin, regions, locale] = await Promise.all([
+    getSiteOrigin(),
+    listRegions(),
+    getLocale(),
+  ])
 
   return {
-    title: "Casa Jemla — ملابس نسائية، توصيل مجاني",
-    description:
-      "ملابس نسائية: بيجامات، ترنش، أونسومبل وفساتين بصور وفيديو. توصيل مجاني داخل في الثمن، والدفع عند الاستلام.",
+    title: isFrench(locale)
+      ? "Casa Jemla — Mode femme, livraison gratuite"
+      : isEnglish(locale)
+        ? "Casa Jemla — Women's fashion, free delivery"
+        : "Casa Jemla — ملابس نسائية، توصيل مجاني",
+    description: isFrench(locale)
+      ? "Mode femme : pyjamas, trenchs, ensembles et robes avec photos et vidéo. Livraison gratuite incluse, paiement à la livraison."
+      : isEnglish(locale)
+        ? "Women's fashion: pyjamas, trenches, sets and dresses with photos and video. Free delivery included, cash on delivery."
+        : "ملابس نسائية: بيجامات، ترنش، أونسومبل وفساتين بصور وفيديو. توصيل مجاني داخل في الثمن، والدفع عند الاستلام.",
     alternates: {
       canonical: `${origin}/${countryCode}`,
       languages: {
