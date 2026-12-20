@@ -101,15 +101,15 @@ export default function HeroClient({
   const shown = spot ?? active
 
   return (
-    <div className="content-container relative py-8 small:py-12">
+    <div className="content-container relative py-5 small:py-8">
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <span className="rounded-full border border-[#ccff00]/50 bg-[#ccff00]/10 px-4 py-1 text-sm font-bold text-[#ccff00]">
+        <span className="rounded-full border border-[#ccff00]/50 bg-[#ccff00]/10 px-3.5 py-1 text-[13px] font-bold text-[#ccff00]">
           {badge}
         </span>
         {chips.map((chip) => (
           <span
             key={chip}
-            className="rounded-full border border-[#30303a] bg-[#1a1a20]/80 px-4 py-1 text-sm font-bold text-[#d8d8e0]"
+            className="rounded-full border border-[#30303a] bg-[#1a1a20]/80 hidden px-3.5 py-1 text-[13px] font-bold text-[#d8d8e0] small:inline-block"
           >
             {chip}
           </span>
@@ -118,7 +118,7 @@ export default function HeroClient({
 
       <div onMouseLeave={() => setHover(null)}>
       <div
-        className="cj-rail"
+        className={`cj-rail${spot !== null ? " cj-rail-has-spot" : ""}`}
         dir="ltr"
         role="region"
         aria-roledescription="carousel"
@@ -147,7 +147,8 @@ export default function HeroClient({
         onPointerCancel={() => (drag.current = null)}
       >
         <div className="cj-rail-bar" aria-hidden="true" />
-        <div className="cj-rail-glow" aria-hidden="true" />
+        <div className="cj-rail-glow" aria-hidden="true" style={{ left: `${(shown + 0.5) * (100 / n)}%` }} />
+        <div className="cj-rail-floor" aria-hidden="true" />
         <div className="cj-rail-watermark" aria-hidden="true">
           لمسة
         </div>
@@ -170,6 +171,7 @@ export default function HeroClient({
                 opacity: spot !== null && !isSpot ? 0.45 : hover !== null && hover !== i && spot === null ? 0.75 : 1,
                 transformOrigin:
                   i === 0 ? "18% 0" : i === n - 1 ? "82% 0" : "50% 0",
+                ["--sway-delay" as string]: `${(i % 5) * 0.7}s`,
               }}
             >
               <span className="cj-rail-hook" aria-hidden="true" />
@@ -189,6 +191,7 @@ export default function HeroClient({
                   className="cj-rail-img"
                 />
               </span>
+              {isShown && spot === null && <span className="cj-rail-new">{newLabel}</span>}
               <span className="cj-rail-shadow" aria-hidden="true" />
             </button>
           )
@@ -237,7 +240,7 @@ export default function HeroClient({
         )}
       </div>
 
-      <div className="mx-auto mt-2 flex max-w-2xl flex-col items-center gap-3 text-center">
+      <div className="mx-auto mt-1 flex max-w-2xl flex-col items-center gap-2 text-center">
         {spot === null && (
           <>
         <p className="text-xs font-black uppercase tracking-[0.2em] text-[#8affd1]">
@@ -245,20 +248,20 @@ export default function HeroClient({
         </p>
         <h1
           key={slide.name}
-          className="cj-hero-fade text-4xl font-black leading-[1.15] text-[#f2f2f2] small:text-5xl"
+          className="cj-hero-fade text-[32px] font-black leading-[1.18] text-[#f2f2f2] small:text-[42px]"
         >
           {slide.name}{" "}
           <span className="cj-grad-text">{slide.tagline}</span>
         </h1>
         <p
           key={slide.sub}
-          className="cj-hero-fade max-w-xl text-lg leading-8 text-[#b8b8c0]"
+          className="cj-hero-fade max-w-xl text-[15px] leading-7 text-[#b8b8c0] small:text-base"
         >
           {slide.sub}
         </p>
         <p
           key={slide.price}
-          className="cj-hero-fade text-3xl font-black text-[#ccff00]"
+          className="cj-hero-fade text-[26px] font-black leading-none text-[#ccff00]"
           dir="ltr"
         >
           {slide.price}
@@ -301,13 +304,13 @@ export default function HeroClient({
           ))}
         </div>
         <p className="text-xs text-[#8a8a94]">✦ {hoverHint} · {dragHint}</p>
-        <div className="mt-2 grid w-full max-w-xl grid-cols-3 gap-3">
+        <div className="mt-1 grid w-full max-w-lg grid-cols-3 gap-2.5">
           {stats.map((s) => (
             <div
               key={s.label}
-              className="rounded-2xl border border-[#30303a] bg-[#1a1a20]/80 px-2 py-3"
+              className="rounded-2xl border border-[#30303a] bg-[#1a1a20]/70 px-2 py-2"
             >
-              <div className="text-2xl font-black text-[#ccff00]" dir="ltr">
+              <div className="text-xl font-black text-[#ccff00]" dir="ltr">
                 {s.value}
                 {s.suffix}
               </div>
