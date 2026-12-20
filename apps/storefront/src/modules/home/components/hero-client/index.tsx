@@ -100,6 +100,7 @@ export default function HeroClient({
         ))}
       </div>
 
+      <div onMouseLeave={unspot}>
       <div
         className="cj-rail"
         dir="ltr"
@@ -108,10 +109,7 @@ export default function HeroClient({
         aria-label={featured}
         tabIndex={0}
         onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => {
-          setPaused(false)
-          unspot()
-        }}
+        onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={() => {
           setPaused(false)
@@ -178,6 +176,24 @@ export default function HeroClient({
             </button>
           )
         })}
+        <button
+          type="button"
+          aria-label={prevLabel}
+          onClick={() => go(-1)}
+          className="cj-rail-arrow cj-rail-arrow-prev"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          aria-label={nextLabel}
+          onClick={() => go(1)}
+          className="cj-rail-arrow cj-rail-arrow-next"
+        >
+          ›
+        </button>
+      </div>
+
         {shown !== null && (
           <div className="cj-rail-info" dir="auto" key={`info-${shown}`}>
             <div className="cj-rail-info-name">{slides[shown].name}</div>
@@ -201,22 +217,6 @@ export default function HeroClient({
             </div>
           </div>
         )}
-        <button
-          type="button"
-          aria-label={prevLabel}
-          onClick={() => go(-1)}
-          className="cj-rail-arrow cj-rail-arrow-prev"
-        >
-          ‹
-        </button>
-        <button
-          type="button"
-          aria-label={nextLabel}
-          onClick={() => go(1)}
-          className="cj-rail-arrow cj-rail-arrow-next"
-        >
-          ›
-        </button>
       </div>
 
       <div className="mx-auto mt-2 flex max-w-2xl flex-col items-center gap-3 text-center">
