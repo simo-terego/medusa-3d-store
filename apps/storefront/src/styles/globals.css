@@ -395,7 +395,7 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
 /* LAMSA rope hero: ALL women's cutouts visible small on ONE rope;
    hovered/tapped one spins 2 turns and grows with info + buttons */
 .cj-rail { position: relative; display: flex; flex-wrap: nowrap; align-items: flex-start;
-  justify-content: center; height: min(345px, 62vw); margin: 6px auto 0; max-width: 91%;
+  justify-content: center; height: min(345px, 62vw); margin: 6px auto 0; max-width: 80%;
   perspective: 1300px; touch-action: pan-y; outline-offset: 4px; padding: 0 2px; }
 .cj-rail-bar { position: absolute; top: 30px; left: 1%; right: 1%; height: 4px; border-radius: 999px;
   background: repeating-linear-gradient(115deg, #7a6a4f 0 7px, #57492f 7px 14px);
@@ -440,7 +440,7 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
 .cj-rail-cta { border-radius: 999px; background: #ccff00; color: #121216; padding: 13px 34px;
   font-weight: 900; font-size: 17px; box-shadow: 0 16px 38px rgba(204,255,0,.28); }
 @media (max-width: 768px) {
-  .cj-rail { flex-wrap: wrap; height: auto; padding-bottom: 34px; row-gap: 2px; }
+  .cj-rail { flex-wrap: wrap; height: auto; padding-bottom: 34px; row-gap: 2px; max-width: 98%; }
   .cj-rope-item { flex: 0 0 20%; height: 118px; margin: 26px -3px 0; }
   .cj-rail-bar { box-shadow: 0 146px 0 -1px #57492f, 0 3px 8px rgba(0,0,0,.6); }
   .cj-rope-shown { transform: scale(1.16); }
