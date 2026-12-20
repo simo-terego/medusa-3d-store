@@ -168,7 +168,7 @@ export default function HeroClient({
               className={`cj-rope-item${isSpot ? " cj-rail-spot" : hover === i ? " cj-rope-hover" : ""}${isShown ? " cj-rope-shown" : ""}`}
               style={{
                 zIndex: isSpot ? 15 : isShown ? 12 : 5,
-                opacity: spot !== null && !isSpot ? 0.45 : hover !== null && hover !== i && spot === null ? 0.75 : 1,
+                opacity: spot !== null && !isSpot ? 0.1 : hover !== null && hover !== i && spot === null ? 0.62 : 1,
                 transformOrigin:
                   i === 0 ? "18% 0" : i === n - 1 ? "82% 0" : "50% 0",
                 ["--sway-delay" as string]: `${(i % 5) * 0.7}s`,
