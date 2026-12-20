@@ -57,6 +57,8 @@ export default function HeroClient({
   // Spotlight: garment under cursor/finger spins 2 turns, grows center
   // stage and shows its info card + buttons; auto-rotate pauses.
   const [spot, setSpot] = useState<number | null>(null)
+  // Two-stage (Simo): hover grows a little only; click grows more + info
+  const [hover, setHover] = useState<number | null>(null)
   const [spinKey, setSpinKey] = useState(0)
   const drag = useRef<{ x: number; id: number } | null>(null)
   const slide = slides[active]
@@ -74,6 +76,20 @@ export default function HeroClient({
     })
   }, [])
   const unspot = useCallback(() => setSpot(null), [])
+  useEffect(() => {
+    if (spot === null) return
+    const close = (e: PointerEvent) => {
+      if (!(e.target as HTMLElement).closest(".cj-rail, .cj-rail-info"))
+        setSpot(null)
+    }
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setSpot(null)
+    document.addEventListener("pointerdown", close)
+    document.addEventListener("keydown", esc)
+    return () => {
+      document.removeEventListener("pointerdown", close)
+      document.removeEventListener("keydown", esc)
+    }
+  }, [spot])
 
   useEffect(() => {
     if (paused || spot !== null) return
@@ -100,7 +116,7 @@ export default function HeroClient({
         ))}
       </div>
 
-      <div onMouseLeave={unspot}>
+      <div onMouseLeave={() => setHover(null)}>
       <div
         className="cj-rail"
         dir="ltr"
@@ -144,13 +160,14 @@ export default function HeroClient({
               type="button"
               aria-label={s.name}
               aria-current={isShown}
-              onClick={() => spotlight(i)}
-              onMouseEnter={() => spotlight(i)}
-              onFocus={() => spotlight(i)}
-              className={`cj-rope-item${isSpot ? " cj-rail-spot" : ""}${isShown ? " cj-rope-shown" : ""}`}
+              onClick={() => (spot === i ? unspot() : spotlight(i))}
+              onMouseEnter={() => setHover(i)}
+              onMouseLeave={() => setHover(null)}
+              onFocus={() => setHover(i)}
+              className={`cj-rope-item${isSpot ? " cj-rail-spot" : hover === i ? " cj-rope-hover" : ""}${isShown ? " cj-rope-shown" : ""}`}
               style={{
                 zIndex: isSpot ? 15 : isShown ? 12 : 5,
-                opacity: spot !== null && !isSpot ? 0.45 : 1,
+                opacity: spot !== null && !isSpot ? 0.45 : hover !== null && hover !== i && spot === null ? 0.75 : 1,
                 transformOrigin:
                   i === 0 ? "18% 0" : i === n - 1 ? "82% 0" : "50% 0",
               }}
