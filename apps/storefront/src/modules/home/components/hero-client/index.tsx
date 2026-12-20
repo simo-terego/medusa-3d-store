@@ -215,6 +215,7 @@ export default function HeroClient({
           <div className="cj-rail-info" dir="auto" key={`info-${spot}`}>
             <div className="cj-rail-info-name">{slides[spot].name}</div>
             <div className="cj-rail-info-sub">{slides[spot].tagline}</div>
+            <div className="cj-rail-info-desc">{slides[spot].sub}</div>
             <div className="cj-rail-info-price" dir="ltr">
               {slides[spot].price}
             </div>
@@ -237,6 +238,8 @@ export default function HeroClient({
       </div>
 
       <div className="mx-auto mt-2 flex max-w-2xl flex-col items-center gap-3 text-center">
+        {spot === null && (
+          <>
         <p className="text-xs font-black uppercase tracking-[0.2em] text-[#8affd1]">
           ✦ {featured}
         </p>
@@ -274,6 +277,8 @@ export default function HeroClient({
             {seeAll}
           </LocalizedClientLink>
         </div>
+          </>
+        )}
         <div
           className="mt-1 flex items-center justify-center gap-2"
           role="tablist"

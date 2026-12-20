@@ -476,6 +476,7 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   to { opacity: 1; transform: translateY(0) scale(1); } }
 .cj-rail-info-name { font-size: 19px; font-weight: 900; color: #f2f2f2; line-height: 1.25; }
 .cj-rail-info-sub { margin-top: 2px; font-size: 14px; font-weight: 700; color: #8affd1; }
+.cj-rail-info-desc { margin: 4px auto 0; max-width: 440px; font-size: 13px; line-height: 1.6; color: #b8b8c0; }
 .cj-rail-info-price { margin-top: 2px; font-size: 22px; font-weight: 900; color: #ccff00; }
 .cj-rail-info-btns { margin-top: 8px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .cj-rail-info-order { border-radius: 999px; background: #ccff00; color: #121216;
