@@ -416,7 +416,7 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   will-change: transform, opacity; }
 .cj-rope-item .cj-rail-hook { height: 20px; }
 .cj-rope-item .cj-rail-hook::after { width: 34px; }
-.cj-rope-shown { transform: scale(1.16); }
+.cj-rope-shown { transform: scale(1.07); }
 .cj-rope-item.cj-rail-spot { transform: scale(1.45); }
 .cj-rail-hook { position: relative; flex: none; width: 3px; height: 30px; margin-top: -2px;
   background: linear-gradient(180deg, #8a8a94, #3a3a44); border-radius: 999px; }
@@ -442,7 +442,7 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   .cj-rail { flex-wrap: wrap; height: auto; padding-bottom: 34px; row-gap: 2px; }
   .cj-rope-item { flex: 0 0 20%; height: 118px; margin-top: 26px; }
   .cj-rail-bar { box-shadow: 0 146px 0 -1px #57492f, 0 3px 8px rgba(0,0,0,.6); }
-  .cj-rope-shown { transform: scale(1.22); }
+  .cj-rope-shown { transform: scale(1.1); }
   .cj-rope-item.cj-rail-spot { transform: scale(1.6); }
   .cj-rail-arrow { display: none; }
   .cj-rail-watermark { font-size: 92px; top: 30%; }

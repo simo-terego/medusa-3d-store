@@ -194,22 +194,22 @@ export default function HeroClient({
         </button>
       </div>
 
-        {shown !== null && (
-          <div className="cj-rail-info" dir="auto" key={`info-${shown}`}>
-            <div className="cj-rail-info-name">{slides[shown].name}</div>
-            <div className="cj-rail-info-sub">{slides[shown].tagline}</div>
+        {spot !== null && (
+          <div className="cj-rail-info" dir="auto" key={`info-${spot}`}>
+            <div className="cj-rail-info-name">{slides[spot].name}</div>
+            <div className="cj-rail-info-sub">{slides[spot].tagline}</div>
             <div className="cj-rail-info-price" dir="ltr">
-              {slides[shown].price}
+              {slides[spot].price}
             </div>
             <div className="cj-rail-info-btns">
               <LocalizedClientLink
-                href={slides[shown].href}
+                href={slides[spot].href}
                 className="cj-rail-info-order"
               >
-                {slides[shown].cta}
+                {slides[spot].cta}
               </LocalizedClientLink>
               <LocalizedClientLink
-                href={slides[shown].href}
+                href={slides[spot].href}
                 className="cj-rail-info-view"
               >
                 {viewLabel}
