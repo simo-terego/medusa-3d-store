@@ -54,12 +54,11 @@ export default function HeroClient({
   const n = slides.length
   const [active, setActive] = useState(initial)
   const [paused, setPaused] = useState(false)
-  // Spotlight: garment under cursor/finger spins 2 turns, grows center
-  // stage and shows its info card + buttons; auto-rotate pauses.
+  // Spotlight: clicked garment grows more (no spin) and shows its
+  // info card + buttons; auto-rotate pauses.
   const [spot, setSpot] = useState<number | null>(null)
   // Two-stage (Simo): hover grows a little only; click grows more + info
   const [hover, setHover] = useState<number | null>(null)
-  const [spinKey, setSpinKey] = useState(0)
   const drag = useRef<{ x: number; id: number } | null>(null)
   const slide = slides[active]
 
@@ -70,10 +69,7 @@ export default function HeroClient({
   const jump = useCallback((i: number) => setActive(i), [])
   const spotlight = useCallback((i: number) => {
     setActive(i)
-    setSpot((prev) => {
-      if (prev !== i) setSpinKey((k) => k + 1)
-      return i
-    })
+    setSpot(i)
   }, [])
   const unspot = useCallback(() => setSpot(null), [])
   useEffect(() => {
@@ -175,10 +171,7 @@ export default function HeroClient({
               }}
             >
               <span className="cj-rail-hook" aria-hidden="true" />
-              <span
-                key={isSpot ? `spin-${spinKey}` : "still"}
-                className={`cj-rail-spinwrap${isSpot ? " cj-rail-spin" : ""}`}
-              >
+              <span className="cj-rail-spinwrap">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={s.img}

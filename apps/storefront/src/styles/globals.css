@@ -393,7 +393,7 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
 @keyframes cj-tag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* LAMSA rope hero: ALL women's cutouts visible small on ONE rope;
-   hovered/tapped one spins 2 turns and grows with info + buttons */
+   hover grows a little, click grows more with info + buttons */
 .cj-rail { position: relative; display: flex; flex-wrap: nowrap; align-items: flex-start;
   justify-content: center; height: min(372px, 64vw); margin: 4px auto 0; max-width: 94%;
   transition: height .7s cubic-bezier(.22,1,.36,1);
@@ -418,9 +418,9 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   will-change: transform, opacity; }
 .cj-rope-item .cj-rail-hook { height: 20px; }
 .cj-rope-item .cj-rail-hook::after { width: 34px; }
-.cj-rope-shown { transform: scale(1.17); }
-.cj-rope-hover { transform: scale(1.36); }
-.cj-rope-item.cj-rail-spot { transform: scale(1.52); }
+.cj-rope-shown { transform: scale(1.08); }
+.cj-rope-hover { transform: scale(1.18); }
+.cj-rope-item.cj-rail-spot { transform: scale(1.38); }
 .cj-rail-hook { position: relative; flex: none; width: 3px; height: 30px; margin-top: -2px;
   background: linear-gradient(180deg, #8a8a94, #3a3a44); border-radius: 999px; }
 .cj-rail-hook::before { content: ""; position: absolute; top: -13px; left: 50%; width: 15px; height: 15px;
@@ -447,7 +447,7 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   .cj-rail-bar { box-shadow: 0 146px 0 -1px #57492f, 0 3px 8px rgba(0,0,0,.6); }
   .cj-rope-shown { transform: scale(1.16); }
   .cj-rope-hover { transform: scale(1.32); }
-  .cj-rope-item.cj-rail-spot { transform: scale(2.15); }
+  .cj-rope-item.cj-rail-spot { transform: scale(1.7); }
   .cj-rail-arrow { display: none; }
   .cj-rail-watermark { font-size: 92px; top: 30%; }
 }
@@ -469,38 +469,26 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
 @media (prefers-reduced-motion: reduce) { .cj-rail-img { animation: none; } .cj-rail { transition: none; } }
 
 
-/* Pinterest mechanics adapted (original): rigid bar, resting garments
-   narrow profile (scaleX), featured front ~2.2x width in place pushing
-   neighbours aside, crossfade/scaleX morph, no swing/bounce. */
+/* Rail mechanics (Simo 2026-12-20): rigid bar, garments near-natural
+   width (only slight profile, never squeezed), featured wider in place
+   pushing neighbours aside. No spin rotation at all. */
 .cj-rail-img { animation: none; }
-.cj-rope-item .cj-rail-spinwrap { transform: scaleX(.46); opacity: .82;
+.cj-rope-item .cj-rail-spinwrap { transform: scaleX(.8); opacity: .88;
   transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
-.cj-rope-shown { flex-grow: 2.15; }
+.cj-rope-shown { flex-grow: 1.55; }
 .cj-rope-shown .cj-rail-spinwrap { transform: scaleX(1); opacity: 1; }
-.cj-rope-hover { flex-grow: 1.5; }
-.cj-rope-hover .cj-rail-spinwrap { transform: scaleX(.78); opacity: 1; }
-.cj-rope-item.cj-rail-spot { flex-grow: 3.4; }
+.cj-rope-hover { flex-grow: 1.35; }
+.cj-rope-hover .cj-rail-spinwrap { transform: scaleX(.93); opacity: 1; }
+.cj-rope-item.cj-rail-spot { flex-grow: 2.5; }
 .cj-rope-item.cj-rail-spot .cj-rail-spinwrap { transform: scaleX(1); opacity: 1; }
-.cj-rail-spin { animation: cj-rail-morph .5s cubic-bezier(.22,1,.36,1); }
-@keyframes cj-rail-morph {
-  0% { transform: scaleX(.46); opacity: .55; }
-  60% { transform: scaleX(1.06); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 1; } }
 @media (max-width: 768px) {
   .cj-rope-shown, .cj-rope-hover, .cj-rope-item.cj-rail-spot { flex-grow: 0; }
-  .cj-rope-item .cj-rail-spinwrap { transform: scaleX(.62); }
+  .cj-rope-item .cj-rail-spinwrap { transform: scaleX(.85); }
   .cj-rope-shown .cj-rail-spinwrap, .cj-rope-item.cj-rail-spot .cj-rail-spinwrap { transform: scaleX(1); }
 }
 
-/* Rail spotlight: hovered/tapped garment spins 2 turns + grows, info card */
-.cj-rail-spinwrap { flex: 1; min-height: 0; display: flex; justify-content: center;
-  transform-style: preserve-3d; }
-.cj-rail-spin { animation: cj-rail-spin2 1.5s cubic-bezier(.22,1,.36,1); }
-@keyframes cj-rail-spin2 {
-  0% { transform: rotateY(0deg) scale(1); }
-  55% { transform: rotateY(430deg) scale(1.05); }
-  100% { transform: rotateY(720deg) scale(1); }
-}
+/* Rail spotlight: clicked garment grows more, info card + buttons */
+.cj-rail-spinwrap { flex: 1; min-height: 0; display: flex; justify-content: center; }
 .cj-rail-spot .cj-rail-img {
   filter: drop-shadow(0 34px 40px rgba(0,0,0,.7)) drop-shadow(0 0 34px rgba(204,255,0,.38)); }
 .cj-rail-spot .cj-rail-shadow { width: 78%; }
@@ -526,5 +514,5 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   background: #1a1a20; color: #f2f2f2; padding: 9px 18px; font-weight: 900; font-size: 14px; }
 .cj-rail-info-view:hover { border-color: rgba(204,255,0,.6); color: #ccff00; }
 @media (prefers-reduced-motion: reduce) {
-  .cj-rail-spin, .cj-rail-info { animation: none; }
+  .cj-rail-info { animation: none; }
 }
