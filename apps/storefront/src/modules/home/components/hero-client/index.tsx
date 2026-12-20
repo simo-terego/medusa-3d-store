@@ -34,6 +34,8 @@ export default function HeroClient({
   prevLabel,
   nextLabel,
   newLabel,
+  viewLabel,
+  hoverHint,
 }: {
   slides: HeroSlide[]
   initial: number
@@ -46,10 +48,16 @@ export default function HeroClient({
   prevLabel: string
   nextLabel: string
   newLabel: string
+  viewLabel: string
+  hoverHint: string
 }) {
   const n = slides.length
   const [active, setActive] = useState(initial)
   const [paused, setPaused] = useState(false)
+  // Spotlight: garment under cursor/finger spins 2 turns, grows center
+  // stage and shows its info card + buttons; auto-rotate pauses.
+  const [spot, setSpot] = useState<number | null>(null)
+  const [spinKey, setSpinKey] = useState(0)
   const [loaded, setLoaded] = useState<Set<number>>(
     () =>
       new Set(
@@ -64,6 +72,14 @@ export default function HeroClient({
     [n]
   )
   const jump = useCallback((i: number) => setActive(i), [])
+  const spotlight = useCallback((i: number) => {
+    setActive(i)
+    setSpot((prev) => {
+      if (prev !== i) setSpinKey((k) => k + 1)
+      return i
+    })
+  }, [])
+  const unspot = useCallback(() => setSpot(null), [])
 
   useEffect(() => {
     setLoaded((prev) => {
@@ -74,11 +90,11 @@ export default function HeroClient({
   }, [active, n])
 
   useEffect(() => {
-    if (paused) return
+    if (paused || spot !== null) return
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const id = setInterval(() => go(1), 4200)
     return () => clearInterval(id)
-  }, [paused, go, active])
+  }, [paused, go, active, spot])
 
   const offsetOf = (i: number) => {
     let d = i - active
@@ -111,9 +127,15 @@ export default function HeroClient({
         aria-label={featured}
         tabIndex={0}
         onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
+        onMouseLeave={() => {
+          setPaused(false)
+          unspot()
+        }}
         onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
+        onBlur={() => {
+          setPaused(false)
+          unspot()
+        }}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") go(1)
           if (e.key === "ArrowLeft") go(-1)
@@ -138,18 +160,21 @@ export default function HeroClient({
           const d = offsetOf(i)
           const ad = Math.abs(d)
           if (ad > 2) return null
+          const isSpot = spot === i
           return (
             <button
               key={s.img}
               type="button"
               aria-label={s.name}
               aria-current={d === 0}
-              onClick={() => jump(i)}
-              className="cj-rail-item"
+              onClick={() => spotlight(i)}
+              onMouseEnter={() => spotlight(i)}
+              onFocus={() => spotlight(i)}
+              className={`cj-rail-item${isSpot ? " cj-rail-spot" : ""}`}
               style={{
-                transform: `translateX(calc(-50% + ${d} * var(--rail-gap))) translateY(${ad * 14}px) scale(${1 - ad * 0.21}) rotateY(${-d * 34}deg)`,
-                opacity: 1 - ad * 0.34,
-                zIndex: 10 - ad,
+                transform: `translateX(calc(-50% + ${d} * var(--rail-gap))) translateY(${isSpot ? -6 : ad * 14}px) scale(${isSpot ? 1.16 : 1 - ad * 0.21}) rotateY(${isSpot ? 0 : -d * 34}deg)`,
+                opacity: spot !== null && !isSpot ? 0.32 : 1 - ad * 0.34,
+                zIndex: isSpot ? 15 : 10 - ad,
                 filter:
                   ad === 0
                     ? undefined
@@ -162,21 +187,49 @@ export default function HeroClient({
                   {newLabel}
                 </span>
               )}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={loaded.has(i) ? s.img : undefined}
-                alt={s.name}
-                width={s.w}
-                height={1200}
-                loading={d === 0 ? "eager" : "lazy"}
-                fetchPriority={d === 0 ? "high" : "low"}
-                draggable={false}
-                className="cj-rail-img"
-              />
+              <span
+                key={isSpot ? `spin-${spinKey}` : "still"}
+                className={`cj-rail-spinwrap${isSpot ? " cj-rail-spin" : ""}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={loaded.has(i) ? s.img : undefined}
+                  alt={s.name}
+                  width={s.w}
+                  height={1200}
+                  loading={d === 0 ? "eager" : "lazy"}
+                  fetchPriority={d === 0 ? "high" : "low"}
+                  draggable={false}
+                  className="cj-rail-img"
+                />
+              </span>
               <span className="cj-rail-shadow" aria-hidden="true" />
             </button>
           )
         })}
+        {spot !== null && (
+          <div className="cj-rail-info" dir="auto" key={`info-${spot}`}>
+            <div className="cj-rail-info-name">{slides[spot].name}</div>
+            <div className="cj-rail-info-sub">{slides[spot].tagline}</div>
+            <div className="cj-rail-info-price" dir="ltr">
+              {slides[spot].price}
+            </div>
+            <div className="cj-rail-info-btns">
+              <LocalizedClientLink
+                href={slides[spot].href}
+                className="cj-rail-info-order"
+              >
+                {slides[spot].cta}
+              </LocalizedClientLink>
+              <LocalizedClientLink
+                href={slides[spot].href}
+                className="cj-rail-info-view"
+              >
+                {viewLabel}
+              </LocalizedClientLink>
+            </div>
+          </div>
+        )}
         <button
           type="button"
           aria-label={prevLabel}
@@ -254,7 +307,7 @@ export default function HeroClient({
             />
           ))}
         </div>
-        <p className="text-xs text-[#8a8a94]">✦ {dragHint}</p>
+        <p className="text-xs text-[#8a8a94]">✦ {hoverHint} · {dragHint}</p>
         <div className="mt-2 grid w-full max-w-xl grid-cols-3 gap-3">
           {stats.map((s) => (
             <div

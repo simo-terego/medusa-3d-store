@@ -58,6 +58,8 @@ const Hero = async () => {
         prevLabel={strings.railPrev}
         nextLabel={strings.railNext}
         newLabel={strings.railNew}
+        viewLabel={strings.railView}
+        hoverHint={strings.railHover}
       />
 
       <div className="cj-marquee" aria-hidden="true">
