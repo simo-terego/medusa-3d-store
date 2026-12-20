@@ -392,58 +392,63 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
 
 @keyframes cj-tag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* LAMSA rail hero: women's cutouts hanging on a rail (original) */
-.cj-rail { --rail-gap: clamp(150px, 24vw, 300px); position: relative; height: min(560px, 118vw);
-  margin-top: 10px; perspective: 1300px; touch-action: pan-y; cursor: grab; outline-offset: 4px; }
-.cj-rail:active { cursor: grabbing; }
-.cj-rail-bar { position: absolute; top: 34px; left: 2%; right: 2%; height: 7px; border-radius: 999px;
-  background: linear-gradient(180deg, #55555f, #26262e 55%, #17171d);
-  box-shadow: 0 3px 10px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.35); }
-.cj-rail-bar::before, .cj-rail-bar::after { content: ""; position: absolute; top: -7px; width: 20px; height: 20px;
-  border-radius: 999px; background: radial-gradient(circle at 35% 30%, #6a6a76, #23232c 70%);
+/* LAMSA rope hero: ALL women's cutouts visible small on ONE rope;
+   hovered/tapped one spins 2 turns and grows with info + buttons */
+.cj-rail { position: relative; display: flex; flex-wrap: nowrap; align-items: flex-start;
+  justify-content: space-between; height: min(470px, 62vw); margin-top: 6px;
+  perspective: 1300px; touch-action: pan-y; outline-offset: 4px; padding: 0 6px; }
+.cj-rail-bar { position: absolute; top: 30px; left: 1%; right: 1%; height: 4px; border-radius: 999px;
+  background: repeating-linear-gradient(115deg, #7a6a4f 0 7px, #57492f 7px 14px);
+  box-shadow: 0 3px 8px rgba(0,0,0,.6); }
+.cj-rail-bar::before, .cj-rail-bar::after { content: ""; position: absolute; top: -6px; width: 16px; height: 16px;
+  border-radius: 999px; background: radial-gradient(circle at 35% 30%, #8a7a5c, #3d3320 70%);
   border: 1px solid rgba(204,255,0,.35); }
-.cj-rail-bar::before { left: -6px; } .cj-rail-bar::after { right: -6px; }
-.cj-rail-glow { position: absolute; inset: 6% 22% 18%; border-radius: 999px; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(204,255,0,.30), rgba(204,255,0,.08) 58%, transparent 74%);
-  filter: blur(20px); }
-.cj-rail-watermark { position: absolute; top: 12%; left: 50%; transform: translateX(-50%);
-  font-size: clamp(110px, 16vw, 200px); font-weight: 900; line-height: 1; white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 1.5px rgba(204,255,0,.16); pointer-events: none; }
-.cj-rail-item { position: absolute; top: 34px; left: 50%; height: calc(100% - 34px); width: min(340px, 62vw);
+.cj-rail-bar::before { left: -4px; } .cj-rail-bar::after { right: -4px; }
+.cj-rail-glow { position: absolute; inset: 8% 30% 30%; border-radius: 999px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(204,255,0,.22), transparent 74%); filter: blur(22px); }
+.cj-rail-watermark { position: absolute; top: 16%; left: 50%; transform: translateX(-50%);
+  font-size: clamp(100px, 15vw, 190px); font-weight: 900; line-height: 1; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(204,255,0,.13); pointer-events: none; }
+.cj-rope-item { position: relative; flex: 1 1 0; min-width: 0; height: 300px; margin-top: 30px;
   display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0;
-  transform-style: preserve-3d; transition: transform .75s cubic-bezier(.22,1,.36,1), opacity .75s ease, filter .75s ease;
+  transform-style: preserve-3d; cursor: pointer;
+  transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .5s ease, filter .5s ease;
   will-change: transform, opacity; }
+.cj-rope-item .cj-rail-hook { height: 20px; }
+.cj-rope-item .cj-rail-hook::after { width: 34px; }
+.cj-rope-shown { transform: scale(1.5); }
+.cj-rope-item.cj-rail-spot { transform: scale(2.15); }
 .cj-rail-hook { position: relative; flex: none; width: 3px; height: 30px; margin-top: -2px;
   background: linear-gradient(180deg, #8a8a94, #3a3a44); border-radius: 999px; }
-.cj-rail-hook::before { content: ""; position: absolute; top: -13px; left: 50%; width: 17px; height: 17px;
+.cj-rail-hook::before { content: ""; position: absolute; top: -13px; left: 50%; width: 15px; height: 15px;
   border: 3px solid #8a8a94; border-bottom-color: transparent; border-radius: 999px;
   transform: translateX(-50%) rotate(38deg); }
 .cj-rail-hook::after { content: ""; position: absolute; bottom: -3px; left: 50%; width: 58px; height: 12px;
   border-top: 3px solid #55555f; border-radius: 50%; transform: translateX(-50%); }
 .cj-rail-img { flex: 1; min-height: 0; height: 100%; width: auto; max-width: 100%; object-fit: contain;
   pointer-events: none; user-select: none;
-  filter: drop-shadow(0 26px 32px rgba(0,0,0,.62)) drop-shadow(0 0 22px rgba(204,255,0,.14)); }
-.cj-rail-shadow { flex: none; width: 62%; height: 26px; margin-top: -8px; border-radius: 999px;
+  filter: drop-shadow(0 18px 22px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(204,255,0,.12)); }
+.cj-rail-shadow { flex: none; width: 62%; height: 18px; margin-top: -6px; border-radius: 999px;
   background: radial-gradient(closest-side, rgba(0,0,0,.72), transparent 72%); filter: blur(5px); }
-.cj-rail-new { position: absolute; top: 52px; right: 6%; z-index: 2; border-radius: 999px; padding: 5px 13px;
-  background: #ccff00; color: #121216; font-size: 13px; font-weight: 900;
-  box-shadow: 0 10px 26px rgba(204,255,0,.35); animation: cj-float 4.5s ease-in-out infinite; }
-.cj-rail-arrow { position: absolute; top: 52%; z-index: 20; width: 48px; height: 48px; border-radius: 999px;
+.cj-rail-arrow { position: absolute; top: 46%; z-index: 20; width: 44px; height: 44px; border-radius: 999px;
   background: rgba(26,26,32,.9); border: 1px solid rgba(204,255,0,.55); color: #ccff00;
-  font-size: 30px; line-height: 1; font-weight: 900; backdrop-filter: blur(6px);
+  font-size: 28px; line-height: 1; font-weight: 900; backdrop-filter: blur(6px);
   box-shadow: 0 14px 34px rgba(0,0,0,.55); transition: filter .2s ease, transform .2s ease; }
 .cj-rail-arrow:hover { filter: brightness(1.25); transform: scale(1.07); }
-.cj-rail-arrow-prev { left: 6px; } .cj-rail-arrow-next { right: 6px; }
+.cj-rail-arrow-prev { left: 2px; } .cj-rail-arrow-next { right: 2px; }
 .cj-rail-cta { border-radius: 999px; background: #ccff00; color: #121216; padding: 13px 34px;
   font-weight: 900; font-size: 17px; box-shadow: 0 16px 38px rgba(204,255,0,.28); }
-@media (max-width: 640px) {
-  .cj-rail { --rail-gap: 44vw; height: 108vw; }
-  .cj-rail-item { width: 58vw; }
-  .cj-rail-arrow { width: 40px; height: 40px; font-size: 24px; }
+@media (max-width: 768px) {
+  .cj-rail { flex-wrap: wrap; height: auto; padding-bottom: 150px; row-gap: 6px; }
+  .cj-rope-item { flex: 0 0 20%; height: 150px; margin-top: 26px; }
+  .cj-rail-bar { box-shadow: 0 182px 0 -1px #57492f, 0 3px 8px rgba(0,0,0,.6); }
+  .cj-rope-shown { transform: scale(1.7); }
+  .cj-rope-item.cj-rail-spot { transform: scale(2.5); }
+  .cj-rail-arrow { display: none; }
+  .cj-rail-watermark { font-size: 92px; top: 30%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cj-rail-item, .cj-rail-arrow { transition: none; }
-  .cj-rail-new { animation: none; }
+  .cj-rope-item, .cj-rail-arrow { transition: none; }
 }
 
 /* Rail spotlight: hovered/tapped garment spins 2 turns + grows, info card */

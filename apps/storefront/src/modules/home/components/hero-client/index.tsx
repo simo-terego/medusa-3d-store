@@ -58,12 +58,6 @@ export default function HeroClient({
   // stage and shows its info card + buttons; auto-rotate pauses.
   const [spot, setSpot] = useState<number | null>(null)
   const [spinKey, setSpinKey] = useState(0)
-  const [loaded, setLoaded] = useState<Set<number>>(
-    () =>
-      new Set(
-        [-2, -1, 0, 1, 2].map((d) => (initial + d + n) % n)
-      )
-  )
   const drag = useRef<{ x: number; id: number } | null>(null)
   const slide = slides[active]
 
@@ -82,26 +76,13 @@ export default function HeroClient({
   const unspot = useCallback(() => setSpot(null), [])
 
   useEffect(() => {
-    setLoaded((prev) => {
-      const next = new Set(prev)
-      ;[-2, -1, 0, 1, 2].forEach((d) => next.add((active + d + n) % n))
-      return next.size === prev.size ? prev : next
-    })
-  }, [active, n])
-
-  useEffect(() => {
     if (paused || spot !== null) return
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const id = setInterval(() => go(1), 4200)
     return () => clearInterval(id)
   }, [paused, go, active, spot])
 
-  const offsetOf = (i: number) => {
-    let d = i - active
-    if (d > n / 2) d -= n
-    if (d < -n / 2) d += n
-    return d
-  }
+  const shown = spot ?? active
 
   return (
     <div className="content-container relative py-8 small:py-12">
@@ -157,48 +138,38 @@ export default function HeroClient({
           لمسة
         </div>
         {slides.map((s, i) => {
-          const d = offsetOf(i)
-          const ad = Math.abs(d)
-          if (ad > 2) return null
           const isSpot = spot === i
+          const isShown = shown === i
           return (
             <button
               key={s.img}
               type="button"
               aria-label={s.name}
-              aria-current={d === 0}
+              aria-current={isShown}
               onClick={() => spotlight(i)}
               onMouseEnter={() => spotlight(i)}
               onFocus={() => spotlight(i)}
-              className={`cj-rail-item${isSpot ? " cj-rail-spot" : ""}`}
+              className={`cj-rope-item${isSpot ? " cj-rail-spot" : ""}${isShown ? " cj-rope-shown" : ""}`}
               style={{
-                transform: `translateX(calc(-50% + ${d} * var(--rail-gap))) translateY(${isSpot ? -6 : ad * 14}px) scale(${isSpot ? 1.16 : 1 - ad * 0.21}) rotateY(${isSpot ? 0 : -d * 34}deg)`,
-                opacity: spot !== null && !isSpot ? 0.32 : 1 - ad * 0.34,
-                zIndex: isSpot ? 15 : 10 - ad,
-                filter:
-                  ad === 0
-                    ? undefined
-                    : `brightness(${1 - ad * 0.22}) saturate(${1 - ad * 0.25})`,
+                zIndex: isSpot ? 15 : isShown ? 12 : 5,
+                opacity: spot !== null && !isSpot ? 0.45 : 1,
+                transformOrigin:
+                  i === 0 ? "18% 0" : i === n - 1 ? "82% 0" : "50% 0",
               }}
             >
               <span className="cj-rail-hook" aria-hidden="true" />
-              {d === 0 && (
-                <span className="cj-rail-new" dir="auto">
-                  {newLabel}
-                </span>
-              )}
               <span
                 key={isSpot ? `spin-${spinKey}` : "still"}
                 className={`cj-rail-spinwrap${isSpot ? " cj-rail-spin" : ""}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={loaded.has(i) ? s.img : undefined}
+                  src={s.img}
                   alt={s.name}
                   width={s.w}
                   height={1200}
-                  loading={d === 0 ? "eager" : "lazy"}
-                  fetchPriority={d === 0 ? "high" : "low"}
+                  loading={i === initial ? "eager" : "lazy"}
+                  fetchPriority={i === initial ? "high" : "low"}
                   draggable={false}
                   className="cj-rail-img"
                 />
@@ -207,22 +178,22 @@ export default function HeroClient({
             </button>
           )
         })}
-        {spot !== null && (
-          <div className="cj-rail-info" dir="auto" key={`info-${spot}`}>
-            <div className="cj-rail-info-name">{slides[spot].name}</div>
-            <div className="cj-rail-info-sub">{slides[spot].tagline}</div>
+        {shown !== null && (
+          <div className="cj-rail-info" dir="auto" key={`info-${shown}`}>
+            <div className="cj-rail-info-name">{slides[shown].name}</div>
+            <div className="cj-rail-info-sub">{slides[shown].tagline}</div>
             <div className="cj-rail-info-price" dir="ltr">
-              {slides[spot].price}
+              {slides[shown].price}
             </div>
             <div className="cj-rail-info-btns">
               <LocalizedClientLink
-                href={slides[spot].href}
+                href={slides[shown].href}
                 className="cj-rail-info-order"
               >
-                {slides[spot].cta}
+                {slides[shown].cta}
               </LocalizedClientLink>
               <LocalizedClientLink
-                href={slides[spot].href}
+                href={slides[shown].href}
                 className="cj-rail-info-view"
               >
                 {viewLabel}
