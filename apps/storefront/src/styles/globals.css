@@ -460,7 +460,7 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
 .cj-rope-hover .cj-rail-img, .cj-rail-spot .cj-rail-img { animation-play-state: paused; }
 .cj-rail-floor { position: absolute; left: 4%; right: 4%; bottom: 26px; height: 1px; pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(204,255,0,.28), rgba(255,255,255,.14), rgba(204,255,0,.28), transparent); }
-.cj-rail-new { position: absolute; top: 34px; inset-inline-end: 6%; z-index: 3; border-radius: 999px;
+.cj-rail-new { position: absolute; top: 34px; left: 60%; z-index: 3; border-radius: 999px;
   background: #ccff00; color: #121216; font-size: 10px; font-weight: 900; padding: 2px 8px;
   box-shadow: 0 8px 20px rgba(204,255,0,.35); animation: cj-tag-in .4s ease; }
 .cj-rope-item:focus-visible { outline: 2px solid #ccff00; outline-offset: 3px; border-radius: 14px; }
