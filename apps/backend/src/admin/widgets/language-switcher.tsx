@@ -10,26 +10,24 @@ const LANGS = [
 
 
 const SIDEBAR_CSS = `
-nav.py-3 { display: flex; flex-direction: column; }
-nav.py-3 > div { display: contents; }
 nav.py-3 a svg { width: 18px; height: 18px; flex: none; }
-nav.py-3 div.w-full:has(> a[href="/app/orders"]) { display: none !important; }
-nav.py-3 div.w-full:has(> a[href="/app/cod"]) { order: 1; }
-nav.py-3 div.w-full:has(> a[href="/app/cod-orders"]) { order: 2; }
-nav.py-3 div.w-full:has(> a[href="/app/cod-alerts"]) { order: 3; }
-nav.py-3 div.w-full:has(> a[href="/app/cod-profits"]) { order: 4; }
-nav.py-3 div.w-full:has(> a[href="/app/cod-products"]) { order: 5; }
-nav.py-3 div.w-full:has(> a[href="/app/cod-customers"]) { order: 6; }
-nav.py-3 div.w-full:has(> a[href="/app/cod-analytics"]) { order: 7; }
-nav.py-3 div.w-full:has(> a[href="/app/cod-sync"]) { order: 8; }
-nav.py-3 div.w-full:has(> a[href="/app/store-settings"]) { order: 9; }
-nav.py-3 div.w-full:has(> a[href="/app/pixels"]) { order: 10; }
-nav.py-3 div.w-full:has(> a[href="/app/products"]) { order: 11; }
-nav.py-3 div.w-full:has(> a[href="/app/inventory"]) { order: 12; }
-nav.py-3 div.w-full:has(> a[href="/app/customers"]) { order: 13; }
-nav.py-3 div.w-full:has(> a[href="/app/promotions"]) { order: 14; }
-nav.py-3 div.w-full:has(> a[href="/app/price-lists"]) { order: 15; }
-nav.py-3 div.w-full:has(> a[href="/app/settings"]) { order: 16; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/orders"]) { display: none !important; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod"]) { order: 1; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-orders"]) { order: 2; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-alerts"]) { order: 3; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-profits"]) { order: 4; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-products"]) { order: 5; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-customers"]) { order: 6; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-analytics"]) { order: 7; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-sync"]) { order: 8; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/store-settings"]) { order: 9; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/pixels"]) { order: 10; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/products"]) { order: 11; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/inventory"]) { order: 12; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/customers"]) { order: 13; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/promotions"]) { order: 14; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/price-lists"]) { order: 15; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/settings"]) { order: 16; }
 `
 
 const LanguageSwitcher = () => {

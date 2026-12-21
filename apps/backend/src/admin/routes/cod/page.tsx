@@ -13,7 +13,7 @@ const STAGE: Record<Lang, Record<string,string>> = {
 }
 const COLOR: Record<string,string> = { new:"#38bdf8", calling:"#facc15", confirmed:"#a3e635", ready_to_ship:"#34d399", dispatched:"#818cf8", delivered:"#22c55e", returned:"#fb923c", cancelled:"#f87171" }
 const T: Record<Lang, any> = {
-  ar: { title:"COD — الطلبات والفلوس", sub:"أكّد بالتيليفون، صيفط، واجمع الفلوس عند التوصيل. كلشي في بلاصة وحدة.", refresh:"تحديث", loading:"كنحمّل لوحة COD…", error:"وقع مشكل", retry:"عاود المحاولة", all:"الكل", orders:"الطلبات", search:"قلّب بالاسم، التيليفون، المدينة ولا رقم الطلب…", customer:"زبون", phoneRisk:"خطر الهاتف", shipping:"توصيل", called:"عيّطت", call:"اتصال", whatsapp:"واتساب", none:"حتى طلب ما كاين بهاد الفلتر.", kToday:"طلبات اليوم", kTodayH:"طلب جديد دخل اليوم", kConf:"تأكدو", kConfH:"جاهزين ولا في الطريق", kDel:"توصلو وتخلصو", kCash:"فلوس في الطريق", kCashH:"غادي تجمع عند التوصيل", kNet:"الصافي بعد التوصيل",
+  ar: { title:"COD — الطلبات والفلوس", sub:"أكّد بالتيليفون، صيفط، واجمع الفلوس عند التوصيل. كلشي في بلاصة وحدة.", refresh:"تحديث", liveNow:"مباشر", loading:"كنحمّل لوحة COD…", error:"وقع مشكل", retry:"عاود المحاولة", all:"الكل", orders:"الطلبات", search:"قلّب بالاسم، التيليفون، المدينة ولا رقم الطلب…", customer:"زبون", phoneRisk:"خطر الهاتف", shipping:"توصيل", called:"عيّطت", call:"اتصال", whatsapp:"واتساب", none:"حتى طلب ما كاين بهاد الفلتر.", kToday:"طلبات اليوم", kTodayH:"طلب جديد دخل اليوم", kConf:"تأكدو", kConfH:"جاهزين ولا في الطريق", kDel:"توصلو وتخلصو", kCash:"فلوس في الطريق", kCashH:"غادي تجمع عند التوصيل", kNet:"الصافي بعد التوصيل",
     analytics:"التحليلات — آخر 14 يوم", sales:"المبيعات", confRate:"نسبة التأكيد", delRate:"نسبة التوصيل", retRate:"نسبة الإرجاع", canRate:"نسبة الإلغاء", aov:"متوسط الطلب", topProducts:"أكثر المنتجات مبيعاً", topCities:"أكثر المدن طلباً",
     customers:"الزبناء", custOrders:"طلب", custDelivered:"توصل", spent:"خلّص", returns:"الإرجاعات", noReturns:"حتى إرجاع ما كاين 🎉",
     products:"المنتجات — الربح والصور", published:"منشور", draft:"مسودة", photos:"صور", needPhotos:"خاص بزاف ديال الصور", price:"ثمن", cost:"كلفة", margin:"هامش", commission:"عمولة", stock:"ستوك", lowStock:"تنبيه ستوك قليل",
@@ -27,7 +27,7 @@ affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)"
     msgConfirm:(n:string,id:any,total:string)=>`سلام ${n}، معاك لمسة. الطلب #${id} بمبلغ ${total}، الدفع عند الاستلام. واش نأكدو الطلب؟`,
     msgShipped:(n:string,id:any)=>`سلام ${n}، الطلب #${id} تصيفط وغادي يوصلك في 24–48 ساعة. الدفع عند الاستلام.`,
     msgDelivered:(n:string)=>`سلام ${n}، شكراً على ثقتك في لمسة! إلا عجبك المنتج، مرحبا بيك في أي وقت.` },
-  fr: { title:"COD — Commandes et argent", sub:"Confirmer par téléphone, expédier, encaisser à la livraison. Tout au même endroit.", refresh:"Actualiser", loading:"Chargement du tableau COD…", error:"Un problème est survenu", retry:"Réessayer", all:"Tout", orders:"Commandes", search:"Rechercher par nom, téléphone, ville ou n°…", customer:"Client", phoneRisk:"Risque tél.", shipping:"Livraison", called:"Appelé", call:"Appeler", whatsapp:"WhatsApp", none:"Aucune commande avec ce filtre.", kToday:"Commandes du jour", kTodayH:"Entrées aujourd'hui", kConf:"Confirmées", kConfH:"Prêtes ou en route", kDel:"Livrées et payées", kCash:"Argent en route", kCashH:"À encaisser à la livraison", kNet:"Net après livraison",
+  fr: { title:"COD — Commandes et argent", sub:"Confirmer par téléphone, expédier, encaisser à la livraison. Tout au même endroit.", refresh:"Actualiser", liveNow:"En direct", loading:"Chargement du tableau COD…", error:"Un problème est survenu", retry:"Réessayer", all:"Tout", orders:"Commandes", search:"Rechercher par nom, téléphone, ville ou n°…", customer:"Client", phoneRisk:"Risque tél.", shipping:"Livraison", called:"Appelé", call:"Appeler", whatsapp:"WhatsApp", none:"Aucune commande avec ce filtre.", kToday:"Commandes du jour", kTodayH:"Entrées aujourd'hui", kConf:"Confirmées", kConfH:"Prêtes ou en route", kDel:"Livrées et payées", kCash:"Argent en route", kCashH:"À encaisser à la livraison", kNet:"Net après livraison",
     analytics:"Analyses — 14 derniers jours", sales:"Ventes", confRate:"Taux de confirmation", delRate:"Taux de livraison", retRate:"Taux de retour", canRate:"Taux d'annulation", aov:"Panier moyen", topProducts:"Produits les plus vendus", topCities:"Villes les plus actives",
     customers:"Clients", custOrders:"commande(s)", custDelivered:"livrée(s)", spent:"payé", returns:"Retours", noReturns:"Aucun retour 🎉",
     products:"Produits — marge et photos", published:"Publié", draft:"Brouillon", photos:"photos", needPhotos:"il faut plus de photos", price:"Prix", cost:"Coût", margin:"Marge", commission:"Commission", stock:"Stock", lowStock:"Alerte stock faible",
@@ -41,7 +41,7 @@ affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)"
     msgConfirm:(n:string,id:any,total:string)=>`Bonjour ${n}, LAMSA. Commande #${id} de ${total}, paiement à la livraison. On confirme ?`,
     msgShipped:(n:string,id:any)=>`Bonjour ${n}, commande #${id} expédiée, livraison sous 24–48h. Paiement à la livraison.`,
     msgDelivered:(n:string)=>`Bonjour ${n}, merci pour votre confiance en LAMSA !` },
-  en: { title:"COD — Orders & money", sub:"Confirm by phone, ship, collect cash on delivery. Everything in one place.", refresh:"Refresh", loading:"Loading COD dashboard…", error:"Something went wrong", retry:"Retry", all:"All", orders:"Orders", search:"Search name, phone, city or order #…", customer:"Customer", phoneRisk:"Phone risk", shipping:"Shipping", called:"Called", call:"Call", whatsapp:"WhatsApp", none:"No orders with this filter.", kToday:"Orders today", kTodayH:"New today", kConf:"Confirmed", kConfH:"Ready or on the way", kDel:"Delivered & paid", kCash:"Cash on the way", kCashH:"To collect on delivery", kNet:"Net after shipping",
+  en: { title:"COD — Orders & money", sub:"Confirm by phone, ship, collect cash on delivery. Everything in one place.", refresh:"Refresh", liveNow:"Live", loading:"Loading COD dashboard…", error:"Something went wrong", retry:"Retry", all:"All", orders:"Orders", search:"Search name, phone, city or order #…", customer:"Customer", phoneRisk:"Phone risk", shipping:"Shipping", called:"Called", call:"Call", whatsapp:"WhatsApp", none:"No orders with this filter.", kToday:"Orders today", kTodayH:"New today", kConf:"Confirmed", kConfH:"Ready or on the way", kDel:"Delivered & paid", kCash:"Cash on the way", kCashH:"To collect on delivery", kNet:"Net after shipping",
     analytics:"Analytics — last 14 days", sales:"Sales", confRate:"Confirmation rate", delRate:"Delivery rate", retRate:"Return rate", canRate:"Cancel rate", aov:"Average order", topProducts:"Top products", topCities:"Top cities",
     customers:"Customers", custOrders:"order(s)", custDelivered:"delivered", spent:"paid", returns:"Returns", noReturns:"No returns 🎉",
     products:"Products — margin & photos", published:"Published", draft:"Draft", photos:"photos", needPhotos:"needs more photos", price:"Price", cost:"Cost", margin:"Margin", commission:"Commission", stock:"Stock", lowStock:"Low stock alert",
@@ -134,10 +134,19 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
   const [tasks, setTasks] = useState<any[]>(() => { try { return JSON.parse(localStorage.getItem("cod_admin_tasks") || "[]") } catch { return [] } })
   const [newTask, setNewTask] = useState("")
   const saveTasks = (x:any[]) => { setTasks(x); try { localStorage.setItem("cod_admin_tasks", JSON.stringify(x)) } catch {} }
-  const load = () => fetch("/admin/cod", { credentials:"include" })
+  const load = (silent = false) => fetch("/admin/cod", { credentials:"include" })
     .then(async r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() })
-    .then(setData).catch(e => setErr(String(e)))
-  useEffect(() => { load(); const id = setInterval(load, 30000); return () => clearInterval(id) }, [])
+    .then(d => { setData(d); setErr("") }).catch(e => { if (!silent) setErr(String(e)) })
+  // Real-time: silent auto-refresh every 7s + on focus/visibility, no reload,
+  // filters and scroll are preserved because only data state changes.
+  useEffect(() => {
+    load()
+    const id = setInterval(() => { if (!document.hidden) load(true) }, 7000)
+    const onWake = () => load(true)
+    window.addEventListener("focus", onWake)
+    document.addEventListener("visibilitychange", onWake)
+    return () => { clearInterval(id); window.removeEventListener("focus", onWake); document.removeEventListener("visibilitychange", onWake) }
+  }, [])
   const post = async (body:any) => {
     const r = await fetch("/admin/cod", { method:"POST", credentials:"include", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) })
     if (!r.ok) throw new Error(`HTTP ${r.status}`); await load()
@@ -187,7 +196,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
           </div>
           <div style={{ display:"flex", gap:8, alignItems:"center", flexWrap:"wrap" }}>
             {!!data.alerts?.length && <a href="/app/cod-alerts" style={{ textDecoration:"none" }}><Badge color="red">{data.alerts.length}</Badge></a>}
-            <Button variant="secondary" onClick={load}>{t.refresh}</Button>
+            <span style={{ display:"inline-flex", gap:7, alignItems:"center", fontSize:12, fontWeight:800, color:"#ccff00" }}><span style={{ width:9, height:9, borderRadius:99, background:"#22c55e", boxShadow:"0 0 0 4px rgba(34,197,94,.25)" }} />{t.liveNow}</span>
           </div>
         </div>
         {section==="dashboard" && (<>
