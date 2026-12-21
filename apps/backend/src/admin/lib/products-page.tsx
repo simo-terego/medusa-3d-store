@@ -1,6 +1,7 @@
 import { Container, Heading, Text, Badge, Button, Input } from "@medusajs/ui"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { FullWidthStyle, fullRoot, responsiveGrid } from "./full-width"
+import { StoreImportPanel } from "./store-import-panel"
 
 type Lang = "ar" | "fr" | "en"
 const T: Record<Lang, any> = {
@@ -9,21 +10,21 @@ const T: Record<Lang, any> = {
     search: "قلّب بالاسم، SKU ولا المصدر…", all: "الكل", status: "الحالة", category: "الفئة", source: "المصدر", lowOnly: "غير الستوك القليل",
     create: "زيد منتج", import: "استيراد", export: "تصدير CSV", edit: "عدّل", variants: "المقاسات والستوك", save: "حفظ", saved: "تحفظ ✓", saving: "كنحفظ…",
     price: "الثمن", profit: "الربح/العمولة", photos: "صور", stock: "الستوك", unmanaged: "ما كيتحسبش", none: "حتى منتج ما كاين بهاد الفلتر.",
-    tabs: { products: "المنتجات", collections: "المجموعات", categories: "الفئات", options: "الخيارات", low: "تنبيه الستوك" },
+    tabs: { products: "المنتجات", collections: "المجموعات", categories: "الفئات", options: "الخيارات", low: "تنبيه الستوك", import: "استيراد وتجسس 🕵️" },
     manage: "سيّر في Medusa", productsIn: "منتج", noCollection: "بلا مجموعة", values: "قيم", readOnly: "قراءة فقط — ما عندكش صلاحية التعديل" },
   fr: { title: "Produits", sub: "Produits, stock et inventaire en une page : photos, statut, prix, gain et tailles.", live: "En direct", loading: "Chargement des produits…", error: "Un problème est survenu", retry: "Réessayer",
     total: "Tous les produits", published: "Publié", draft: "Brouillon", low: "Stock faible", out: "Rupture", photoWarn: "Photos manquantes",
     search: "Rechercher par nom, SKU ou source…", all: "Tout", status: "Statut", category: "Catégorie", source: "Source", lowOnly: "Stock faible seulement",
     create: "Ajouter un produit", import: "Importer", export: "Exporter CSV", edit: "Modifier", variants: "Tailles et stock", save: "Enregistrer", saved: "Enregistré ✓", saving: "Enregistrement…",
     price: "Prix", profit: "Gain/commission", photos: "photos", stock: "Stock", unmanaged: "non géré", none: "Aucun produit avec ce filtre.",
-    tabs: { products: "Produits", collections: "Collections", categories: "Catégories", options: "Options", low: "Alertes stock" },
+    tabs: { products: "Produits", collections: "Collections", categories: "Catégories", options: "Options", low: "Alertes stock", import: "Import & espion 🕵️" },
     manage: "Gérer dans Medusa", productsIn: "produit(s)", noCollection: "Sans collection", values: "valeurs", readOnly: "Lecture seule — pas de droit de modification" },
   en: { title: "Products", sub: "Products, stock and inventory in one page: photos, status, price, profit and sizes.", live: "Live", loading: "Loading products…", error: "Something went wrong", retry: "Retry",
     total: "All products", published: "Published", draft: "Draft", low: "Low stock", out: "Out of stock", photoWarn: "Needs photos",
     search: "Search by name, SKU or source…", all: "All", status: "Status", category: "Category", source: "Source", lowOnly: "Low stock only",
     create: "Add product", import: "Import", export: "Export CSV", edit: "Edit", variants: "Sizes & stock", save: "Save", saved: "Saved ✓", saving: "Saving…",
     price: "Price", profit: "Profit/commission", photos: "photos", stock: "Stock", unmanaged: "unmanaged", none: "No products with this filter.",
-    tabs: { products: "Products", collections: "Collections", categories: "Categories", options: "Options", low: "Stock alerts" },
+    tabs: { products: "Products", collections: "Collections", categories: "Categories", options: "Options", low: "Stock alerts", import: "Import & spy 🕵️" },
     manage: "Manage in Medusa", productsIn: "product(s)", noCollection: "No collection", values: "values", readOnly: "Read only — no edit permission" },
 }
 const card: React.CSSProperties = { border: "1px solid rgba(128,128,128,.25)", borderRadius: 14, padding: 16, background: "rgba(128,128,128,.06)" }
@@ -159,7 +160,7 @@ export const ProductsPage = () => {
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {tabBtn("products", t.tabs.products)}{tabBtn("low", `${t.tabs.low} (${all.filter(isLow).length})`)}
-          {tabBtn("collections", t.tabs.collections)}{tabBtn("categories", t.tabs.categories)}{tabBtn("options", t.tabs.options)}
+          {tabBtn("collections", t.tabs.collections)}{tabBtn("categories", t.tabs.categories)}{tabBtn("options", t.tabs.options)}{tabBtn("import", t.tabs.import)}
         </div>
         {(tab === "products" || tab === "low") && (
           <Container>
@@ -185,6 +186,7 @@ export const ProductsPage = () => {
             </div>
           </Container>
         )}
+        {tab === "import" && <StoreImportPanel lang={lang} />}
         {tab === "collections" && (
           <Container><div style={responsiveGrid(240)}>
             {grouped((p: any) => [p.collection || t.noCollection]).map(([name, count]) => (
