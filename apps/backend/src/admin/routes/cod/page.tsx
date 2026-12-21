@@ -71,7 +71,7 @@ const SECTION: Record<string, Record<Lang,[string,string]>> = {
   analytics:{ar:["التحليلات","المبيعات والنسب وأكثر المنتجات والمدن، آخر 14 يوم."],fr:["Analyses","Ventes, taux, top produits et villes, 14 derniers jours."],en:["Analytics","Sales, rates, top products and cities, last 14 days."]},
   customers:{ar:["الزبناء والإرجاع","شكون شرا، شحال خلّص، والإرجاعات."],fr:["Clients et retours","Qui a acheté, combien payé, et les retours."],en:["Customers & returns","Who bought, how much they paid, and returns."]},
   ops:{ar:["العمليات والفلوس","دفعات التوصيل، تسوية الكاش والفيرسومون، القوالب وسجل النشاط."],fr:["Opérations et caisse","Lots d'expédition, caisse et versements, modèles et journal."],en:["Operations & cash","Dispatch batches, cash reconciliation, templates and activity log."]},
-  products:{ar:["المنتجات والستوك","الربح والصور والستوك ديال كل منتج."],fr:["Produits et stock","Marge, photos et stock de chaque produit."],en:["Products & stock","Margin, photos and stock per product."]},
+  products:{ar:["المنتجات","الربح والصور والستوك ديال كل منتج."],fr:["Produits et stock","Marge, photos et stock de chaque produit."],en:["Products & stock","Margin, photos and stock per product."]},
 }
 const wa = (phone:string, text?:string) => `https://wa.me/212${String(phone).replace(/\D/g,"").replace(/^212/,"").replace(/^0/,"")}${text ? `?text=${encodeURIComponent(text)}` : ""}`
 const stageMsg = (t:any, o:any) => {

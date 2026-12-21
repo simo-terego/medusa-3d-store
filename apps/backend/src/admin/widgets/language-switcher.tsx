@@ -13,6 +13,8 @@ const SIDEBAR_CSS = `
 nav.py-3 a svg { width: 18px; height: 18px; flex: none; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/orders"]) { display: none !important; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-power"]) { display: none !important; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/products"]) { display: none !important; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/inventory"]) { display: none !important; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod"]) { order: 1; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-orders"]) { order: 2; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-pos"]) { order: 3; }
@@ -26,15 +28,15 @@ nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-sync"]) { o
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/store-settings"]) { order: 11; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/pixels"]) { order: 12; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-roles"]) { order: 13; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/products"]) { order: 14; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/inventory"]) { order: 15; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/customers"]) { order: 16; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/promotions"]) { order: 17; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/price-lists"]) { order: 18; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/settings"]) { order: 19; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/products"]) { order: 90; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/inventory"]) { order: 91; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/customers"]) { order: 14; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/promotions"]) { order: 15; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/price-lists"]) { order: 16; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/settings"]) { order: 17; }
 `
 
-const HREF_MODULE: Record<string,string> = { cod:"dashboard", "cod-orders":"orders", "cod-pos":"pos", "cod-alerts":"alerts", "cod-profits":"profits", "cod-ops":"ops", "cod-products":"products_stock", "cod-customers":"customers", "cod-analytics":"analytics", "cod-sync":"sync", "store-settings":"store_settings", pixels:"pixels", "cod-roles":"roles", products:"medusa_products", inventory:"inventory", customers:"medusa_customers", promotions:"promotions", "price-lists":"price_lists", settings:"settings" }
+const HREF_MODULE: Record<string,string> = { cod:"dashboard", "cod-orders":"orders", "cod-pos":"pos", "cod-alerts":"alerts", "cod-profits":"profits", "cod-ops":"ops", "cod-products":"products_stock", "cod-customers":"customers", "cod-analytics":"analytics", "cod-sync":"sync", "store-settings":"store_settings", pixels:"pixels", "cod-roles":"roles", products:"products_stock", inventory:"products_stock", customers:"medusa_customers", promotions:"promotions", "price-lists":"price_lists", settings:"settings" }
 const LanguageSwitcher = () => {
   const [hideCss, setHideCss] = useState("")
   useEffect(() => {

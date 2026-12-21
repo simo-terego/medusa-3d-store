@@ -35,10 +35,12 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   // Prices live in the pricing module link: fetch via query graph.
   const priceByProduct: Record<string, number> = {}
   const stockByProduct: Record<string, number> = {}
+  const graphByProduct: Record<string, any> = {}
   try {
     const query: any = req.scope.resolve(ContainerRegistrationKeys.QUERY)
-    const { data } = await query.graph({ entity: "product", fields: ["id", "variants.prices.amount", "variants.prices.currency_code", "variants.inventory_quantity"], pagination: { take: 200 } })
+    const { data } = await query.graph({ entity: "product", fields: ["id", "handle", "thumbnail", "categories.name", "collection.title", "options.title", "options.values.value", "variants.id", "variants.title", "variants.sku", "variants.manage_inventory", "variants.options.value", "variants.prices.amount", "variants.prices.currency_code", "variants.inventory_quantity"], pagination: { take: 300 } })
     for (const prod of data || []) {
+      graphByProduct[prod.id] = prod
       const amounts = (prod.variants || []).flatMap((v: any) => (v.prices || []).filter((x: any) => x.currency_code === "mad").map((x: any) => Number(x.amount)))
       if (amounts.length) priceByProduct[prod.id] = Math.min(...amounts)
       const qtys=(prod.variants||[]).map((v:any)=>v.inventory_quantity).filter((x:any)=>x!=null)
@@ -96,7 +98,20 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     if (p.status === "published") commissionTotal += 0 // per-sale, shown per product
     const price = priceByProduct[p.id] ?? null
     const cost = p.metadata?.cost_mad != null ? Number(p.metadata.cost_mad) : null
-    return { id: p.id, title: p.title, status: p.status, photos: p.images?.length || 0, price_mad: price,
+    const g = graphByProduct[p.id] || {}
+    const thumbRaw = p.images?.[0]?.url || g.thumbnail || p.thumbnail || ""
+    const dm = String(thumbRaw).match(/(?:drive\.google\.com\/thumbnail\?id=|lh3\.googleusercontent\.com\/d\/)([A-Za-z0-9_-]+)/)
+    return { id: p.id, title: p.title, handle: g.handle || p.handle || "", status: p.status,
+      thumbnail: dm ? `https://lh3.googleusercontent.com/d/${dm[1]}=w200` : thumbRaw,
+      categories: (g.categories || []).map((c: any) => c.name).filter(Boolean),
+      collection: g.collection?.title || "",
+      options: (g.options || []).map((o: any) => ({ title: o.title, values: (o.values || []).map((v: any) => v.value) })),
+      variants: (g.variants || []).map((v: any) => ({ id: v.id, title: v.title || "",
+        size: (v.options || []).map((o: any) => o.value).join(" / ") || v.title || "",
+        sku: v.sku || "", manage_inventory: v.manage_inventory !== false,
+        stock: v.inventory_quantity ?? null,
+        price_mad: Number((v.prices || []).find((x: any) => x.currency_code === "mad")?.amount ?? price ?? 0) || null })),
+      photos: p.images?.length || 0, price_mad: price,
       margin_mad: price != null && cost != null ? price - cost : (commission || null),
       photo_warning: (p.images?.length || 0) < 3,
       cost_mad: p.metadata?.cost_mad ?? null, commission_mad: commission || null,
@@ -239,6 +254,35 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const me = await myPerms(req.scope, req)
   const body = (req.body || {}) as any
   const { order_id, order_ids, stage, call_attempts, notes, mark_sync, action } = body
+  // Editable stock per variant from the merged Products page.
+  if (action === "stock_set") {
+    if (Math.max(me.perms.products_stock ?? 0, me.perms.inventory ?? 0, me.perms.medusa_products ?? 0) < 2)
+      return res.status(403).json({ message: "permission denied: products_stock" })
+    const variantId = String(body.variant_id || "")
+    const quantity = Math.max(0, Math.round(Number(body.quantity)))
+    if (!variantId || !Number.isFinite(quantity)) return res.status(400).json({ message: "variant_id and quantity required" })
+    const query: any = req.scope.resolve(ContainerRegistrationKeys.QUERY)
+    const { data } = await query.graph({ entity: "product_variant",
+      fields: ["id", "title", "product.title", "inventory_items.inventory.id",
+        "inventory_items.inventory.location_levels.location_id",
+        "inventory_items.inventory.location_levels.stocked_quantity"],
+      filters: { id: variantId } }).catch(() => ({ data: [] }))
+    const variant = (data || [])[0]
+    const item = variant?.inventory_items?.[0]?.inventory
+    if (!item?.id) return res.status(404).json({ message: "inventory item not found for variant" })
+    const inventory: any = req.scope.resolve(Modules.INVENTORY)
+    const level = (item.location_levels || [])[0]
+    if (level?.location_id) {
+      await inventory.updateInventoryLevels([{ inventory_item_id: item.id, location_id: level.location_id, stocked_quantity: quantity }])
+    } else {
+      const stockLocation: any = req.scope.resolve(Modules.STOCK_LOCATION)
+      const locations = await stockLocation.listStockLocations({}, { take: 1 }).catch(() => [])
+      if (!locations?.[0]?.id) return res.status(400).json({ message: "no stock location" })
+      await inventory.createInventoryLevels([{ inventory_item_id: item.id, location_id: locations[0].id, stocked_quantity: quantity }])
+    }
+    await audit(req.scope, req, "stock_set", `${variant.product?.title || variant.title || variantId} = ${quantity}`)
+    return res.json({ ok: true, variant_id: variantId, quantity })
+  }
   // Operations actions (dispatch batches, versements, blacklist, templates…)
   if (action) {
     const need = action === "templates_save" ? "store_settings" : "ops"
