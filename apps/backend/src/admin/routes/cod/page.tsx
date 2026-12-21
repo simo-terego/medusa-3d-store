@@ -13,7 +13,7 @@ const STAGE: Record<Lang, Record<string,string>> = {
 }
 const COLOR: Record<string,string> = { new:"#38bdf8", calling:"#facc15", confirmed:"#a3e635", ready_to_ship:"#34d399", dispatched:"#818cf8", delivered:"#22c55e", returned:"#fb923c", cancelled:"#f87171" }
 const T: Record<Lang, any> = {
-  ar: { title:"COD — الطلبات والفلوس", sub:"أكّد بالتيليفون، صيفط، واجمع الفلوس عند التوصيل. كلشي في بلاصة وحدة.", refresh:"تحديث", liveNow:"مباشر", loading:"كنحمّل لوحة COD…", error:"وقع مشكل", retry:"عاود المحاولة", all:"الكل", orders:"الطلبات", search:"قلّب بالاسم، التيليفون، المدينة ولا رقم الطلب…", customer:"زبون", phoneRisk:"خطر الهاتف", shipping:"توصيل", called:"عيّطت", call:"اتصال", whatsapp:"واتساب", none:"حتى طلب ما كاين بهاد الفلتر.", kToday:"طلبات اليوم", kTodayH:"طلب جديد دخل اليوم", kConf:"تأكدو", kConfH:"جاهزين ولا في الطريق", kDel:"توصلو وتخلصو", kCash:"فلوس في الطريق", kCashH:"غادي تجمع عند التوصيل", kNet:"الصافي بعد التوصيل",
+  ar: { title:"COD — الطلبات والفلوس", sub:"أكّد بالتيليفون، صيفط، واجمع الفلوس عند التوصيل. كلشي في بلاصة وحدة.", refresh:"تحديث", liveNow:"مباشر", dashSales:"المبيعات — آخر 14 يوم", dashRates:"النسب", dashAff:"أرباح الأفيلييت", dashAlerts:"تنبيهات خاصها خدمة", dashRecent:"آخر الطلبات", dashViewAll:"شوف كلشي", dashOrdersDay:"طلب", loading:"كنحمّل لوحة COD…", error:"وقع مشكل", retry:"عاود المحاولة", all:"الكل", orders:"الطلبات", search:"قلّب بالاسم، التيليفون، المدينة ولا رقم الطلب…", customer:"زبون", phoneRisk:"خطر الهاتف", shipping:"توصيل", called:"عيّطت", call:"اتصال", whatsapp:"واتساب", none:"حتى طلب ما كاين بهاد الفلتر.", kToday:"طلبات اليوم", kTodayH:"طلب جديد دخل اليوم", kConf:"تأكدو", kConfH:"جاهزين ولا في الطريق", kDel:"توصلو وتخلصو", kCash:"فلوس في الطريق", kCashH:"غادي تجمع عند التوصيل", kNet:"الصافي بعد التوصيل",
     analytics:"التحليلات — آخر 14 يوم", sales:"المبيعات", confRate:"نسبة التأكيد", delRate:"نسبة التوصيل", retRate:"نسبة الإرجاع", canRate:"نسبة الإلغاء", aov:"متوسط الطلب", topProducts:"أكثر المنتجات مبيعاً", topCities:"أكثر المدن طلباً",
     customers:"الزبناء", custOrders:"طلب", custDelivered:"توصل", spent:"خلّص", returns:"الإرجاعات", noReturns:"حتى إرجاع ما كاين 🎉",
     products:"المنتجات — الربح والصور", published:"منشور", draft:"مسودة", photos:"صور", needPhotos:"خاص بزاف ديال الصور", price:"ثمن", cost:"كلفة", margin:"هامش", commission:"عمولة", stock:"ستوك", lowStock:"تنبيه ستوك قليل",
@@ -27,7 +27,7 @@ affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)"
     msgConfirm:(n:string,id:any,total:string)=>`سلام ${n}، معاك لمسة. الطلب #${id} بمبلغ ${total}، الدفع عند الاستلام. واش نأكدو الطلب؟`,
     msgShipped:(n:string,id:any)=>`سلام ${n}، الطلب #${id} تصيفط وغادي يوصلك في 24–48 ساعة. الدفع عند الاستلام.`,
     msgDelivered:(n:string)=>`سلام ${n}، شكراً على ثقتك في لمسة! إلا عجبك المنتج، مرحبا بيك في أي وقت.` },
-  fr: { title:"COD — Commandes et argent", sub:"Confirmer par téléphone, expédier, encaisser à la livraison. Tout au même endroit.", refresh:"Actualiser", liveNow:"En direct", loading:"Chargement du tableau COD…", error:"Un problème est survenu", retry:"Réessayer", all:"Tout", orders:"Commandes", search:"Rechercher par nom, téléphone, ville ou n°…", customer:"Client", phoneRisk:"Risque tél.", shipping:"Livraison", called:"Appelé", call:"Appeler", whatsapp:"WhatsApp", none:"Aucune commande avec ce filtre.", kToday:"Commandes du jour", kTodayH:"Entrées aujourd'hui", kConf:"Confirmées", kConfH:"Prêtes ou en route", kDel:"Livrées et payées", kCash:"Argent en route", kCashH:"À encaisser à la livraison", kNet:"Net après livraison",
+  fr: { title:"COD — Commandes et argent", sub:"Confirmer par téléphone, expédier, encaisser à la livraison. Tout au même endroit.", refresh:"Actualiser", liveNow:"En direct", dashSales:"Ventes — 14 derniers jours", dashRates:"Taux", dashAff:"Gains affiliation", dashAlerts:"Alertes à traiter", dashRecent:"Commandes récentes", dashViewAll:"Tout voir", dashOrdersDay:"cmd", loading:"Chargement du tableau COD…", error:"Un problème est survenu", retry:"Réessayer", all:"Tout", orders:"Commandes", search:"Rechercher par nom, téléphone, ville ou n°…", customer:"Client", phoneRisk:"Risque tél.", shipping:"Livraison", called:"Appelé", call:"Appeler", whatsapp:"WhatsApp", none:"Aucune commande avec ce filtre.", kToday:"Commandes du jour", kTodayH:"Entrées aujourd'hui", kConf:"Confirmées", kConfH:"Prêtes ou en route", kDel:"Livrées et payées", kCash:"Argent en route", kCashH:"À encaisser à la livraison", kNet:"Net après livraison",
     analytics:"Analyses — 14 derniers jours", sales:"Ventes", confRate:"Taux de confirmation", delRate:"Taux de livraison", retRate:"Taux de retour", canRate:"Taux d'annulation", aov:"Panier moyen", topProducts:"Produits les plus vendus", topCities:"Villes les plus actives",
     customers:"Clients", custOrders:"commande(s)", custDelivered:"livrée(s)", spent:"payé", returns:"Retours", noReturns:"Aucun retour 🎉",
     products:"Produits — marge et photos", published:"Publié", draft:"Brouillon", photos:"photos", needPhotos:"il faut plus de photos", price:"Prix", cost:"Coût", margin:"Marge", commission:"Commission", stock:"Stock", lowStock:"Alerte stock faible",
@@ -41,7 +41,7 @@ affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)"
     msgConfirm:(n:string,id:any,total:string)=>`Bonjour ${n}, LAMSA. Commande #${id} de ${total}, paiement à la livraison. On confirme ?`,
     msgShipped:(n:string,id:any)=>`Bonjour ${n}, commande #${id} expédiée, livraison sous 24–48h. Paiement à la livraison.`,
     msgDelivered:(n:string)=>`Bonjour ${n}, merci pour votre confiance en LAMSA !` },
-  en: { title:"COD — Orders & money", sub:"Confirm by phone, ship, collect cash on delivery. Everything in one place.", refresh:"Refresh", liveNow:"Live", loading:"Loading COD dashboard…", error:"Something went wrong", retry:"Retry", all:"All", orders:"Orders", search:"Search name, phone, city or order #…", customer:"Customer", phoneRisk:"Phone risk", shipping:"Shipping", called:"Called", call:"Call", whatsapp:"WhatsApp", none:"No orders with this filter.", kToday:"Orders today", kTodayH:"New today", kConf:"Confirmed", kConfH:"Ready or on the way", kDel:"Delivered & paid", kCash:"Cash on the way", kCashH:"To collect on delivery", kNet:"Net after shipping",
+  en: { title:"COD — Orders & money", sub:"Confirm by phone, ship, collect cash on delivery. Everything in one place.", refresh:"Refresh", liveNow:"Live", dashSales:"Sales — last 14 days", dashRates:"Rates", dashAff:"Affiliate profit", dashAlerts:"Alerts to handle", dashRecent:"Recent orders", dashViewAll:"View all", dashOrdersDay:"orders", loading:"Loading COD dashboard…", error:"Something went wrong", retry:"Retry", all:"All", orders:"Orders", search:"Search name, phone, city or order #…", customer:"Customer", phoneRisk:"Phone risk", shipping:"Shipping", called:"Called", call:"Call", whatsapp:"WhatsApp", none:"No orders with this filter.", kToday:"Orders today", kTodayH:"New today", kConf:"Confirmed", kConfH:"Ready or on the way", kDel:"Delivered & paid", kCash:"Cash on the way", kCashH:"To collect on delivery", kNet:"Net after shipping",
     analytics:"Analytics — last 14 days", sales:"Sales", confRate:"Confirmation rate", delRate:"Delivery rate", retRate:"Return rate", canRate:"Cancel rate", aov:"Average order", topProducts:"Top products", topCities:"Top cities",
     customers:"Customers", custOrders:"order(s)", custDelivered:"delivered", spent:"paid", returns:"Returns", noReturns:"No returns 🎉",
     products:"Products — margin & photos", published:"Published", draft:"Draft", photos:"photos", needPhotos:"needs more photos", price:"Price", cost:"Cost", margin:"Margin", commission:"Commission", stock:"Stock", lowStock:"Low stock alert",
@@ -215,6 +215,131 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
       </div>
 
       {show("dashboard","analytics") && <LivePanel lang={lang} />}
+      {show("dashboard") && (
+      <div style={{ display:"grid", gap:16 }}>
+        <Container>
+          <div style={{ display:"flex", justifyContent:"space-between", gap:10, flexWrap:"wrap", alignItems:"center" }}>
+            <Heading level="h2">{t.dashSales}</Heading>
+            <Text size="small">{money(an.days.reduce((a:number,d:any)=>a+d.sales,0))} · {an.days.reduce((a:number,d:any)=>a+d.orders,0)} {t.dashOrdersDay}</Text>
+          </div>
+          <div style={{ display:"flex", gap:6, alignItems:"flex-end", height:170, marginTop:16, direction:"ltr" }}>
+            {an.days.map((d:any) => (
+              <div key={d.date} title={`${d.date} · ${d.orders} · ${money(d.sales)}`} style={{ flex:1, display:"grid", gap:5, justifyItems:"center", minWidth:0 }}>
+                <span style={{ fontSize:10, fontWeight:800, color:"#a3c400" }}>{d.sales ? Math.round(d.sales) : ""}</span>
+                <div style={{ width:"100%", maxWidth:52, height:Math.max(4, d.sales/maxSales*118), background:d.orders?"linear-gradient(180deg,#ccff00,#7aa500)":"rgba(128,128,128,.25)", borderRadius:"7px 7px 0 0" }} />
+                <span style={{ fontSize:10, opacity:.7 }}>{d.date.slice(8)}/{d.date.slice(5,7)}</span>
+                <span style={{ fontSize:10, opacity:.55 }}>{d.orders} {t.dashOrdersDay}</span>
+              </div>
+            ))}
+          </div>
+        </Container>
+
+        <div style={grid(320)}>
+          <Container>
+            <Heading level="h2">{t.dashRates}</Heading>
+            <div style={{ display:"grid", gap:12, marginTop:14 }}>
+              {[[t.confRate,an.rates.confirmation??0,"#a3e635"],[t.delRate,an.rates.delivery??0,"#22c55e"],[t.retRate,an.rates.return_rate??0,"#fb923c"],[t.canRate,an.rates.cancel_rate??0,"#f87171"]].map(([l,v,c]:any)=>(
+                <div key={l}>
+                  <div style={{ display:"flex", justifyContent:"space-between", fontSize:13 }}><span>{l}</span><strong>{v}%</strong></div>
+                  <div style={{ height:10, borderRadius:99, background:"rgba(128,128,128,.18)", overflow:"hidden", marginTop:5 }}>
+                    <div style={{ height:"100%", width:`${Math.min(100,v)}%`, background:c, borderRadius:99 }} />
+                  </div>
+                </div>
+              ))}
+              <div style={{ display:"flex", justifyContent:"space-between", borderTop:"1px solid rgba(128,128,128,.25)", paddingTop:10 }}>
+                <Text size="small">{t.aov}</Text><strong>{money(an.rates.aov)}</strong>
+              </div>
+            </div>
+          </Container>
+
+          {!!data.affiliate && (
+          <Container>
+            <div style={{ display:"flex", justifyContent:"space-between", gap:10, alignItems:"center" }}>
+              <Heading level="h2">{t.dashAff}</Heading>
+              <a href="/app/cod-profits" style={{ fontSize:12, textDecoration:"underline" }}>{t.dashViewAll}</a>
+            </div>
+            <div style={{ ...grid(140), marginTop:14 }}>
+              {[[t.affEarned,data.affiliate.total.earned,"#22c55e"],[t.affPending,data.affiliate.total.pending,"#facc15"],[t.affInConf,data.affiliate.total.in_confirmation,"#38bdf8"]].map(([l,v,c]:any)=>(
+                <div key={l} style={{ ...card, borderTop:`3px solid ${c}` }}><Text size="small">{l}</Text><div style={{ fontSize:22, fontWeight:900 }}>{money(v)}</div></div>
+              ))}
+            </div>
+            <div style={{ display:"grid", gap:6, marginTop:12 }}>
+              {data.affiliate.by_source.slice(0,4).map((x:any)=>(
+                <div key={x.source} style={{ display:"flex", justifyContent:"space-between", gap:8 }}>
+                  <Text size="small"><strong>{x.source}</strong> · {x.units_delivered} {t.affUnits}</Text>
+                  <Text size="small">✅ {money(x.earned)} · ⏳ {money(x.pending)}</Text>
+                </div>
+              ))}
+            </div>
+          </Container>)}
+
+          <Container>
+            <div style={{ display:"flex", justifyContent:"space-between", gap:10, alignItems:"center" }}>
+              <Heading level="h2">{t.dashAlerts} ({data.alerts?.length || 0})</Heading>
+              <a href="/app/cod-alerts" style={{ fontSize:12, textDecoration:"underline" }}>{t.dashViewAll}</a>
+            </div>
+            <div style={{ display:"grid", gap:8, marginTop:14 }}>
+              {(data.alerts||[]).slice(0,6).map((a:any,i:number)=>(
+                <div key={i} style={{ ...card, padding:11, borderInlineStart:`4px solid ${a.type==="new_order"?"#38bdf8":a.type==="unconfirmed"?"#facc15":a.type==="abandoned_cart"?"#818cf8":"#f87171"}` }}>
+                  <Text size="small"><strong>{a.type==="new_order"?t.alNew:a.type==="unconfirmed"?t.alUnconf:a.type==="out_of_stock"?t.alOut:a.type==="low_stock"?t.alLow:t.alCart}</strong>
+                  {a.display_id?` · #${a.display_id} ${a.name||""} · ${money(a.total)}`:""}
+                  {a.age_hours!=null?` · ${a.age_hours} ${t.hours}`:""}
+                  {a.title?` · ${a.title} (${a.stock})`:""}
+                  {a.items?` · ${a.phone||a.email||t.visitor}`:""}</Text>
+                </div>
+              ))}
+              {!data.alerts?.length && <Text size="small">{t.alertsNone}</Text>}
+            </div>
+          </Container>
+        </div>
+
+        <div style={grid(320)}>
+          <Container>
+            <Heading level="h2">{t.topProducts}</Heading>
+            <div style={{ display:"grid", gap:9, marginTop:14 }}>
+              {an.top_products.slice(0,6).map((x:any,i:number)=>(
+                <div key={x.name}>
+                  <div style={{ display:"flex", justifyContent:"space-between", gap:8, fontSize:13 }}><span>{i+1}. {x.name}</span><strong>{x.count}</strong></div>
+                  <div style={{ height:8, borderRadius:99, background:"rgba(128,128,128,.18)", overflow:"hidden", marginTop:4 }}>
+                    <div style={{ height:"100%", width:`${Math.round(x.count/Math.max(1,an.top_products[0]?.count||1)*100)}%`, background:"#ccff00", borderRadius:99 }} />
+                  </div>
+                </div>
+              ))}
+              {!an.top_products.length && <Text size="small">—</Text>}
+            </div>
+          </Container>
+          <Container>
+            <Heading level="h2">{t.topCities}</Heading>
+            <div style={{ display:"grid", gap:9, marginTop:14 }}>
+              {an.top_cities.slice(0,6).map((x:any,i:number)=>(
+                <div key={x.name}>
+                  <div style={{ display:"flex", justifyContent:"space-between", gap:8, fontSize:13 }}><span>{i+1}. {x.name}</span><strong>{x.count}</strong></div>
+                  <div style={{ height:8, borderRadius:99, background:"rgba(128,128,128,.18)", overflow:"hidden", marginTop:4 }}>
+                    <div style={{ height:"100%", width:`${Math.round(x.count/Math.max(1,an.top_cities[0]?.count||1)*100)}%`, background:"#38bdf8", borderRadius:99 }} />
+                  </div>
+                </div>
+              ))}
+              {!an.top_cities.length && <Text size="small">—</Text>}
+            </div>
+          </Container>
+          <Container>
+            <div style={{ display:"flex", justifyContent:"space-between", gap:10, alignItems:"center" }}>
+              <Heading level="h2">{t.dashRecent}</Heading>
+              <a href="/app/cod-orders" style={{ fontSize:12, textDecoration:"underline" }}>{t.dashViewAll}</a>
+            </div>
+            <div style={{ display:"grid", gap:8, marginTop:14 }}>
+              {data.orders.slice(0,6).map((o:any)=>(
+                <a key={o.id} href="/app/cod-orders" style={{ ...card, padding:11, display:"flex", justifyContent:"space-between", gap:8, alignItems:"center", color:"inherit", textDecoration:"none" }}>
+                  <span style={{ fontSize:13 }}><strong>#{o.display_id} · {o.name||t.customer}</strong><br /><span style={{ opacity:.7 }}>{o.city} · {(o.items||[]).join("، ")}</span></span>
+                  <span style={{ textAlign:"end" }}><strong>{money(o.total)}</strong><br /><Badge style={{ background:COLOR[o.stage], color:"#111" }}>{STAGE[lang][o.stage]}</Badge></span>
+                </a>
+              ))}
+              {!data.orders.length && <Text size="small">{t.none}</Text>}
+            </div>
+          </Container>
+        </div>
+      </div>)}
+
 
       {show("alerts") && (<>
       <Container>
