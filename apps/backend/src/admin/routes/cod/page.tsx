@@ -1,4 +1,5 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk"
+import { ChartBar } from "@medusajs/icons"
 import { Container, Heading, Text, Badge, Button, Input } from "@medusajs/ui"
 import { useEffect, useMemo, useState } from "react"
 import { FullWidthStyle, fullRoot, responsiveGrid } from "../../lib/full-width"
@@ -19,10 +20,10 @@ const T: Record<Lang, any> = {
     abandoned:"سلال متروكة", visitor:"زائر", product:"منتج", noAbandoned:"حتى سلة متروكة ما كاينة.", settings:"إعدادات COD", freeOver:"توصيل مجاني فوق", sdIncluded:"منتجات الأفيلييت (Stock Dyali + COD Outfit): التوصيل داخل في الثمن (0) ديما", loyalty:"الولاء: نقطة لكل", loyalty2:"نقطة = 10 د.م.",
     bulk:"إجراءات جماعية", selected:"مختار", applyStage:"طبّق المرحلة", exportCsv:"تصدير CSV", printLabel:"اطبع ملصق", note:"ملاحظة", addNote:"زيد ملاحظة للطلب",
     tasks:"مهام اليوم", addTask:"زيد مهمة…", add:"زيد", templates:"قوالب واتساب", tplConfirm:"تأكيد", tplShipped:"تصيفط", tplDelivered:"توصل",
-affTitle:"💰 أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)", affPending:"كنستنى يتصرف (تأكد/في الطريق)", affInConf:"في التأكيد", affLost:"ضاع في الإرجاع", affCancelled:"ضاع في الإلغاء", affBySource:"حسب المصدر", affByProduct:"حسب المنتج", affPerUnit:"ربح/قطعة", affUnits:"قطعة توصلات", affNote:"الربح كيتحسب غير ملي الطلب كيوصل. اللي تأكد ولا في الطريق هو اللي كنستناو يتصرف.", affUnknown:"قطع بلا عمولة معروفة",
-    alertsTitle:"🔔 تنبيهات مباشرة", alertsNone:"حتى تنبيه ما كاين 🎉", alNew:"طلب جديد", alUnconf:"ما تأكدش", alOut:"سالا الستوك", alLow:"ستوك قليل", alCart:"سلة متروكة", hours:"ساعة", attempts:"محاولات",
-    remindersTitle:"⏰ تذكير التأكيد — طلبات ما تأكداتش", remindersNone:"كلشي تأكد 🎉", age:"العمر", waStage:"واتساب حسب المرحلة",
-        syncTitle:"🔄 مركز المزامنة مع المنصات", syncNote:"طلبات تأكدات وجاهزة تصيفط لـStock Dyali / COD Outfit. التحضير فقط — ما كيتصيفط حتى حاجة بوحدها.", syncReady:"جاهز للمزامنة", syncSent:"تصيفط", syncMark:"علّم كمصيفط", syncCsv:"CSV للمصدر", syncCopy:"انسخ JSON", syncNone:"حتى طلب ما جاهز للمزامنة — أكّد طلبات أولاً.",
+affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)", affPending:"كنستنى يتصرف (تأكد/في الطريق)", affInConf:"في التأكيد", affLost:"ضاع في الإرجاع", affCancelled:"ضاع في الإلغاء", affBySource:"حسب المصدر", affByProduct:"حسب المنتج", affPerUnit:"ربح/قطعة", affUnits:"قطعة توصلات", affNote:"الربح كيتحسب غير ملي الطلب كيوصل. اللي تأكد ولا في الطريق هو اللي كنستناو يتصرف.", affUnknown:"قطع بلا عمولة معروفة",
+    alertsTitle:"تنبيهات مباشرة", alertsNone:"حتى تنبيه ما كاين 🎉", alNew:"طلب جديد", alUnconf:"ما تأكدش", alOut:"سالا الستوك", alLow:"ستوك قليل", alCart:"سلة متروكة", hours:"ساعة", attempts:"محاولات",
+    remindersTitle:"تذكير التأكيد — طلبات ما تأكداتش", remindersNone:"كلشي تأكد 🎉", age:"العمر", waStage:"واتساب حسب المرحلة",
+        syncTitle:"مركز المزامنة مع المنصات", syncNote:"طلبات تأكدات وجاهزة تصيفط لـStock Dyali / COD Outfit. التحضير فقط — ما كيتصيفط حتى حاجة بوحدها.", syncReady:"جاهز للمزامنة", syncSent:"تصيفط", syncMark:"علّم كمصيفط", syncCsv:"CSV للمصدر", syncCopy:"انسخ JSON", syncNone:"حتى طلب ما جاهز للمزامنة — أكّد طلبات أولاً.",
     msgConfirm:(n:string,id:any,total:string)=>`سلام ${n}، معاك لمسة. الطلب #${id} بمبلغ ${total}، الدفع عند الاستلام. واش نأكدو الطلب؟`,
     msgShipped:(n:string,id:any)=>`سلام ${n}، الطلب #${id} تصيفط وغادي يوصلك في 24–48 ساعة. الدفع عند الاستلام.`,
     msgDelivered:(n:string)=>`سلام ${n}، شكراً على ثقتك في لمسة! إلا عجبك المنتج، مرحبا بيك في أي وقت.` },
@@ -33,10 +34,10 @@ affTitle:"💰 أرباح الأفيلييت", affEarned:"ربح مؤكد (تو�
     abandoned:"Paniers abandonnés", visitor:"Visiteur", product:"produit(s)", noAbandoned:"Aucun panier abandonné.", settings:"Réglages COD", freeOver:"Livraison gratuite dès", sdIncluded:"Affiliation (Stock Dyali + COD Outfit) : livraison incluse dans le prix (0)", loyalty:"Fidélité : 1 point par", loyalty2:"points = 10 DH",
     bulk:"Actions groupées", selected:"sélectionné(s)", applyStage:"Appliquer l'étape", exportCsv:"Exporter CSV", printLabel:"Imprimer étiquette", note:"Note", addNote:"Ajouter une note",
     tasks:"Tâches du jour", addTask:"Ajouter une tâche…", add:"Ajouter", templates:"Modèles WhatsApp", tplConfirm:"Confirmation", tplShipped:"Expédié", tplDelivered:"Livré",
-    affTitle:"💰 Gains affiliation", affEarned:"Gagné (livré)", affPending:"En attente de paiement (confirmé/en route)", affInConf:"En confirmation", affLost:"Perdu en retours", affCancelled:"Perdu en annulations", affBySource:"Par source", affByProduct:"Par produit", affPerUnit:"Gain/pièce", affUnits:"pièces livrées", affNote:"Le gain ne compte qu'à la livraison. Confirmé/en route = en attente de paiement.", affUnknown:"pièces sans commission connue",
-    alertsTitle:"🔔 Alertes en direct", alertsNone:"Aucune alerte 🎉", alNew:"Nouvelle commande", alUnconf:"Non confirmée", alOut:"Rupture de stock", alLow:"Stock faible", alCart:"Panier abandonné", hours:"h", attempts:"tentatives",
-    remindersTitle:"⏰ Rappels de confirmation", remindersNone:"Tout est confirmé 🎉", age:"Âge", waStage:"WhatsApp selon l'étape",
-    syncTitle:"🔄 Centre de synchronisation plateformes", syncNote:"Commandes confirmées prêtes pour Stock Dyali / COD Outfit. Préparation seulement — rien n'est envoyé automatiquement.", syncReady:"Prêt à synchroniser", syncSent:"Envoyé", syncMark:"Marquer envoyé", syncCsv:"CSV par source", syncCopy:"Copier JSON", syncNone:"Aucune commande prête — confirmez d'abord.",
+    affTitle:"Gains affiliation", affEarned:"Gagné (livré)", affPending:"En attente de paiement (confirmé/en route)", affInConf:"En confirmation", affLost:"Perdu en retours", affCancelled:"Perdu en annulations", affBySource:"Par source", affByProduct:"Par produit", affPerUnit:"Gain/pièce", affUnits:"pièces livrées", affNote:"Le gain ne compte qu'à la livraison. Confirmé/en route = en attente de paiement.", affUnknown:"pièces sans commission connue",
+    alertsTitle:"Alertes en direct", alertsNone:"Aucune alerte 🎉", alNew:"Nouvelle commande", alUnconf:"Non confirmée", alOut:"Rupture de stock", alLow:"Stock faible", alCart:"Panier abandonné", hours:"h", attempts:"tentatives",
+    remindersTitle:"Rappels de confirmation", remindersNone:"Tout est confirmé 🎉", age:"Âge", waStage:"WhatsApp selon l'étape",
+    syncTitle:"Centre de synchronisation plateformes", syncNote:"Commandes confirmées prêtes pour Stock Dyali / COD Outfit. Préparation seulement — rien n'est envoyé automatiquement.", syncReady:"Prêt à synchroniser", syncSent:"Envoyé", syncMark:"Marquer envoyé", syncCsv:"CSV par source", syncCopy:"Copier JSON", syncNone:"Aucune commande prête — confirmez d'abord.",
     msgConfirm:(n:string,id:any,total:string)=>`Bonjour ${n}, LAMSA. Commande #${id} de ${total}, paiement à la livraison. On confirme ?`,
     msgShipped:(n:string,id:any)=>`Bonjour ${n}, commande #${id} expédiée, livraison sous 24–48h. Paiement à la livraison.`,
     msgDelivered:(n:string)=>`Bonjour ${n}, merci pour votre confiance en LAMSA !` },
@@ -47,10 +48,10 @@ affTitle:"💰 أرباح الأفيلييت", affEarned:"ربح مؤكد (تو�
     abandoned:"Abandoned carts", visitor:"Visitor", product:"item(s)", noAbandoned:"No abandoned carts.", settings:"COD settings", freeOver:"Free shipping over", sdIncluded:"Affiliate (Stock Dyali + COD Outfit): delivery included in price (0)", loyalty:"Loyalty: 1 point per", loyalty2:"points = 10 MAD",
     bulk:"Bulk actions", selected:"selected", applyStage:"Apply stage", exportCsv:"Export CSV", printLabel:"Print label", note:"Note", addNote:"Add order note",
     tasks:"Today's tasks", addTask:"Add a task…", add:"Add", templates:"WhatsApp templates", tplConfirm:"Confirm", tplShipped:"Shipped", tplDelivered:"Delivered",
-    affTitle:"💰 Affiliate profit", affEarned:"Earned (delivered)", affPending:"Awaiting payout (confirmed/on the way)", affInConf:"In confirmation", affLost:"Lost in returns", affCancelled:"Lost in cancellations", affBySource:"By source", affByProduct:"By product", affPerUnit:"Profit/unit", affUnits:"units delivered", affNote:"Profit counts only when delivered. Confirmed/on the way = awaiting payout.", affUnknown:"units with unknown commission",
-    alertsTitle:"🔔 Live alerts", alertsNone:"No alerts 🎉", alNew:"New order", alUnconf:"Unconfirmed", alOut:"Out of stock", alLow:"Low stock", alCart:"Abandoned cart", hours:"h", attempts:"attempts",
-    remindersTitle:"⏰ Confirmation reminders", remindersNone:"All confirmed 🎉", age:"Age", waStage:"WhatsApp by stage",
-    syncTitle:"🔄 Platform sync center", syncNote:"Confirmed orders ready for Stock Dyali / COD Outfit. Prepare-only — nothing is submitted automatically.", syncReady:"Ready to sync", syncSent:"Sent", syncMark:"Mark sent", syncCsv:"CSV by source", syncCopy:"Copy JSON", syncNone:"No orders ready — confirm orders first.",
+    affTitle:"Affiliate profit", affEarned:"Earned (delivered)", affPending:"Awaiting payout (confirmed/on the way)", affInConf:"In confirmation", affLost:"Lost in returns", affCancelled:"Lost in cancellations", affBySource:"By source", affByProduct:"By product", affPerUnit:"Profit/unit", affUnits:"units delivered", affNote:"Profit counts only when delivered. Confirmed/on the way = awaiting payout.", affUnknown:"units with unknown commission",
+    alertsTitle:"Live alerts", alertsNone:"No alerts 🎉", alNew:"New order", alUnconf:"Unconfirmed", alOut:"Out of stock", alLow:"Low stock", alCart:"Abandoned cart", hours:"h", attempts:"attempts",
+    remindersTitle:"Confirmation reminders", remindersNone:"All confirmed 🎉", age:"Age", waStage:"WhatsApp by stage",
+    syncTitle:"Platform sync center", syncNote:"Confirmed orders ready for Stock Dyali / COD Outfit. Prepare-only — nothing is submitted automatically.", syncReady:"Ready to sync", syncSent:"Sent", syncMark:"Mark sent", syncCsv:"CSV by source", syncCopy:"Copy JSON", syncNone:"No orders ready — confirm orders first.",
     msgConfirm:(n:string,id:any,total:string)=>`Hi ${n}, LAMSA. Order #${id} for ${total}, cash on delivery. Shall we confirm?`,
     msgShipped:(n:string,id:any)=>`Hi ${n}, order #${id} shipped, arrives in 24–48h. Cash on delivery.`,
     msgDelivered:(n:string)=>`Hi ${n}, thanks for trusting LAMSA!` },
@@ -59,14 +60,14 @@ const money = (n: any) => `${Number(n || 0).toLocaleString("fr-MA", { maximumFra
 const card: React.CSSProperties = { border:"1px solid rgba(128,128,128,.25)", borderRadius:14, padding:16, background:"rgba(128,128,128,.06)" }
 const grid = responsiveGrid
 const SECTION: Record<string, Record<Lang,[string,string]>> = {
-  dashboard:{ar:["📊 لوحة قيادة COD","نظرة وحدة على الطلبات والفلوس والمهام ديال اليوم."],fr:["📊 Tableau COD","Commandes, argent et tâches du jour en un coup d'œil."],en:["📊 COD Dashboard","Orders, money and today's tasks at a glance."]},
-  orders:{ar:["🧾 طلبات COD","أكّد بالتيليفون، بدّل المرحلة، وصيفط واتساب من نفس البلاصة."],fr:["🧾 Commandes COD","Confirmer, changer d'étape et écrire sur WhatsApp au même endroit."],en:["🧾 COD Orders","Confirm, move stages and message on WhatsApp in one place."]},
-  alerts:{ar:["🔔 التنبيهات والتذكير","شنو خاصو يتصلّح دابا: طلبات جديدة، تأكيدات متأخرة وسلال متروكة."],fr:["🔔 Alertes et rappels","À traiter maintenant : nouvelles commandes, confirmations en retard, paniers abandonnés."],en:["🔔 Alerts & reminders","Act now: new orders, late confirmations and abandoned carts."]},
-  profits:{ar:["💰 أرباح الأفيلييت","الربح المؤكد واللي كنستناو يتصرف، حسب المصدر والمنتج."],fr:["💰 Gains affiliation","Gains confirmés et en attente, par source et par produit."],en:["💰 Affiliate profit","Earned and awaiting payout, by source and product."]},
-  sync:{ar:["🔄 مزامنة المنصات","طلبات تأكدات وجاهزة لـStock Dyali وCOD Outfit — تحضير فقط."],fr:["🔄 Synchro plateformes","Commandes confirmées prêtes pour Stock Dyali et COD Outfit — préparation seulement."],en:["🔄 Platform sync","Confirmed orders ready for Stock Dyali and COD Outfit — prepare only."]},
-  analytics:{ar:["📈 التحليلات","المبيعات والنسب وأكثر المنتجات والمدن، آخر 14 يوم."],fr:["📈 Analyses","Ventes, taux, top produits et villes, 14 derniers jours."],en:["📈 Analytics","Sales, rates, top products and cities, last 14 days."]},
-  customers:{ar:["👥 الزبناء والإرجاع","شكون شرا، شحال خلّص، والإرجاعات."],fr:["👥 Clients et retours","Qui a acheté, combien payé, et les retours."],en:["👥 Customers & returns","Who bought, how much they paid, and returns."]},
-  products:{ar:["📦 المنتجات والستوك","الربح والصور والستوك ديال كل منتج."],fr:["📦 Produits et stock","Marge, photos et stock de chaque produit."],en:["📦 Products & stock","Margin, photos and stock per product."]},
+  dashboard:{ar:["لوحة قيادة COD","نظرة وحدة على الطلبات والفلوس والمهام ديال اليوم."],fr:["Tableau COD","Commandes, argent et tâches du jour en un coup d'œil."],en:["COD Dashboard","Orders, money and today's tasks at a glance."]},
+  orders:{ar:["طلبات COD","أكّد بالتيليفون، بدّل المرحلة، وصيفط واتساب من نفس البلاصة."],fr:["Commandes COD","Confirmer, changer d'étape et écrire sur WhatsApp au même endroit."],en:["COD Orders","Confirm, move stages and message on WhatsApp in one place."]},
+  alerts:{ar:["التنبيهات والتذكير","شنو خاصو يتصلّح دابا: طلبات جديدة، تأكيدات متأخرة وسلال متروكة."],fr:["Alertes et rappels","À traiter maintenant : nouvelles commandes, confirmations en retard, paniers abandonnés."],en:["Alerts & reminders","Act now: new orders, late confirmations and abandoned carts."]},
+  profits:{ar:["أرباح الأفيلييت","الربح المؤكد واللي كنستناو يتصرف، حسب المصدر والمنتج."],fr:["Gains affiliation","Gains confirmés et en attente, par source et par produit."],en:["Affiliate profit","Earned and awaiting payout, by source and product."]},
+  sync:{ar:["مزامنة المنصات","طلبات تأكدات وجاهزة لـStock Dyali وCOD Outfit — تحضير فقط."],fr:["Synchro plateformes","Commandes confirmées prêtes pour Stock Dyali et COD Outfit — préparation seulement."],en:["Platform sync","Confirmed orders ready for Stock Dyali and COD Outfit — prepare only."]},
+  analytics:{ar:["التحليلات","المبيعات والنسب وأكثر المنتجات والمدن، آخر 14 يوم."],fr:["Analyses","Ventes, taux, top produits et villes, 14 derniers jours."],en:["Analytics","Sales, rates, top products and cities, last 14 days."]},
+  customers:{ar:["الزبناء والإرجاع","شكون شرا، شحال خلّص، والإرجاعات."],fr:["Clients et retours","Qui a acheté, combien payé, et les retours."],en:["Customers & returns","Who bought, how much they paid, and returns."]},
+  products:{ar:["المنتجات والستوك","الربح والصور والستوك ديال كل منتج."],fr:["Produits et stock","Marge, photos et stock de chaque produit."],en:["Products & stock","Margin, photos and stock per product."]},
 }
 const wa = (phone:string, text?:string) => `https://wa.me/212${String(phone).replace(/\D/g,"").replace(/^212/,"").replace(/^0/,"")}${text ? `?text=${encodeURIComponent(text)}` : ""}`
 const stageMsg = (t:any, o:any) => {
@@ -81,9 +82,9 @@ const stageMsg = (t:any, o:any) => {
 
 
 const LIVE_T: Record<Lang, any> = {
-  ar: { title:"⚡ Node مباشرة — الزوار والبحث والخادم", viewers:"زوار دابا", views:"مشاهدات المنتجات", topViewed:"الأكثر مشاهدة", topSearches:"أكثر ما تقلب عليه", server:"الخادم", uptime:"مدة التشغيل", memory:"الذاكرة", index:"فهرس البحث", cache:"ذاكرة البحث", empty:"مازال حتى نشاط — افتح المتجر وتصفح" },
-  fr: { title:"⚡ Node en direct — visiteurs, recherche, serveur", viewers:"Visiteurs maintenant", views:"Vues produits", topViewed:"Les plus vus", topSearches:"Recherches fréquentes", server:"Serveur", uptime:"Uptime", memory:"Mémoire", index:"Index recherche", cache:"Cache recherche", empty:"Aucune activité encore — ouvrez le magasin" },
-  en: { title:"⚡ Node live — visitors, search, server", viewers:"Visitors now", views:"Product views", topViewed:"Most viewed", topSearches:"Top searches", server:"Server", uptime:"Uptime", memory:"Memory", index:"Search index", cache:"Search cache", empty:"No activity yet — open the store and browse" },
+  ar: { title:"Node مباشرة — الزوار والبحث والخادم", viewers:"زوار دابا", views:"مشاهدات المنتجات", topViewed:"الأكثر مشاهدة", topSearches:"أكثر ما تقلب عليه", server:"الخادم", uptime:"مدة التشغيل", memory:"الذاكرة", index:"فهرس البحث", cache:"ذاكرة البحث", empty:"مازال حتى نشاط — افتح المتجر وتصفح" },
+  fr: { title:"Node en direct — visiteurs, recherche, serveur", viewers:"Visiteurs maintenant", views:"Vues produits", topViewed:"Les plus vus", topSearches:"Recherches fréquentes", server:"Serveur", uptime:"Uptime", memory:"Mémoire", index:"Index recherche", cache:"Cache recherche", empty:"Aucune activité encore — ouvrez le magasin" },
+  en: { title:"Node live — visitors, search, server", viewers:"Visitors now", views:"Product views", topViewed:"Most viewed", topSearches:"Top searches", server:"Server", uptime:"Uptime", memory:"Memory", index:"Search index", cache:"Search cache", empty:"No activity yet — open the store and browse" },
 }
 const LivePanel = ({ lang }: { lang: Lang }) => {
   const lt = LIVE_T[lang]
@@ -106,7 +107,7 @@ const LivePanel = ({ lang }: { lang: Lang }) => {
         <div style={{ ...card, borderTop:"3px solid #ccff00" }}><Text size="small">🟢 {lt.viewers}</Text><div style={{ fontSize:26, fontWeight:800 }}>{live.viewers_now}</div><Text size="small">{(live.pages_now||[]).join(" · ")}</Text></div>
         <div style={{ ...card, borderTop:"3px solid #ccff00" }}><Text size="small">👁 {lt.views}</Text><div style={{ fontSize:26, fontWeight:800 }}>{live.total_views}</div></div>
         <div style={{ ...card, borderTop:"3px solid #ccff00" }}><Text size="small">{lt.server} · Node {srv.node}</Text><div style={{ fontSize:18, fontWeight:800 }}>{lt.uptime}: {upText}</div><Text size="small">{lt.memory}: {srv.memory_mb}MB · heap {srv.heap_mb}MB</Text></div>
-        <div style={{ ...card, borderTop:"3px solid #ccff00" }}><Text size="small">⚡ {lt.index}</Text><div style={{ fontSize:26, fontWeight:800 }}>{srv.search_index_size}</div><Text size="small">{lt.cache}: {srv.search_cache_hits} hits / {srv.search_cache_misses} builds · SSE {srv.sse_listeners}</Text></div>
+        <div style={{ ...card, borderTop:"3px solid #ccff00" }}><Text size="small">{lt.index}</Text><div style={{ fontSize:26, fontWeight:800 }}>{srv.search_index_size}</div><Text size="small">{lt.cache}: {srv.search_cache_hits} hits / {srv.search_cache_misses} builds · SSE {srv.sse_listeners}</Text></div>
       </div>
       <div style={{ ...grid(260), marginTop:12 }}>
         <div style={card}><Text weight="plus">{lt.topViewed}</Text>{(live.top_viewed||[]).length ? live.top_viewed.slice(0,5).map((v:any)=>(<div key={v.id} style={{ display:"flex", justifyContent:"space-between", gap:8 }}><span>{v.title}</span><b>{v.count}</b></div>)) : <Text size="small">{lt.empty}</Text>}</div>
@@ -179,7 +180,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
             <div style={{ opacity:.78, marginTop:4, fontSize:14 }}>{(SECTION[section]||SECTION.dashboard)[lang][1]}</div>
           </div>
           <div style={{ display:"flex", gap:8, alignItems:"center", flexWrap:"wrap" }}>
-            {!!data.alerts?.length && <a href="/app/cod-alerts" style={{ textDecoration:"none" }}><Badge color="red">🔔 {data.alerts.length}</Badge></a>}
+            {!!data.alerts?.length && <a href="/app/cod-alerts" style={{ textDecoration:"none" }}><Badge color="red">{data.alerts.length}</Badge></a>}
             <Button variant="secondary" onClick={load}>{t.refresh}</Button>
           </div>
         </div>
@@ -469,5 +470,5 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
     </div>
   )
 }
-export const config = defineRouteConfig({ label: "lamsaMenu.dashboard", rank: 1, translationNs: "translation" })
+export const config = defineRouteConfig({ icon: ChartBar, label: "lamsaMenu.dashboard", rank: 1, translationNs: "translation" })
 export default CodPage
