@@ -337,3 +337,54 @@ export function AddLookButton({
     </button>
   )
 }
+
+/* ---------- theme toggle: dark / light / auto (Simo 2026-12-21) ---------- */
+type ThemeMode = "dark" | "light" | "auto"
+const THEME_KEY = "lamsa_theme"
+export function applyTheme(mode: ThemeMode) {
+  const effective =
+    mode === "auto"
+      ? window.matchMedia("(prefers-color-scheme: light)").matches
+        ? "light"
+        : "dark"
+      : mode
+  document.documentElement.dataset.theme = effective
+  document.documentElement.style.colorScheme = effective
+}
+export function ThemeToggle({ currentLocale }: { currentLocale?: string | null }) {
+  const fr = (currentLocale || "ar").startsWith("fr")
+  const [mode, setMode] = useState<ThemeMode>("dark")
+  useEffect(() => {
+    const saved = (localStorage.getItem(THEME_KEY) as ThemeMode) || "dark"
+    setMode(saved)
+    applyTheme(saved)
+    const mq = window.matchMedia("(prefers-color-scheme: light)")
+    const onChange = () => {
+      if ((localStorage.getItem(THEME_KEY) || "dark") === "auto") applyTheme("auto")
+    }
+    mq.addEventListener("change", onChange)
+    return () => mq.removeEventListener("change", onChange)
+  }, [])
+  const cycle = () => {
+    const next: ThemeMode = mode === "dark" ? "light" : mode === "light" ? "auto" : "dark"
+    setMode(next)
+    try { localStorage.setItem(THEME_KEY, next) } catch {}
+    applyTheme(next)
+  }
+  const label =
+    mode === "dark" ? (fr ? "Sombre" : "داكن") : mode === "light" ? (fr ? "Clair" : "فاتح") : fr ? "Auto" : "تلقائي"
+  const icon = mode === "dark" ? "🌙" : mode === "light" ? "☀️" : "◐"
+  return (
+    <button
+      type="button"
+      onClick={cycle}
+      aria-label={label}
+      title={label}
+      data-testid="theme-toggle"
+      className="flex items-center gap-1 rounded-full border border-[#30303a] px-2.5 py-1 text-sm hover:border-[#ccff00]"
+    >
+      <span aria-hidden="true">{icon}</span>
+      <span className="hidden text-xs font-bold small:inline">{label}</span>
+    </button>
+  )
+}

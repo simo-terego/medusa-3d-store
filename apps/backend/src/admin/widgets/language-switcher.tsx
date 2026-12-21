@@ -46,6 +46,75 @@ nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/settings"]) { o
 `
 
 const HREF_MODULE: Record<string,string> = { cod:"dashboard", "cod-orders":"orders", "cod-pos":"pos", "cod-alerts":"alerts", "cod-profits":"profits", "cod-ops":"ops", "cod-products":"products_stock", "cod-customers":"customers", "cod-analytics":"dashboard", "cod-sync":"ops", "store-settings":"store_settings", pixels:"store_settings", "cod-roles":"roles", products:"products_stock", inventory:"products_stock", customers:"customers", promotions:"promotions", "price-lists":"promotions", settings:"store_settings", "cod-promos":"promotions" }
+
+// Theme toggle beside the notification bell (Simo 2026-12-21):
+// dark / light / auto (device), persisted, whole panel + COD pages.
+type ThemeMode = "dark" | "light" | "auto"
+const THEME_KEY = "lamsa_admin_theme"
+const effectiveTheme = (mode: ThemeMode) =>
+  mode === "auto"
+    ? window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"
+    : mode
+const applyAdminTheme = (mode: ThemeMode) => {
+  const eff = effectiveTheme(mode)
+  const root = document.documentElement
+  root.classList.toggle("dark", eff === "dark")
+  root.classList.toggle("light", eff === "light")
+  root.dataset.theme = eff
+  root.style.colorScheme = eff
+}
+const ThemeToggle = () => {
+  const [mode, setMode] = useState<ThemeMode>("dark")
+  useEffect(() => {
+    let saved: ThemeMode = "dark"
+    try { saved = (localStorage.getItem(THEME_KEY) as ThemeMode) || "dark" } catch {}
+    setMode(saved)
+    applyAdminTheme(saved)
+    const mq = window.matchMedia("(prefers-color-scheme: light)")
+    const onMq = () => {
+      let cur: ThemeMode = "dark"
+      try { cur = (localStorage.getItem(THEME_KEY) as ThemeMode) || "dark" } catch {}
+      if (cur === "auto") applyAdminTheme("auto")
+    }
+    mq.addEventListener("change", onMq)
+    // Medusa may reset the dark class on navigation; keep our choice.
+    const obs = new MutationObserver(() => {
+      let cur: ThemeMode = "dark"
+      try { cur = (localStorage.getItem(THEME_KEY) as ThemeMode) || "dark" } catch {}
+      const eff = effectiveTheme(cur)
+      if (document.documentElement.classList.contains("dark") !== (eff === "dark")) {
+        obs.disconnect(); applyAdminTheme(cur); obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+      }
+    })
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+    return () => { mq.removeEventListener("change", onMq); obs.disconnect() }
+  }, [])
+  const cycle = () => {
+    const next: ThemeMode = mode === "dark" ? "light" : mode === "light" ? "auto" : "dark"
+    setMode(next)
+    try { localStorage.setItem(THEME_KEY, next) } catch {}
+    applyAdminTheme(next)
+  }
+  const label = mode === "dark" ? "داكن" : mode === "light" ? "فاتح" : "تلقائي"
+  const icon = mode === "dark" ? "🌙" : mode === "light" ? "☀️" : "◐"
+  return (
+    <button
+      onClick={cycle}
+      aria-label={label}
+      title={label}
+      data-testid="admin-theme-toggle"
+      style={{
+        cursor: "pointer", borderRadius: 999, padding: "4px 10px", fontSize: 12,
+        fontWeight: 700, border: "1px solid rgba(128,128,128,.45)",
+        background: "transparent", color: "inherit",
+        display: "inline-flex", gap: 5, alignItems: "center",
+      }}
+    >
+      <span aria-hidden="true">{icon}</span>{label}
+    </button>
+  )
+}
+
 const LanguageSwitcher = () => {
   const [hideCss, setHideCss] = useState("")
   useEffect(() => {
@@ -82,6 +151,7 @@ const LanguageSwitcher = () => {
   return (
     <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
       <style>{SIDEBAR_CSS + hideCss}</style>
+      <ThemeToggle />
       {LANGS.map((l) => (
         <button
           key={l.code}

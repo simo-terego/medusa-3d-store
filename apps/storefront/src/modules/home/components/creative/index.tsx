@@ -69,12 +69,22 @@ export default async function CreativeSections({
 
   // Shop the look: pair the first in-stock product of different
   // women's categories so the two pieces genuinely go together.
-  const byCategory = new Map<string, (typeof all)[number]>()
+  // Products only carry women/men categories, so classify by title
+  // with the same groups as the homepage sections.
+  const GROUPS = [
+    /بيجام|pyjama/i,
+    /ترنش|ترانش|مونطو|جاكيت|trench|manteau|coat/i,
+    /أونسومبل|أوسومبل|سورفيت|سورڨيت|هودي|ensemble|survêtement/i,
+    /غوب|robe|dress/i,
+    /شوميز|قمصان|chemise/i,
+  ]
+  const byCategory = new Map<number, (typeof all)[number]>()
   for (const p of all) {
-    const cat = (p as any).categories?.[0]?.name
-    if (!cat || byCategory.has(cat)) continue
+    if (!String(p.handle).startsWith("stockdyali-")) continue
+    const gi = GROUPS.findIndex((re) => re.test(p.title))
+    if (gi < 0 || byCategory.has(gi)) continue
     if (!(p.variants ?? []).some(isVariantInStock)) continue
-    byCategory.set(cat, p)
+    byCategory.set(gi, p)
   }
   const catProducts = [...byCategory.values()]
   const looks: [(typeof all)[number], (typeof all)[number]][] = []
