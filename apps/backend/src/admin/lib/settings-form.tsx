@@ -1,8 +1,9 @@
 import { Container, Heading, Text, Button, Input, Badge } from "@medusajs/ui"
 import { useEffect, useState } from "react"
+import { FullWidthStyle, fullRoot, responsiveGrid } from "./full-width"
 
 const card: React.CSSProperties = { border:"1px solid rgba(128,128,128,.25)", borderRadius:14, padding:16, background:"rgba(128,128,128,.06)" }
-const grid = (min:number): React.CSSProperties => ({ display:"grid", gap:12, gridTemplateColumns:`repeat(auto-fit,minmax(${min}px,1fr))` })
+const grid = responsiveGrid
 type Lang = "ar"|"fr"|"en"
 const useLang = (): Lang => {
   const [lang,setLang]=useState<Lang>(()=>((typeof localStorage!=="undefined"&&localStorage.getItem("cod_admin_lang")) as Lang)||"ar")
@@ -15,9 +16,9 @@ const ST: Record<Lang,any> = {
  en:{loading:"Loading…",storeTitle:"🎨 Storefront settings",storeSub:"These settings show in the store after saving and refreshing, no code.",annAr:"Announcement bar — Arabic",annFr:"Announcement bar — French",ctaAr:"Announcement button — Arabic",ctaFr:"Announcement button — French",wa:"WhatsApp number (international)",nameAr:"Store name — Arabic",nameFr:"Store name — Latin",freeOver:"Free shipping over (MAD)",accent:"Accent colour",live:"Live activity (orders/visitors)",hero3d:"3D hero",langs:"Storefront languages: العربية + Français",save:"Save settings",pixTitle:"🎯 Pixels",pixSub:"Enter the ID and save: active in the store with no code or restart. Events: PageView, ViewContent, AddToCart, InitiateCheckout, Purchase.",on:"Active",off:"Off",savePix:"Save & activate pixels",guide:(n:string)=>`How to get ${n} — step by step`},
 }
 const Hero = ({title,sub}:{title:string,sub:string}) => (
-  <div style={{borderRadius:20,padding:"26px 28px",color:"#f5f5f0",background:"radial-gradient(600px 220px at 85% -40px, rgba(204,255,0,.28), transparent 60%), linear-gradient(135deg,#101014,#1b1b22 60%,#141a08)",border:"1px solid rgba(204,255,0,.35)",boxShadow:"0 18px 44px rgba(0,0,0,.35)"}}>
+  <div className="lamsa-hero" style={{borderRadius:20,padding:"26px 28px",color:"#f5f5f0",background:"radial-gradient(600px 220px at 85% -40px, rgba(204,255,0,.28), transparent 60%), linear-gradient(135deg,#101014,#1b1b22 60%,#141a08)",border:"1px solid rgba(204,255,0,.35)",boxShadow:"0 18px 44px rgba(0,0,0,.35)"}}>
     <div style={{letterSpacing:3,fontSize:11,fontWeight:800,color:"#ccff00"}}>LAMSA · COD</div>
-    <div style={{fontSize:30,fontWeight:900,lineHeight:1.25,marginTop:6}}>{title}</div>
+    <div className="lamsa-hero-title" style={{fontSize:30,fontWeight:900,lineHeight:1.25,marginTop:6}}>{title}</div>
     <div style={{opacity:.78,marginTop:4,fontSize:14}}>{sub}</div>
   </div>
 )
@@ -42,7 +43,7 @@ export const StoreSettingsPage = () => {
   if (!s) return <Container dir={dir}><Text>{t.loading}</Text></Container>
   const set = (k:string,v:any)=>setS({...s,[k]:v})
   return (
-    <div dir={dir} style={{display:"grid",gap:16,maxWidth:1280,margin:"0 auto"}}>
+    <div dir={dir} className="lamsa-full" style={fullRoot}><FullWidthStyle />
       <Hero title={t.storeTitle} sub={t.storeSub} />
       <Container>
         <div style={{...grid(300),marginTop:16}}>
@@ -85,7 +86,7 @@ export const PixelsPage = () => {
   if (!s) return <Container dir={dir}><Text>{t.loading}</Text></Container>
   const set = (k:string,v:any)=>setS({...s,[k]:v})
   return (
-    <div dir={dir} style={{display:"grid",gap:16,maxWidth:1280,margin:"0 auto"}}>
+    <div dir={dir} className="lamsa-full" style={fullRoot}><FullWidthStyle />
       <Hero title={t.pixTitle} sub={t.pixSub} />
       <Container>
         <div style={{...grid(300),marginTop:16}}>

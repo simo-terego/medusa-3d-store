@@ -1,6 +1,7 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { Container, Heading, Text, Badge, Button, Input } from "@medusajs/ui"
 import { useEffect, useMemo, useState } from "react"
+import { FullWidthStyle, fullRoot, responsiveGrid } from "../../lib/full-width"
 
 type Lang = "ar" | "fr" | "en"
 const STAGES = ["new","calling","confirmed","ready_to_ship","dispatched","delivered","returned","cancelled"]
@@ -56,7 +57,7 @@ affTitle:"💰 أرباح الأفيلييت", affEarned:"ربح مؤكد (تو�
 }
 const money = (n: any) => `${Number(n || 0).toLocaleString("fr-MA", { maximumFractionDigits: 0 })} د.م.`
 const card: React.CSSProperties = { border:"1px solid rgba(128,128,128,.25)", borderRadius:14, padding:16, background:"rgba(128,128,128,.06)" }
-const grid = (min:number): React.CSSProperties => ({ display:"grid", gap:12, gridTemplateColumns:`repeat(auto-fit,minmax(${min}px,1fr))` })
+const grid = responsiveGrid
 const SECTION: Record<string, Record<Lang,[string,string]>> = {
   dashboard:{ar:["📊 لوحة قيادة COD","نظرة وحدة على الطلبات والفلوس والمهام ديال اليوم."],fr:["📊 Tableau COD","Commandes, argent et tâches du jour en un coup d'œil."],en:["📊 COD Dashboard","Orders, money and today's tasks at a glance."]},
   orders:{ar:["🧾 طلبات COD","أكّد بالتيليفون، بدّل المرحلة، وصيفط واتساب من نفس البلاصة."],fr:["🧾 Commandes COD","Confirmer, changer d'étape et écrire sur WhatsApp au même endroit."],en:["🧾 COD Orders","Confirm, move stages and message on WhatsApp in one place."]},
@@ -168,12 +169,13 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
   const returns = data.orders.filter((o:any)=>o.stage==="returned")
 
   return (
-    <div dir={dir} style={{ display:"grid", gap:16, maxWidth:1280, margin:"0 auto" }}>
-      <div style={{ borderRadius:20, padding:"26px 28px", color:"#f5f5f0", background:"radial-gradient(600px 220px at 85% -40px, rgba(204,255,0,.28), transparent 60%), linear-gradient(135deg,#101014,#1b1b22 60%,#141a08)", border:"1px solid rgba(204,255,0,.35)", boxShadow:"0 18px 44px rgba(0,0,0,.35)" }}>
+    <div dir={dir} className="lamsa-full" style={fullRoot}>
+      <FullWidthStyle />
+      <div className="lamsa-hero" style={{ borderRadius:20, padding:"26px 28px", color:"#f5f5f0", background:"radial-gradient(600px 220px at 85% -40px, rgba(204,255,0,.28), transparent 60%), linear-gradient(135deg,#101014,#1b1b22 60%,#141a08)", border:"1px solid rgba(204,255,0,.35)", boxShadow:"0 18px 44px rgba(0,0,0,.35)" }}>
         <div style={{ display:"flex", justifyContent:"space-between", gap:12, flexWrap:"wrap", alignItems:"flex-start" }}>
           <div>
             <div style={{ letterSpacing:3, fontSize:11, fontWeight:800, color:"#ccff00" }}>LAMSA · COD</div>
-            <div style={{ fontSize:30, fontWeight:900, lineHeight:1.25, marginTop:6 }}>{(SECTION[section]||SECTION.dashboard)[lang][0]}</div>
+            <div className="lamsa-hero-title" style={{ fontSize:30, fontWeight:900, lineHeight:1.25, marginTop:6 }}>{(SECTION[section]||SECTION.dashboard)[lang][0]}</div>
             <div style={{ opacity:.78, marginTop:4, fontSize:14 }}>{(SECTION[section]||SECTION.dashboard)[lang][1]}</div>
           </div>
           <div style={{ display:"flex", gap:8, alignItems:"center", flexWrap:"wrap" }}>
@@ -187,7 +189,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
         </div>
         <div style={{ display:"grid", gap:7, marginTop:18 }}>
           {STAGES.map(st => { const n=data.stage_counts[st]||0; const pct=data.orders.length?Math.round(n/data.orders.length*100):0; return (
-            <a key={st} href="/app/cod-orders" style={{ display:"grid", gridTemplateColumns:"110px 1fr 44px", gap:10, alignItems:"center", color:"inherit", textDecoration:"none", fontSize:13 }}>
+            <a key={st} href="/app/cod-orders" className="lamsa-stage-row" style={{ color:"inherit", textDecoration:"none", fontSize:13 }}>
               <span style={{ fontWeight:700 }}>{STAGE[lang][st]}</span>
               <span style={{ height:9, borderRadius:99, background:"rgba(255,255,255,.12)", overflow:"hidden" }}><span style={{ display:"block", height:"100%", width:`${pct}%`, background:COLOR[st], borderRadius:99 }} /></span>
               <strong>{n}</strong>
@@ -332,7 +334,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
         <div style={{ display:"flex", justifyContent:"space-between", gap:12, flexWrap:"wrap", alignItems:"center" }}>
           <Heading level="h2">{t.orders} ({orders.length})</Heading>
           <div style={{ display:"flex", gap:8, flexWrap:"wrap", alignItems:"center" }}>
-            <div style={{ minWidth:240, flex:"0 1 340px" }}><Input placeholder={t.search} value={q} onChange={(e:any)=>setQ(e.target.value)} /></div>
+            <div style={{ minWidth:"min(240px,100%)", flex:"1 1 280px", maxWidth:460 }}><Input placeholder={t.search} value={q} onChange={(e:any)=>setQ(e.target.value)} /></div>
             <Button size="small" variant="secondary" onClick={exportCsv}>{t.exportCsv}</Button>
           </div>
         </div>
@@ -351,7 +353,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
           {orders.map((o:any)=>(
             <div key={o.id} style={{ ...card, display:"flex", gap:12, flexWrap:"wrap", alignItems:"center", justifyContent:"space-between" }}>
               <input type="checkbox" checked={!!checked[o.id]} onChange={e=>setChecked({ ...checked, [o.id]:e.target.checked })} style={{ width:18, height:18 }} />
-              <div style={{ minWidth:240, flex:1 }}>
+              <div style={{ minWidth:"min(240px,100%)", flex:"1 1 300px" }}>
                 <div style={{ display:"flex", gap:8, alignItems:"center", flexWrap:"wrap" }}>
                   <strong>#{o.display_id} · {o.name||t.customer}</strong>
                   <Badge style={{ background:COLOR[o.stage], color:"#111" }}>{STAGE[lang][o.stage]}</Badge>
