@@ -67,29 +67,69 @@ export default async function CreativeSections({
     )
     .slice(0, 8)
 
-  // Shop the look: pair the first in-stock product of different
-  // women's categories so the two pieces genuinely go together.
-  // Products only carry women/men categories, so classify by title
-  // with the same groups as the homepage sections.
+  // Shop the look is WOMEN-ONLY (Simo 2026-12-21: "work only on
+  // women"). The men's category/section stays in the store, but no
+  // men's or ambiguous product may enter a look pack. Gender must be
+  // confirmed by the handle, category or metadata, with no
+  // conflicting men's signal; anything unclear is excluded.
+  const genderOf = (p: (typeof all)[number]): "women" | "men" | null => {
+    const handle = String(p.handle ?? "")
+    const cats = (p.categories ?? [])
+      .map((c: any) => `${c.handle ?? ""} ${c.name ?? ""}`)
+      .join(" ")
+    const meta = (p.metadata ?? {}) as Record<string, unknown>
+    const metaText = [
+      meta.gender,
+      meta.audience,
+      meta.source,
+      meta.supplier,
+    ]
+      .filter(Boolean)
+      .join(" ")
+    const women =
+      /^(stockdyali-|samara-women-|codoutfit-women-)/.test(handle) ||
+      /women-|women-clothing|نسائية|femme|women/i.test(cats) ||
+      /^(women|female|femme|نساء|نسائي)/i.test(metaText) ||
+      /stock dyali/i.test(metaText)
+    const men =
+      /^(broxe-men-|azclassic-men-|codoutfit-men-)/.test(handle) ||
+      /men-clothing|رجالية|homme|\bmen\b/i.test(cats) ||
+      /^(men|male|homme|رجال|رجالي)/i.test(metaText) ||
+      /broxe|azclassic/i.test(metaText)
+    if (women === men) return null
+    return women ? "women" : "men"
+  }
+  // Clearly women's garment groups only. Generic shirts/hoodies are
+  // excluded as ambiguous (e.g. شوميز رويال, whose supplier photo
+  // shows a man) unless the title itself says women's.
   const GROUPS = [
     /بيجام|pyjama/i,
-    /ترنش|ترانش|مونطو|جاكيت|trench|manteau|coat/i,
-    /أونسومبل|أوسومبل|سورفيت|سورڨيت|هودي|ensemble|survêtement/i,
+    /ترنش|ترانش|مونطو|trench|manteau|coat/i,
+    /أونسومبل|أوسومبل|سورفيت|سورڨيت|ensemble|survêtement/i,
     /غوب|robe|dress/i,
-    /شوميز|قمصان|chemise/i,
+    /(شوميز|قمصان|chemise).*(نسائية|femme|women)|(نسائية|femme|women).*(شوميز|قمصان|chemise)/i,
   ]
-  const byCategory = new Map<number, (typeof all)[number]>()
+  const candidates: { p: (typeof all)[number]; group: number }[] = []
   for (const p of all) {
-    if (!String(p.handle).startsWith("stockdyali-")) continue
+    if (genderOf(p) !== "women") continue
     const gi = GROUPS.findIndex((re) => re.test(p.title))
-    if (gi < 0 || byCategory.has(gi)) continue
+    if (gi < 0) continue
     if (!(p.variants ?? []).some(isVariantInStock)) continue
-    byCategory.set(gi, p)
+    candidates.push({ p, group: gi })
   }
-  const catProducts = [...byCategory.values()]
+  // Pair two different women's groups, never reusing a product.
   const looks: [(typeof all)[number], (typeof all)[number]][] = []
-  for (let i = 0; i + 1 < catProducts.length && looks.length < 3; i += 2) {
-    looks.push([catProducts[i], catProducts[i + 1]])
+  const usedInLook = new Set<string>()
+  for (const a of candidates) {
+    if (looks.length >= 3) break
+    if (usedInLook.has(a.p.id)) continue
+    const b = candidates.find(
+      (c) => c.group !== a.group && !usedInLook.has(c.p.id) && c.p.id !== a.p.id
+    )
+    if (!b) continue
+    usedInLook.add(a.p.id)
+    usedInLook.add(b.p.id)
+    looks.push([a.p, b.p])
   }
   const lookItem = (p: (typeof all)[number]) => {
     const price = getProductPrice({ product: p, locale }).cheapestPrice
