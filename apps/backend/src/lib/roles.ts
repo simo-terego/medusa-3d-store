@@ -4,8 +4,8 @@ import { Modules } from "@medusajs/framework/utils"
  * 0 none, 1 read, 2 read+write, 3 read+write+edit/delete. */
 export const ROLE_MODULES = [
   "dashboard", "orders", "pos", "alerts", "profits", "ops", "products_stock", "customers",
-  "analytics", "sync", "store_settings", "pixels", "roles",
-  "medusa_customers", "promotions", "price_lists", "settings",
+  "store_settings", "roles",
+  "promotions",
 ] as const
 export const SUPER_EMAIL = "admin@squidlux.local"
 const all = (level: number) => Object.fromEntries(ROLE_MODULES.map((m) => [m, level]))

@@ -122,3 +122,41 @@ export const PixelsPage = () => {
     </div>
   )
 }
+
+// One Settings entry (Simo 2026-12-21): storefront + pixels + Medusa settings
+// merged as tabs, keeping every differing option.
+const MEDUSA_SETTINGS: Record<Lang, [string, string][]> = {
+  ar: [["المتجر","/app/settings/store"],["المناطق والعملات","/app/settings/regions"],["الضرائب","/app/settings/tax-regions"],["المخازن والمواقع","/app/settings/locations"],["قنوات البيع","/app/settings/sales-channels"],["المستخدمون","/app/settings/users"],["مفاتيح API","/app/settings/publishable-api-keys"],["أنواع المنتجات","/app/settings/product-types"],["وسوم المنتجات","/app/settings/product-tags"],["أسباب الإرجاع","/app/settings/return-reasons"],["الملف الشخصي","/app/settings/profile"]],
+  fr: [["Magasin","/app/settings/store"],["Régions et devises","/app/settings/regions"],["Taxes","/app/settings/tax-regions"],["Emplacements","/app/settings/locations"],["Canaux de vente","/app/settings/sales-channels"],["Utilisateurs","/app/settings/users"],["Clés API","/app/settings/publishable-api-keys"],["Types de produits","/app/settings/product-types"],["Étiquettes produits","/app/settings/product-tags"],["Motifs de retour","/app/settings/return-reasons"],["Profil","/app/settings/profile"]],
+  en: [["Store","/app/settings/store"],["Regions & currencies","/app/settings/regions"],["Taxes","/app/settings/tax-regions"],["Locations","/app/settings/locations"],["Sales channels","/app/settings/sales-channels"],["Users","/app/settings/users"],["API keys","/app/settings/publishable-api-keys"],["Product types","/app/settings/product-types"],["Product tags","/app/settings/product-tags"],["Return reasons","/app/settings/return-reasons"],["Profile","/app/settings/profile"]],
+}
+export const SettingsHub = () => {
+  const lang = useLang(); const dir = lang==="ar"?"rtl":"ltr"
+  const [tab, setTab] = useState("store")
+  const tabs: [string,string][] = lang==="ar" ? [["store","إعدادات الواجهة"],["pixels","البيكسلات"],["medusa","إعدادات Medusa"]]
+    : lang==="fr" ? [["store","Réglages vitrine"],["pixels","Pixels"],["medusa","Réglages Medusa"]]
+    : [["store","Storefront"],["pixels","Pixels"],["medusa","Medusa settings"]]
+  return (
+    <div dir={dir} className="lamsa-full" style={fullRoot}><FullWidthStyle />
+      <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+        {tabs.map(([id,label])=>(
+          <button key={id} onClick={()=>setTab(id)} style={{cursor:"pointer",borderRadius:999,padding:"8px 16px",fontWeight:800,
+            border:"1px solid rgba(128,128,128,.4)",background:tab===id?"#ccff00":"transparent",color:tab===id?"#111":"inherit"}}>{label}</button>
+        ))}
+      </div>
+      {tab==="store" && <StoreSettingsPage />}
+      {tab==="pixels" && <PixelsPage />}
+      {tab==="medusa" && (
+        <Container>
+          <div style={{...grid(240),marginTop:8}}>
+            {MEDUSA_SETTINGS[lang].map(([label,href])=>(
+              <a key={href} href={href} style={{textDecoration:"none",color:"inherit"}}>
+                <div style={card}><strong>{label}</strong><Text size="small">{href}</Text></div>
+              </a>
+            ))}
+          </div>
+        </Container>
+      )}
+    </div>
+  )
+}

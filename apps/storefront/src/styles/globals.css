@@ -559,3 +559,9 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   .cj-rail-img { animation: none; }
   .cj-rail-glow, .cj-rail-watermark { transform: translateX(-50%); transition: none; }
 }
+
+/* One WhatsApp button on mobile product pages: sticky order bar already has
+   WhatsApp, so the floating one hides there (merged duplicate). */
+@media (max-width: 1023px) {
+  body:has([data-testid="sticky-order-bar"]) .lamsa-wa-float { display: none !important; }
+}

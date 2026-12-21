@@ -242,12 +242,18 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
         </div>
       </Container>)}
       {show("dashboard") && <PowerPanel lang={lang} />}
-      {show("analytics") && <LivePanel lang={lang} />}
+      {show("dashboard") && <LivePanel lang={lang} />}
       {show("dashboard") && (
       <div style={{ display:"grid", gap:16 }}>
         <Container>
           <div style={{ display:"flex", justifyContent:"space-between", gap:10, flexWrap:"wrap", alignItems:"center" }}>
             <Heading level="h2">{t.dashSales}</Heading>
+            <Button size="small" variant="secondary" onClick={()=>{
+              const rows=[["date","orders","sales_mad","delivered"],...an.days.map((d:any)=>[d.date,d.orders,d.sales,d.delivered]),
+                [],["metric","value"],["confirmation_%",an.rates.confirmation],["delivery_%",an.rates.delivery],["return_%",an.rates.return_rate],["cancel_%",an.rates.cancel_rate],["aov_mad",an.rates.aov]]
+              const csv=rows.map((r:any[])=>r.map((c:any)=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n")
+              const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"})); a.download="lamsa-report.csv"; a.click()
+            }}>{t.reportCsv}</Button>
             <Text size="small">{money(an.days.reduce((a:number,d:any)=>a+d.sales,0))} · {an.days.reduce((a:number,d:any)=>a+d.orders,0)} {t.dashOrdersDay}</Text>
           </div>
           <div style={{ display:"flex", gap:6, alignItems:"flex-end", height:170, marginTop:16, direction:"ltr" }}>
@@ -444,7 +450,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
 
       </>)}
 
-      {show("sync") && (<>
+      {show("ops","sync") && (<>
       <Container>
         <Heading level="h2">{t.syncTitle} ({(data.sync_queue||[]).filter((x:any)=>!x.sync_sent_at).length})</Heading>
         <Text size="small">{t.syncNote}</Text>
@@ -579,7 +585,13 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
       </>)}
 
       {show("customers") &&       <Container>
-        <Heading level="h2">{t.customers} ({(data.customers||[]).length})</Heading>
+        <div style={{ display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap", alignItems:"center" }}>
+          <Heading level="h2">{t.customers} ({(data.customers||[]).length})</Heading>
+          <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
+            <a href="/app/customers" style={{ textDecoration:"none" }}><Button size="small" variant="secondary">{lang==="ar"?"حسابات Medusa":lang==="fr"?"Comptes Medusa":"Medusa accounts"}</Button></a>
+            <a href="/app/customers/create" style={{ textDecoration:"none" }}><Button size="small" variant="secondary">{lang==="ar"?"زيد زبون":lang==="fr"?"Ajouter un client":"Add customer"}</Button></a>
+          </div>
+        </div>
         <div style={{ display:"grid", gap:8, marginTop:12, maxHeight:420, overflowY:"auto" }}>
           {(data.customers||[]).map((c:any,i:number)=>(
             <div key={i} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>

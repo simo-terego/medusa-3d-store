@@ -24,7 +24,7 @@ export default async function CodWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="fixed bottom-5 end-5 z-50 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-black shadow-lg"
+      className="lamsa-wa-float fixed bottom-5 end-5 z-50 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-black shadow-lg"
     >
       <span aria-hidden>💬</span>
       <span className="hidden sm:inline">{label}</span>
