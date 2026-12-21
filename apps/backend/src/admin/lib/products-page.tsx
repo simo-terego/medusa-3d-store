@@ -91,7 +91,7 @@ export const ProductsPage = () => {
   const productRow = (p: any) => (
     <div key={p.id} style={{ ...card, padding: 12 }}>
       <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
-        {p.thumbnail ? <img src={p.thumbnail} alt="" loading="lazy" style={{ width: 64, height: 64, objectFit: "cover", borderRadius: 12, flex: "none" }} />
+        {p.thumbnail ? <img src={p.thumbnail.startsWith("/") ? `http://${window.location.hostname}:8000${p.thumbnail}` : p.thumbnail} alt="" loading="lazy" style={{ width: 64, height: 64, objectFit: "cover", borderRadius: 12, flex: "none" }} />
           : <div style={{ width: 64, height: 64, borderRadius: 12, background: "rgba(128,128,128,.2)", flex: "none" }} />}
         <div style={{ flex: "1 1 260px", minWidth: 0 }}>
           <div style={{ fontWeight: 800, fontSize: 16 }}>{p.title}</div>
