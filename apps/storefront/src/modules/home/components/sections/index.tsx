@@ -29,7 +29,7 @@ export async function CategoryChips() {
   const s = t(await getLocale())
   const cats = [["🌙", s.catShoes], ["🧥", s.catTrench], ["👚", s.catClothes], ["👗", s.catWatch], ["👔", s.catChemises]]
   return (
-    <div className="content-container py-4">
+    <div className="content-container sticky top-[92px] z-40 bg-[#121216]/90 py-4 backdrop-blur">
       <h2 className="text-2xl font-black text-[#f2f2f2] mb-4">{s.shopByCat}</h2>
       <div className="flex flex-wrap gap-3">
         {cats.map(([icon, name]) => (

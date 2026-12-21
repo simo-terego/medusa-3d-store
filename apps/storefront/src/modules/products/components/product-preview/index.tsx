@@ -12,6 +12,8 @@ import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
 import { isFreeShippingProduct, whatsappLink } from "@lib/cod"
 import { t } from "@lib/i18n"
+import CardExtras from "@modules/common/components/card-extras"
+import { cs } from "@lib/client-store"
 
 export default async function ProductPreview({
   product,
@@ -31,11 +33,22 @@ export default async function ProductPreview({
     product.variants?.find(isVariantInStock) ?? product.variants?.[0]
 
   const strings = t(locale)
+  const snapshot = {
+    handle: product.handle,
+    title: product.title,
+    thumbnail: product.thumbnail,
+    price: cheapestPrice?.calculated_price ?? "",
+  }
+  // Real remaining stock across variants (managed inventory only).
+  const stockLeft = (product.variants ?? [])
+    .filter((v) => v.manage_inventory && !v.allow_backorder)
+    .reduce((sum, v) => sum + Math.max(0, v.inventory_quantity ?? 0), 0)
+  const lowStock = stockLeft > 0 && stockLeft <= 5 ? stockLeft : 0
 
   if (variant === "related") {
     return (
       <Reveal
-        className="cj-card group flex h-full flex-col rounded-2xl border border-[#30303a] bg-[#1a1a20] p-2"
+        className="cj-card group relative flex h-full flex-col rounded-2xl border border-[#30303a] bg-[#1a1a20] p-2"
         data-testid="related-product-card"
       >
         <LocalizedClientLink href={`/products/${product.handle}`} className="relative block">
@@ -46,12 +59,18 @@ export default async function ProductPreview({
             size="full"
             isFeatured={isFeatured}
           />
+          <CardExtras item={snapshot} currentLocale={locale} />
           <span className="cj-badge absolute top-2 start-2 rounded-full bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-[#f2f2f2]">
             {isFreeShippingProduct(product)
               ? strings.freeShippingIncluded
               : strings.codBadge}
           </span>
         </LocalizedClientLink>
+        {lowStock > 0 && (
+          <span className="mt-2 inline-block w-fit rounded-full bg-[#ff4d6d] px-2 py-0.5 text-[11px] font-black text-white">
+            {cs(locale).lowStock.replace("{n}", String(lowStock))}
+          </span>
+        )}
         <LocalizedClientLink href={`/products/${product.handle}`}>
           <Text
             className="mt-2 text-sm leading-snug text-[#f2f2f2] line-clamp-2 min-h-10"
@@ -99,7 +118,8 @@ export default async function ProductPreview({
   }
 
   return (
-    <Reveal className="cj-card group h-full rounded-2xl border border-transparent p-2" data-testid="product-wrapper">
+    <Reveal className="cj-card group relative h-full rounded-2xl border border-transparent p-2" data-testid="product-wrapper">
+      <CardExtras item={snapshot} currentLocale={locale} />
       <LocalizedClientLink href={`/products/${product.handle}`}>
         <Thumbnail
           thumbnail={product.thumbnail}
@@ -120,6 +140,11 @@ export default async function ProductPreview({
       {isFreeShippingProduct(product) && (
         <span className="cj-badge inline-block mt-1 rounded-full bg-[#ccff00] text-black text-[11px] font-semibold px-2 py-0.5">
           {t(locale).freeShippingIncluded}
+        </span>
+      )}
+      {lowStock > 0 && (
+        <span className="ms-1 inline-block rounded-full bg-[#ff4d6d] px-2 py-0.5 text-[11px] font-black text-white">
+          {cs(locale).lowStock.replace("{n}", String(lowStock))}
         </span>
       )}
       <ProductCardActions

@@ -4,6 +4,7 @@ import FeaturedProducts from "@modules/home/components/featured-products"
 import Hero from "@modules/home/components/hero"
 import LiveSections from "@modules/home/components/live-sections"
 import Bundles from "@modules/home/components/bundles"
+import CreativeSections from "@modules/home/components/creative"
 import { TrustStrip, CategoryChips, PromoBanner, TestimonialsFaq } from "@modules/home/components/sections"
 import { listCollections } from "@lib/data/collections"
 import { getRegion, listRegions } from "@lib/data/regions"
@@ -114,6 +115,7 @@ export default async function Home(props: {
           <FeaturedProducts collections={collections} region={region} />
         </ul>
       </div>
+      <CreativeSections region={region} />
       <LiveSections currentLocale={locale} />
       <PromoBanner />
       <TestimonialsFaq />

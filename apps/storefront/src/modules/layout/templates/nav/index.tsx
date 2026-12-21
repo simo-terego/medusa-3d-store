@@ -9,6 +9,7 @@ import CartButton from "@modules/layout/components/cart-button"
 import Search from "@modules/layout/components/search"
 import SideMenu from "@modules/layout/components/side-menu"
 import LanguageToggle from "@modules/layout/components/language-toggle"
+import { WishlistNavLink } from "@modules/home/components/creative/client"
 import { t } from "@lib/i18n"
 import { getStoreSettings } from "@lib/data/store-settings"
 
@@ -81,6 +82,7 @@ export default async function Nav() {
             <div className="hidden xsmall:block">
               <LanguageToggle currentLocale={currentLocale} />
             </div>
+            <WishlistNavLink currentLocale={currentLocale} />
             <Search currentLocale={currentLocale} />
             <div className="hidden small:flex items-center gap-x-6 h-full">
               <LocalizedClientLink

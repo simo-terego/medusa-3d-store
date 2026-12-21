@@ -12,6 +12,7 @@ import CodWhatsApp from "@modules/layout/components/cod-whatsapp"
 import LiveActivity from "@modules/layout/components/live-activity"
 import PowerBadge from "@modules/layout/components/power-badge"
 import Fx from "@modules/layout/components/fx"
+import { CompareBar } from "@modules/home/components/creative/client"
 import { t } from "@lib/i18n"
 import { getLocale } from "@lib/data/locale-actions"
 
@@ -46,6 +47,7 @@ export default async function PageLayout(props: { children: React.ReactNode }) {
         />
       )}
       {props.children}
+      <CompareBar currentLocale={locale} />
       <CodWhatsApp />
       <LiveActivity currentLocale={locale} />
       <PowerBadge locale={locale} />

@@ -15,6 +15,7 @@ import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
 import { getLocale } from "@lib/data/locale-actions"
 import { t } from "@lib/i18n"
+import { RecordRecent } from "@modules/home/components/creative/client"
 
 type ProductTemplateProps = {
   product: HttpTypes.StoreProduct
@@ -48,6 +49,14 @@ const ProductTemplate: React.FC<ProductTemplateProps> = async ({
 
   return (
     <>
+      <RecordRecent
+        item={{
+          handle: product.handle,
+          title: product.title,
+          thumbnail: product.thumbnail,
+          price: cheapestPrice?.calculated_price ?? "",
+        }}
+      />
       <div className="content-container py-4" data-testid="product-container">
         <nav
           aria-label="breadcrumb"
