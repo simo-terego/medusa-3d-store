@@ -4,6 +4,7 @@ import { Container, Heading, Text, Badge, Button, Input } from "@medusajs/ui"
 import { useEffect, useMemo, useState } from "react"
 import { FullWidthStyle, fullRoot, responsiveGrid } from "../../lib/full-width"
 import { printOrderDoc } from "../../lib/print-docs"
+import { PowerPanel } from "../../lib/power-panel"
 
 type Lang = "ar" | "fr" | "en"
 const STAGES = ["new","calling","confirmed","ready_to_ship","dispatched","delivered","returned","cancelled"]
@@ -240,7 +241,8 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
           ))}
         </div>
       </Container>)}
-      {show("dashboard","analytics") && <LivePanel lang={lang} />}
+      {show("dashboard") && <PowerPanel lang={lang} />}
+      {show("analytics") && <LivePanel lang={lang} />}
       {show("dashboard") && (
       <div style={{ display:"grid", gap:16 }}>
         <Container>
