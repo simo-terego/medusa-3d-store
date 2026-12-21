@@ -23,7 +23,7 @@ export default async function Bundles({
     queryParams: {
       limit: 200,
       fields:
-        "title,handle,thumbnail,*images,+metadata,*variants.calculated_price,+variants.inventory_quantity",
+        "title,handle,thumbnail,*images,+metadata,variants.title,*variants.calculated_price,+variants.inventory_quantity",
     } as any,
   })
   const byHandle = new Map(

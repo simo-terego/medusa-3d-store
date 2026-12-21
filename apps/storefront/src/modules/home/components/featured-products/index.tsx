@@ -62,7 +62,7 @@ export default async function FeaturedProducts({
     queryParams: {
       limit: 200,
       fields:
-        "title,handle,thumbnail,created_at,*images,*categories,*collection,+metadata,*variants.calculated_price,+variants.inventory_quantity",
+        "title,handle,thumbnail,created_at,*images,*categories,*collection,+metadata,variants.title,*variants.calculated_price,+variants.inventory_quantity",
     } as any,
   })
 

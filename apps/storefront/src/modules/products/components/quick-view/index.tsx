@@ -7,6 +7,7 @@ import { notifyCartUpdated } from "@lib/util/cart-events"
 import Image from "next/image"
 import { useParams, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
+import { createPortal } from "react-dom"
 
 export type QuickViewProduct = {
   title: string
@@ -86,7 +87,8 @@ export default function QuickView({
       >
         👁 {s.quickView}
       </button>
-      {open && (
+      {open &&
+        createPortal(
         <div
           className="fixed inset-0 z-[90] flex items-end small:items-center justify-center bg-black/70 p-0 small:p-4"
           onClick={() => setOpen(false)}
@@ -206,8 +208,9 @@ export default function QuickView({
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </>
   )
 }
