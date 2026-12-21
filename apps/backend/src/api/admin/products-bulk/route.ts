@@ -43,7 +43,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
       const items = (p.variants || []).flatMap((v: any) =>
         (v.inventory_items || []).map((ii: any) => ii.inventory?.id).filter(Boolean)
       )
-      itemIdsByProduct.set(p.id, [...new Set(items)])
+      itemIdsByProduct.set(p.id, [...new Set<string>(items)])
     }
 
     let released = 0
