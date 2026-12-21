@@ -6,6 +6,17 @@ export const COD_ZONES = [
   { code: "south", feeMad: 45, ar: "الجنوب", fr: "Sud", en: "South" },
 ] as const
 export const FREE_SHIPPING_THRESHOLD_MAD = 300
+/** Bundle pairs (Simo 2026-12-21): buying both products of a pair
+ * takes BUNDLE_DISCOUNT_MAD off in the cart via the BUNDLE30 buyget
+ * promotion (seed-cod-features). Change the amount here AND in
+ * apps/backend/src/lib/cod-config.ts, then re-run the seed. */
+export const BUNDLE_DISCOUNT_MAD = 30
+export const BUNDLE_PROMO_CODE = "BUNDLE30"
+export const BUNDLE_PAIRS: [string, string][] = [
+  ["stockdyali-10000073", "stockdyali-10000173"],
+  ["stockdyali-10000186", "stockdyali-10000157"],
+  ["stockdyali-10000199", "stockdyali-10000131"],
+]
 /** Checkout cities -> COD zone. Unknown city defaults to big-cities (35). */
 export const COD_CITIES: { city: string; zone: string }[] = [
   { city: "الدار البيضاء", zone: "casablanca" },

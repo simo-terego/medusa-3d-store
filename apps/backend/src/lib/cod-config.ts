@@ -6,6 +6,14 @@ export const COD_ZONES = [
   { code: "south", name: "توصيل الجنوب — الدفع عند الاستلام", feeMad: 45 },
 ] as const
 export const FREE_SHIPPING_THRESHOLD_MAD = 300
+/** Bundle discount: keep in sync with storefront lib/cod.ts. */
+export const BUNDLE_DISCOUNT_MAD = 30
+export const BUNDLE_PROMO_CODE = "BUNDLE30"
+export const BUNDLE_PRODUCT_HANDLES = [
+  "stockdyali-10000073", "stockdyali-10000173",
+  "stockdyali-10000186", "stockdyali-10000157",
+  "stockdyali-10000199", "stockdyali-10000131",
+]
 export const STOCKDYALI_SHIPPING_OPTION = {
   code: "stockdyali-included",
   name: "التوصيل داخل في الثمن — Stock Dyali",

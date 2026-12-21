@@ -2,6 +2,10 @@ import React, { Suspense } from "react"
 
 import VariantImageGallery from "@modules/products/components/image-gallery/variant-image-gallery"
 import ProductActions from "@modules/products/components/product-actions"
+import StickyOrderBar from "@modules/products/components/sticky-order-bar"
+import { getProductPrice } from "@lib/util/get-product-price"
+import { isVariantInStock } from "@lib/util/inventory"
+import { whatsappLink } from "@lib/cod"
 import ProductTabs from "@modules/products/components/product-tabs"
 import RelatedProducts from "@modules/products/components/related-products"
 import ProductInfo from "@modules/products/templates/product-info"
@@ -38,6 +42,9 @@ const ProductTemplate: React.FC<ProductTemplateProps> = async ({
   }
 
   const category = (product as any).categories?.[0]
+  const { cheapestPrice } = getProductPrice({ product, locale })
+  const defaultVariant =
+    product.variants?.find(isVariantInStock) ?? product.variants?.[0]
 
   return (
     <>
@@ -105,6 +112,19 @@ const ProductTemplate: React.FC<ProductTemplateProps> = async ({
           <RelatedProducts product={product} countryCode={countryCode} />
         </Suspense>
       </div>
+      {/* Spacer so the sticky mobile bar never covers the footer */}
+      <div className="h-20 small:hidden" aria-hidden="true" />
+      <StickyOrderBar
+        variantId={defaultVariant?.id}
+        inStock={isVariantInStock(defaultVariant)}
+        priceLabel={cheapestPrice?.calculated_price ?? ""}
+        whatsappHref={whatsappLink(
+          strings.whatsappProductMsg
+            .replace("{title}", product.title)
+            .replace("{price}", cheapestPrice?.calculated_price ?? "")
+        )}
+        currentLocale={locale}
+      />
     </>
   )
 }

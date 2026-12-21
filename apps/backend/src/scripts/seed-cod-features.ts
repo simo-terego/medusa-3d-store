@@ -12,6 +12,9 @@ import {
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import type { ExecArgs } from "@medusajs/framework/types"
 import {
+  BUNDLE_DISCOUNT_MAD,
+  BUNDLE_PRODUCT_HANDLES,
+  BUNDLE_PROMO_CODE,
   COD_ZONES,
   FREE_SHIPPING_THRESHOLD_MAD,
   STOCKDYALI_SHIPPING_OPTION,
@@ -74,8 +77,7 @@ export default async function seedCodFeatures({ container }: ExecArgs) {
   })
   if (promos.some((p: any) => p.code === "FREESHIP300")) {
     logger.info("Free-shipping promotion already exists.")
-    return
-  }
+  } else {
   await createPromotionsWorkflow(container).run({
     input: {
       promotionsData: [
@@ -105,5 +107,57 @@ export default async function seedCodFeatures({ container }: ExecArgs) {
   })
   logger.info(
     `Created automatic free-shipping promotion (item_subtotal > ${FREE_SHIPPING_THRESHOLD_MAD} MAD).`
+  )
+  }
+
+  // Bundle pairs: buyget promotion, BUNDLE_DISCOUNT_MAD off the second
+  // bundle product when two bundle products are in the cart. Applied
+  // by the storefront bundle button (code BUNDLE30); removing one
+  // product drops the discount automatically.
+  if (promos.some((p: any) => p.code === BUNDLE_PROMO_CODE)) {
+    logger.info("Bundle promotion already exists.")
+    return
+  }
+  const { data: bundleProducts } = await query.graph({
+    entity: "product",
+    fields: ["id", "handle"],
+    filters: { handle: BUNDLE_PRODUCT_HANDLES },
+  })
+  const bundleIds = bundleProducts.map((p: any) => p.id)
+  if (bundleIds.length < 2) {
+    logger.warn("Bundle products not found yet — bundle promotion skipped.")
+    return
+  }
+  const productRule = {
+    attribute: "items.product.id",
+    operator: "in",
+    values: bundleIds,
+  }
+  await createPromotionsWorkflow(container).run({
+    input: {
+      promotionsData: [
+        {
+          code: BUNDLE_PROMO_CODE,
+          type: "buyget",
+          status: "active",
+          is_automatic: false,
+          application_method: {
+            type: "fixed",
+            target_type: "items",
+            allocation: "each",
+            value: BUNDLE_DISCOUNT_MAD,
+            currency_code: "mad",
+            max_quantity: 1,
+            apply_to_quantity: 1,
+            buy_rules_min_quantity: 1,
+            buy_rules: [productRule],
+            target_rules: [productRule],
+          },
+        } as any,
+      ],
+    },
+  })
+  logger.info(
+    `Created bundle promotion ${BUNDLE_PROMO_CODE} (-${BUNDLE_DISCOUNT_MAD} MAD on second bundle product, ${bundleIds.length} products).`
   )
 }

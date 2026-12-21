@@ -163,6 +163,15 @@
 html, body { background: #121216; color: #f2f2f2; }
 ::selection { background: #ccff00; color: #121216; }
 a:hover { color: #ccff00; }
+/* Volt-filled buttons/links keep dark text on hover (Simo 2026-12-21:
+   WhatsApp button text vanished — a:hover turned it volt on volt).
+   Matches only a plain bg-[#ccff00] class, not hover:bg-[#ccff00]/10. */
+a[class^="bg-[#ccff00] "]:hover,
+a[class*=" bg-[#ccff00] "]:hover,
+a[class$=" bg-[#ccff00]"]:hover,
+button[class^="bg-[#ccff00] "]:hover,
+button[class*=" bg-[#ccff00] "]:hover,
+button[class$=" bg-[#ccff00]"]:hover { color: #121216; }
 header { background: #121216 !important; border-color: #30303a !important; }
 
 /* Dark consistency safety net: no white panels anywhere (Simo: "alwan mkharb9a") */
@@ -216,7 +225,7 @@ footer { background: #121216 !important; border-color: #30303a !important; }
   position: absolute;
   inset: 0;
   background: linear-gradient(115deg, transparent 30%,
-    rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    rgba(255, 255, 255, 0.22) 50%, transparent 70%);
   transform: translateX(-120%);
   transition: transform 0.55s ease;
   pointer-events: none;

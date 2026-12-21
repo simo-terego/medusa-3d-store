@@ -5,6 +5,7 @@ import { isVariantInStock } from "@lib/util/inventory"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ProductCardActions from "../product-card-actions"
+import QuickView, { toQuickViewProduct } from "../quick-view"
 import Reveal from "@modules/common/components/reveal"
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
@@ -78,6 +79,14 @@ export default async function ProductPreview({
           inStock={isVariantInStock(defaultVariant)}
           currentLocale={locale}
         />
+        <QuickView
+          product={toQuickViewProduct(
+            product,
+            cheapestPrice?.calculated_price ?? "",
+            isVariantInStock
+          )}
+          currentLocale={locale}
+        />
         <LocalizedClientLink
           href={`/products/${product.handle}`}
           className="cj-btn mt-1.5 flex h-8 items-center justify-center rounded-md border border-[#30303a] text-xs font-semibold text-[#c9c9d1] hover:border-[#ccff00] hover:text-[#ccff00]"
@@ -115,6 +124,14 @@ export default async function ProductPreview({
       <ProductCardActions
         variantId={defaultVariant?.id}
         inStock={isVariantInStock(defaultVariant)}
+        currentLocale={locale}
+      />
+      <QuickView
+        product={toQuickViewProduct(
+          product,
+          cheapestPrice?.calculated_price ?? "",
+          isVariantInStock
+        )}
         currentLocale={locale}
       />
     </Reveal>

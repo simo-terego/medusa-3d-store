@@ -3,6 +3,7 @@ import { Metadata } from "next"
 import FeaturedProducts from "@modules/home/components/featured-products"
 import Hero from "@modules/home/components/hero"
 import LiveSections from "@modules/home/components/live-sections"
+import Bundles from "@modules/home/components/bundles"
 import { TrustStrip, CategoryChips, PromoBanner, TestimonialsFaq } from "@modules/home/components/sections"
 import { listCollections } from "@lib/data/collections"
 import { getRegion, listRegions } from "@lib/data/regions"
@@ -107,6 +108,7 @@ export default async function Home(props: {
       <Hero />
       <TrustStrip />
       <CategoryChips />
+      <Bundles region={region} />
       <div className="py-12">
         <ul className="flex flex-col gap-x-6">
           <FeaturedProducts collections={collections} region={region} />
