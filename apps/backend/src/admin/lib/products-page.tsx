@@ -11,21 +11,21 @@ const T: Record<Lang, any> = {
     create: "زيد منتج", import: "استيراد", export: "تصدير CSV", edit: "عدّل", variants: "المقاسات والستوك", save: "حفظ", saved: "تحفظ ✓", saving: "كنحفظ…",
     price: "الثمن", profit: "الربح/العمولة", photos: "صور", stock: "الستوك", unmanaged: "ما كيتحسبش", none: "حتى منتج ما كاين بهاد الفلتر.",
     tabs: { products: "المنتجات", collections: "المجموعات", categories: "الفئات", options: "الخيارات", low: "تنبيه الستوك", import: "استيراد وتجسس 🕵️" },
-    manage: "سيّر في Medusa", productsIn: "منتج", noCollection: "بلا مجموعة", values: "قيم", readOnly: "قراءة فقط — ما عندكش صلاحية التعديل" },
+    manage: "سيّر في Medusa", selectPage: "ختار هاد الصفحة", selectAllFiltered: "ختار كل المفلتر", selected: "مختار", clearSel: "مسح الاختيار", bulkDelete: "حذف المختار", bulkPublish: "فعّل (نشر)", bulkDraft: "عطّل (مسودة)", bulkExport: "تصدير المختار", confirmDeleteTitle: "حذف المنتجات؟", confirmDeleteText: "غادي تحذف {n} منتج نهائياً. هاد العملية ما كترجعش!", cancel: "إلغاء", confirmDelete: "آه، حذف", bulkDone: "تم ✓", productsIn: "منتج", noCollection: "بلا مجموعة", values: "قيم", readOnly: "قراءة فقط — ما عندكش صلاحية التعديل" },
   fr: { title: "Produits", sub: "Produits, stock et inventaire en une page : photos, statut, prix, gain et tailles.", live: "En direct", loading: "Chargement des produits…", error: "Un problème est survenu", retry: "Réessayer",
     total: "Tous les produits", published: "Publié", draft: "Brouillon", low: "Stock faible", out: "Rupture", photoWarn: "Photos manquantes",
     search: "Rechercher par nom, SKU ou source…", all: "Tout", status: "Statut", category: "Catégorie", source: "Source", lowOnly: "Stock faible seulement",
     create: "Ajouter un produit", import: "Importer", export: "Exporter CSV", edit: "Modifier", variants: "Tailles et stock", save: "Enregistrer", saved: "Enregistré ✓", saving: "Enregistrement…",
     price: "Prix", profit: "Gain/commission", photos: "photos", stock: "Stock", unmanaged: "non géré", none: "Aucun produit avec ce filtre.",
     tabs: { products: "Produits", collections: "Collections", categories: "Catégories", options: "Options", low: "Alertes stock", import: "Import & espion 🕵️" },
-    manage: "Gérer dans Medusa", productsIn: "produit(s)", noCollection: "Sans collection", values: "valeurs", readOnly: "Lecture seule — pas de droit de modification" },
+    manage: "Gérer dans Medusa", selectPage: "Cocher la page", selectAllFiltered: "Cocher tout le filtre", selected: "sélectionné(s)", clearSel: "Effacer", bulkDelete: "Supprimer", bulkPublish: "Activer (publier)", bulkDraft: "Désactiver (brouillon)", bulkExport: "Exporter la sélection", confirmDeleteTitle: "Supprimer les produits ?", confirmDeleteText: "{n} produit(s) seront supprimés définitivement. Irréversible !", cancel: "Annuler", confirmDelete: "Oui, supprimer", bulkDone: "Fait ✓", productsIn: "produit(s)", noCollection: "Sans collection", values: "valeurs", readOnly: "Lecture seule — pas de droit de modification" },
   en: { title: "Products", sub: "Products, stock and inventory in one page: photos, status, price, profit and sizes.", live: "Live", loading: "Loading products…", error: "Something went wrong", retry: "Retry",
     total: "All products", published: "Published", draft: "Draft", low: "Low stock", out: "Out of stock", photoWarn: "Needs photos",
     search: "Search by name, SKU or source…", all: "All", status: "Status", category: "Category", source: "Source", lowOnly: "Low stock only",
     create: "Add product", import: "Import", export: "Export CSV", edit: "Edit", variants: "Sizes & stock", save: "Save", saved: "Saved ✓", saving: "Saving…",
     price: "Price", profit: "Profit/commission", photos: "photos", stock: "Stock", unmanaged: "unmanaged", none: "No products with this filter.",
     tabs: { products: "Products", collections: "Collections", categories: "Categories", options: "Options", low: "Stock alerts", import: "Import & spy 🕵️" },
-    manage: "Manage in Medusa", productsIn: "product(s)", noCollection: "No collection", values: "values", readOnly: "Read only — no edit permission" },
+    manage: "Manage in Medusa", selectPage: "Select page", selectAllFiltered: "Select all filtered", selected: "selected", clearSel: "Clear", bulkDelete: "Delete selected", bulkPublish: "Activate (publish)", bulkDraft: "Deactivate (draft)", bulkExport: "Export selected", confirmDeleteTitle: "Delete products?", confirmDeleteText: "{n} product(s) will be permanently deleted. This cannot be undone!", cancel: "Cancel", confirmDelete: "Yes, delete", bulkDone: "Done ✓", productsIn: "product(s)", noCollection: "No collection", values: "values", readOnly: "Read only — no edit permission" },
 }
 const card: React.CSSProperties = { border: "1px solid rgba(128,128,128,.25)", borderRadius: 14, padding: 16, background: "rgba(128,128,128,.06)" }
 const selectStyle: React.CSSProperties = { minHeight: 40, borderRadius: 10, padding: "6px 10px", background: "rgba(128,128,128,.12)", color: "inherit", border: "1px solid rgba(128,128,128,.35)" }
@@ -42,6 +42,10 @@ export const ProductsPage = () => {
   const [tab, setTab] = useState("products")
   const [q, setQ] = useState(""); const [status, setStatus] = useState("all"); const [cat, setCat] = useState("all"); const [src, setSrc] = useState("all"); const [lowOnly, setLowOnly] = useState(false)
   const [open, setOpen] = useState<Record<string, boolean>>({})
+  const [selected, setSelected] = useState<Set<string>>(new Set())
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const [bulkBusy, setBulkBusy] = useState(false)
+  const [bulkMsg, setBulkMsg] = useState("")
   const [qty, setQty] = useState<Record<string, string>>({})
   const [msg, setMsg] = useState<Record<string, string>>({})
   const editing = useRef(false)
@@ -89,9 +93,34 @@ export const ProductsPage = () => {
     <button key={id} onClick={() => setTab(id)} style={{ cursor: "pointer", borderRadius: 999, padding: "8px 16px", fontWeight: 800,
       border: "1px solid rgba(128,128,128,.4)", background: tab === id ? "#ccff00" : "transparent", color: tab === id ? "#111" : "inherit" }}>{label}</button>
   )
+  const visibleList = () => (tab === "low" ? filtered.filter(isLow) : filtered)
+  const bulk = async (action: string) => {
+    setBulkBusy(true); setBulkMsg("")
+    try {
+      const r = await fetch("/admin/products-bulk", { method: "POST", credentials: "include",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action, ids: [...selected] }) })
+      const j = await r.json().catch(() => ({}))
+      if (!r.ok) throw new Error(j.message || String(r.status))
+      setBulkMsg(`${t.bulkDone} (${j.count})`)
+      setSelected(new Set()); setConfirmDelete(false); load()
+    } catch (e: any) { setBulkMsg(String(e?.message || e)) } finally { setBulkBusy(false) }
+  }
+  const exportSelected = () => {
+    const rows = [["title","handle","status","price_mad","stock","source"],
+      ...all.filter((p: any) => selected.has(p.id)).map((p: any) =>
+        [p.title, p.handle, p.status, p.price_mad ?? "", p.stock ?? "", p.source_brand || ""])]
+    const csv = rows.map((r) => r.map((c: any) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n")
+    const a = document.createElement("a")
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }))
+    a.download = "lamsa-products-selected.csv"; a.click(); URL.revokeObjectURL(a.href)
+  }
   const productRow = (p: any) => (
     <div key={p.id} style={{ ...card, padding: 12 }}>
       <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
+        <input type="checkbox" aria-label={p.title} checked={selected.has(p.id)}
+          style={{ width: 20, height: 20, flex: "none", cursor: "pointer" }}
+          onChange={(e) => setSelected((s) => { const n = new Set(s); e.target.checked ? n.add(p.id) : n.delete(p.id); return n })} />
         {p.thumbnail ? <img src={p.thumbnail.startsWith("/") ? `http://${window.location.hostname}:8000${p.thumbnail}` : p.thumbnail} alt="" loading="lazy" style={{ width: 64, height: 64, objectFit: "cover", borderRadius: 12, flex: "none" }} />
           : <div style={{ width: 64, height: 64, borderRadius: 12, background: "rgba(128,128,128,.2)", flex: "none" }} />}
         <div style={{ flex: "1 1 260px", minWidth: 0 }}>
@@ -180,6 +209,38 @@ export const ProductsPage = () => {
               </label>
               <Badge color="grey">{(tab === "low" ? filtered.filter(isLow) : filtered).length} / {all.length}</Badge>
             </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 12,
+              border: "1px solid rgba(204,255,0,.45)", borderRadius: 14, padding: 10, background: "rgba(204,255,0,.06)" }}>
+              <Button variant="secondary" onClick={() => setSelected(new Set(visibleList().slice(0, 120).map((p: any) => p.id)))}>{t.selectPage}</Button>
+              <Button variant="secondary" onClick={() => setSelected(new Set(visibleList().map((p: any) => p.id)))}>{t.selectAllFiltered} ({visibleList().length})</Button>
+              <Badge color={selected.size ? "green" : "grey"}>{selected.size} {t.selected}</Badge>
+              {!!selected.size && (<>
+                <Button disabled={!canEdit || bulkBusy} onClick={() => bulk("publish")}>{t.bulkPublish}</Button>
+                <Button variant="secondary" disabled={!canEdit || bulkBusy} onClick={() => bulk("draft")}>{t.bulkDraft}</Button>
+                <Button variant="secondary" onClick={exportSelected}>{t.bulkExport}</Button>
+                <Button variant="secondary" disabled={!canEdit || bulkBusy}
+                  style={{ color: "#e11d48", borderColor: "#e11d48" }}
+                  onClick={() => setConfirmDelete(true)}>{t.bulkDelete}</Button>
+                <Button variant="secondary" onClick={() => setSelected(new Set())}>{t.clearSel}</Button>
+              </>)}
+              {bulkMsg && <Text size="small">{bulkMsg}</Text>}
+            </div>
+            {confirmDelete && (
+              <div style={{ position: "fixed", inset: 0, zIndex: 80, background: "rgba(0,0,0,.65)",
+                display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}
+                onClick={() => setConfirmDelete(false)}>
+                <div style={{ ...card, maxWidth: 440, width: "100%", background: "var(--bg-base, #1a1a20)" }}
+                  onClick={(e) => e.stopPropagation()}>
+                  <Heading level="h2">{t.confirmDeleteTitle}</Heading>
+                  <Text style={{ marginTop: 8 }}>{t.confirmDeleteText.replace("{n}", String(selected.size))}</Text>
+                  <div style={{ display: "flex", gap: 8, marginTop: 16, flexWrap: "wrap" }}>
+                    <Button disabled={bulkBusy} style={{ background: "#e11d48", color: "#fff" }}
+                      onClick={() => bulk("delete")}>{t.confirmDelete} ({selected.size})</Button>
+                    <Button variant="secondary" onClick={() => setConfirmDelete(false)}>{t.cancel}</Button>
+                  </div>
+                </div>
+              </div>
+            )}
             <div style={{ display: "grid", gap: 10 }}>
               {(tab === "low" ? filtered.filter(isLow) : filtered).slice(0, 120).map(productRow)}
               {!(tab === "low" ? filtered.filter(isLow) : filtered).length && <Text>{t.none}</Text>}
