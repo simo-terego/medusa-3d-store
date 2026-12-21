@@ -627,3 +627,12 @@ html[data-theme="light"] .border-\[\#ccff00\] { border-color: #8fb300 !important
 html[data-theme="light"] .bg-\[\#ccff00\]\/10 { background-color: rgba(143,179,0,.12) !important; }
 html[data-theme="light"] .cj-card { box-shadow: 0 2px 14px rgba(23,23,28,.06); }
 html[data-theme="light"] .cj-card:hover { box-shadow: 0 14px 30px rgba(23,23,28,.12), 0 0 0 1px rgba(143,179,0,.4); }
+html[data-theme="light"] .cj-grad-text {
+  background: linear-gradient(90deg, #5a7300, #0e7a4d, #5a7300);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html[data-theme="light"] body .bg-\[\#0c0c0f\] { background-color: #ccff00 !important; }
+html[data-theme="light"] body .bg-\[\#0c0c0f\] p,
+html[data-theme="light"] body .bg-\[\#0c0c0f\] span { color: #121216 !important; }
+html[data-theme="light"] body .bg-\[\#0c0c0f\] a { background-color: #121216 !important; color: #ccff00 !important; }
