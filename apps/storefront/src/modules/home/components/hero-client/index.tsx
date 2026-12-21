@@ -143,7 +143,7 @@ export default function HeroClient({
         onPointerCancel={() => (drag.current = null)}
       >
         <div className="cj-rail-bar" aria-hidden="true" />
-        <div className="cj-rail-glow" aria-hidden="true" style={{ left: `${(shown + 0.5) * (100 / n)}%` }} />
+        <div className="cj-rail-glow" aria-hidden="true" style={{ left: spot !== null ? "50%" : `${(shown + 0.5) * (100 / n)}%` }} />
         <div className="cj-rail-floor" aria-hidden="true" />
         <div className="cj-rail-watermark" aria-hidden="true">
           لمسة
