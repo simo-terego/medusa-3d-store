@@ -25,7 +25,7 @@ affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)"
     alertsTitle:"تنبيهات مباشرة", alertsNone:"حتى تنبيه ما كاين 🎉", alNew:"طلب جديد", alUnconf:"ما تأكدش", alOut:"سالا الستوك", alLow:"ستوك قليل", alCart:"سلة متروكة", hours:"ساعة", attempts:"محاولات",
     remindersTitle:"تذكير التأكيد — طلبات ما تأكداتش", remindersNone:"كلشي تأكد 🎉", age:"العمر", waStage:"واتساب حسب المرحلة",
         syncTitle:"مركز المزامنة مع المنصات", syncNote:"طلبات تأكدات وجاهزة تصيفط لـStock Dyali / COD Outfit. التحضير فقط — ما كيتصيفط حتى حاجة بوحدها.", syncReady:"جاهز للمزامنة", syncSent:"تصيفط", syncMark:"علّم كمصيفط", syncCsv:"CSV للمصدر", syncCopy:"انسخ JSON", syncNone:"حتى طلب ما جاهز للمزامنة — أكّد طلبات أولاً.",
-    msgConfirm:(n:string,id:any,total:string)=>`سلام ${n}، معاك لمسة. الطلب #${id} بمبلغ ${total}، الدفع عند الاستلام. واش نأكدو الطلب؟`,
+    opsTitle:"دفعات التوصيل", carrier:"شركة/موصل التوصيل", createBatch:"صايب دفعة من المختار", batchPrepared:"محضّرة", batchDispatched:"تصيفطات", dispatchNow:"صيفط الدفعة", manifest:"مانيفست CSV", cashTitle:"الكيس والفيرسومون", deliveredCash:"كاش توصّل", versed:"تفرّسا", balanceDue:"باقي خاصو يتفرّسا", inTransit:"في الطريق", addVersement:"زيد فيرسومون", amount:"المبلغ", method:"الطريقة", reference:"مرجع", auditTitle:"سجل النشاط", templatesEdit:"قوالب واتساب — عدّل واحفظ", saveTemplates:"حفظ القوالب", tplCallback:"ما جاوبش", details:"التفاصيل", timeline:"الخط الزمني", callOutcome:"نتيجة المكالمة", ocNoAnswer:"ما جاوبش", ocBusy:"مشغول", ocWrong:"رقم غلط", ocConfirmed:"أكّد", ocRefused:"رفض", ocCallback:"يعاود يعيط", nextCallback:"مكالمة جاية", duplicate:"طلب مكرر", riskScore:"مخاطرة", blacklisted:"محظور", blacklist:"حظر", unblacklist:"حيّد الحظر", custNote:"ملاحظة الزبون", contacted:"تم التواصل", markContacted:"علّم تم التواصل", reportCsv:"تقرير CSV", searchAll:"قلّب في كلشي: طلب، زبون، منتج…", close:"سد", historyEmpty:"مازال حتى حدث — الأحداث كتسجل من دابا", cancelReason:"سبب الإلغاء", batchOf:"دفعة", msgConfirm:(n:string,id:any,total:string)=>`سلام ${n}، معاك لمسة. الطلب #${id} بمبلغ ${total}، الدفع عند الاستلام. واش نأكدو الطلب؟`,
     msgShipped:(n:string,id:any)=>`سلام ${n}، الطلب #${id} تصيفط وغادي يوصلك في 24–48 ساعة. الدفع عند الاستلام.`,
     msgDelivered:(n:string)=>`سلام ${n}، شكراً على ثقتك في لمسة! إلا عجبك المنتج، مرحبا بيك في أي وقت.` },
   fr: { title:"COD — Commandes et argent", sub:"Confirmer par téléphone, expédier, encaisser à la livraison. Tout au même endroit.", refresh:"Actualiser", liveNow:"En direct", dashSales:"Ventes — 14 derniers jours", dashRates:"Taux", dashAff:"Gains affiliation", dashAlerts:"Alertes à traiter", dashRecent:"Commandes récentes", dashViewAll:"Tout voir", dashOrdersDay:"cmd", loading:"Chargement du tableau COD…", error:"Un problème est survenu", retry:"Réessayer", all:"Tout", orders:"Commandes", search:"Rechercher par nom, téléphone, ville ou n°…", customer:"Client", phoneRisk:"Risque tél.", shipping:"Livraison", called:"Appelé", call:"Appeler", whatsapp:"WhatsApp", none:"Aucune commande avec ce filtre.", kToday:"Commandes du jour", kTodayH:"Entrées aujourd'hui", kConf:"Confirmées", kConfH:"Prêtes ou en route", kDel:"Livrées et payées", kCash:"Argent en route", kCashH:"À encaisser à la livraison", kNet:"Net après livraison",
@@ -39,7 +39,7 @@ affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)"
     alertsTitle:"Alertes en direct", alertsNone:"Aucune alerte 🎉", alNew:"Nouvelle commande", alUnconf:"Non confirmée", alOut:"Rupture de stock", alLow:"Stock faible", alCart:"Panier abandonné", hours:"h", attempts:"tentatives",
     remindersTitle:"Rappels de confirmation", remindersNone:"Tout est confirmé 🎉", age:"Âge", waStage:"WhatsApp selon l'étape",
     syncTitle:"Centre de synchronisation plateformes", syncNote:"Commandes confirmées prêtes pour Stock Dyali / COD Outfit. Préparation seulement — rien n'est envoyé automatiquement.", syncReady:"Prêt à synchroniser", syncSent:"Envoyé", syncMark:"Marquer envoyé", syncCsv:"CSV par source", syncCopy:"Copier JSON", syncNone:"Aucune commande prête — confirmez d'abord.",
-    msgConfirm:(n:string,id:any,total:string)=>`Bonjour ${n}, LAMSA. Commande #${id} de ${total}, paiement à la livraison. On confirme ?`,
+    opsTitle:"Lots d'expédition", carrier:"Transporteur / livreur", createBatch:"Créer un lot (sélection)", batchPrepared:"Préparé", batchDispatched:"Expédié", dispatchNow:"Expédier le lot", manifest:"Manifeste CSV", cashTitle:"Caisse et versements", deliveredCash:"Cash livré", versed:"Versé", balanceDue:"Reste à verser", inTransit:"En route", addVersement:"Ajouter un versement", amount:"Montant", method:"Méthode", reference:"Référence", auditTitle:"Journal d'activité", templatesEdit:"Modèles WhatsApp — modifier et enregistrer", saveTemplates:"Enregistrer les modèles", tplCallback:"Sans réponse", details:"Détails", timeline:"Historique", callOutcome:"Résultat d'appel", ocNoAnswer:"Sans réponse", ocBusy:"Occupé", ocWrong:"Mauvais numéro", ocConfirmed:"Confirmé", ocRefused:"Refusé", ocCallback:"À rappeler", nextCallback:"Prochain appel", duplicate:"Commande répétée", riskScore:"Risque", blacklisted:"Bloqué", blacklist:"Bloquer", unblacklist:"Débloquer", custNote:"Note client", contacted:"Contacté", markContacted:"Marquer contacté", reportCsv:"Rapport CSV", searchAll:"Rechercher partout : commande, client, produit…", close:"Fermer", historyEmpty:"Aucun événement encore — l'historique démarre maintenant", cancelReason:"Motif d'annulation", batchOf:"Lot", msgConfirm:(n:string,id:any,total:string)=>`Bonjour ${n}, LAMSA. Commande #${id} de ${total}, paiement à la livraison. On confirme ?`,
     msgShipped:(n:string,id:any)=>`Bonjour ${n}, commande #${id} expédiée, livraison sous 24–48h. Paiement à la livraison.`,
     msgDelivered:(n:string)=>`Bonjour ${n}, merci pour votre confiance en LAMSA !` },
   en: { title:"COD — Orders & money", sub:"Confirm by phone, ship, collect cash on delivery. Everything in one place.", refresh:"Refresh", liveNow:"Live", dashSales:"Sales — last 14 days", dashRates:"Rates", dashAff:"Affiliate profit", dashAlerts:"Alerts to handle", dashRecent:"Recent orders", dashViewAll:"View all", dashOrdersDay:"orders", loading:"Loading COD dashboard…", error:"Something went wrong", retry:"Retry", all:"All", orders:"Orders", search:"Search name, phone, city or order #…", customer:"Customer", phoneRisk:"Phone risk", shipping:"Shipping", called:"Called", call:"Call", whatsapp:"WhatsApp", none:"No orders with this filter.", kToday:"Orders today", kTodayH:"New today", kConf:"Confirmed", kConfH:"Ready or on the way", kDel:"Delivered & paid", kCash:"Cash on the way", kCashH:"To collect on delivery", kNet:"Net after shipping",
@@ -53,7 +53,7 @@ affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)"
     alertsTitle:"Live alerts", alertsNone:"No alerts 🎉", alNew:"New order", alUnconf:"Unconfirmed", alOut:"Out of stock", alLow:"Low stock", alCart:"Abandoned cart", hours:"h", attempts:"attempts",
     remindersTitle:"Confirmation reminders", remindersNone:"All confirmed 🎉", age:"Age", waStage:"WhatsApp by stage",
     syncTitle:"Platform sync center", syncNote:"Confirmed orders ready for Stock Dyali / COD Outfit. Prepare-only — nothing is submitted automatically.", syncReady:"Ready to sync", syncSent:"Sent", syncMark:"Mark sent", syncCsv:"CSV by source", syncCopy:"Copy JSON", syncNone:"No orders ready — confirm orders first.",
-    msgConfirm:(n:string,id:any,total:string)=>`Hi ${n}, LAMSA. Order #${id} for ${total}, cash on delivery. Shall we confirm?`,
+    opsTitle:"Dispatch batches", carrier:"Carrier / courier", createBatch:"Create batch from selected", batchPrepared:"Prepared", batchDispatched:"Dispatched", dispatchNow:"Dispatch batch", manifest:"Manifest CSV", cashTitle:"Cash & versements", deliveredCash:"Delivered cash", versed:"Versed", balanceDue:"Balance to verse", inTransit:"In transit", addVersement:"Add versement", amount:"Amount", method:"Method", reference:"Reference", auditTitle:"Activity log", templatesEdit:"WhatsApp templates — edit & save", saveTemplates:"Save templates", tplCallback:"No answer", details:"Details", timeline:"Timeline", callOutcome:"Call outcome", ocNoAnswer:"No answer", ocBusy:"Busy", ocWrong:"Wrong number", ocConfirmed:"Confirmed", ocRefused:"Refused", ocCallback:"Call back", nextCallback:"Next callback", duplicate:"Repeat order", riskScore:"Risk", blacklisted:"Blacklisted", blacklist:"Blacklist", unblacklist:"Unblacklist", custNote:"Customer note", contacted:"Contacted", markContacted:"Mark contacted", reportCsv:"Report CSV", searchAll:"Search everything: order, customer, product…", close:"Close", historyEmpty:"No events yet — history starts now", cancelReason:"Cancel reason", batchOf:"Batch", msgConfirm:(n:string,id:any,total:string)=>`Hi ${n}, LAMSA. Order #${id} for ${total}, cash on delivery. Shall we confirm?`,
     msgShipped:(n:string,id:any)=>`Hi ${n}, order #${id} shipped, arrives in 24–48h. Cash on delivery.`,
     msgDelivered:(n:string)=>`Hi ${n}, thanks for trusting LAMSA!` },
 }
@@ -69,6 +69,7 @@ const SECTION: Record<string, Record<Lang,[string,string]>> = {
   sync:{ar:["مزامنة المنصات","طلبات تأكدات وجاهزة لـStock Dyali وCOD Outfit — تحضير فقط."],fr:["Synchro plateformes","Commandes confirmées prêtes pour Stock Dyali et COD Outfit — préparation seulement."],en:["Platform sync","Confirmed orders ready for Stock Dyali and COD Outfit — prepare only."]},
   analytics:{ar:["التحليلات","المبيعات والنسب وأكثر المنتجات والمدن، آخر 14 يوم."],fr:["Analyses","Ventes, taux, top produits et villes, 14 derniers jours."],en:["Analytics","Sales, rates, top products and cities, last 14 days."]},
   customers:{ar:["الزبناء والإرجاع","شكون شرا، شحال خلّص، والإرجاعات."],fr:["Clients et retours","Qui a acheté, combien payé, et les retours."],en:["Customers & returns","Who bought, how much they paid, and returns."]},
+  ops:{ar:["العمليات والفلوس","دفعات التوصيل، تسوية الكاش والفيرسومون، القوالب وسجل النشاط."],fr:["Opérations et caisse","Lots d'expédition, caisse et versements, modèles et journal."],en:["Operations & cash","Dispatch batches, cash reconciliation, templates and activity log."]},
   products:{ar:["المنتجات والستوك","الربح والصور والستوك ديال كل منتج."],fr:["Produits et stock","Marge, photos et stock de chaque produit."],en:["Products & stock","Margin, photos and stock per product."]},
 }
 const wa = (phone:string, text?:string) => `https://wa.me/212${String(phone).replace(/\D/g,"").replace(/^212/,"").replace(/^0/,"")}${text ? `?text=${encodeURIComponent(text)}` : ""}`
@@ -82,6 +83,8 @@ const stageMsg = (t:any, o:any) => {
   }
 }
 
+const renderTpl = (tpl:string, t:any, o:any) => String(tpl||"")
+  .split("{name}").join(o.name||t.customer).split("{id}").join(String(o.display_id)).split("{total}").join(money(o.total))
 const STATUS_T: Record<Lang, Record<string,string>> = {
   ar: { not_paid:"غير مدفوع", paid:"مدفوع", captured:"مقبوض", authorized:"مصرّح", partially_paid:"مدفوع جزئياً", partially_captured:"مقبوض جزئياً", refunded:"مرجوع", canceled:"ملغى", not_fulfilled:"ما تصيفطش", fulfilled:"تصيفط", partially_fulfilled:"تصيفط جزئياً", shipped:"في الطريق", partially_shipped:"تصيفط جزئياً", delivered:"توصل", partially_delivered:"توصل جزئياً", pending:"قيد الانتظار", completed:"كامل", draft:"مسودة", requires_action:"خاص إجراء", awaiting:"كنستناو" },
   fr: { not_paid:"Non payé", paid:"Payé", captured:"Encaissé", authorized:"Autorisé", partially_paid:"Partiellement payé", refunded:"Remboursé", canceled:"Annulé", not_fulfilled:"Non expédié", fulfilled:"Expédié", partially_fulfilled:"Partiellement expédié", shipped:"En route", delivered:"Livré", pending:"En attente", completed:"Terminé", draft:"Brouillon", requires_action:"Action requise", awaiting:"En attente" },
@@ -135,6 +138,13 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
   const [checked, setChecked] = useState<Record<string,boolean>>({}); const [bulkStage, setBulkStage] = useState("confirmed")
   const [tasks, setTasks] = useState<any[]>(() => { try { return JSON.parse(localStorage.getItem("cod_admin_tasks") || "[]") } catch { return [] } })
   const [newTask, setNewTask] = useState("")
+  const [detailId, setDetailId] = useState<string|null>(null)
+  const [palette, setPalette] = useState(false); const [paletteQ, setPaletteQ] = useState("")
+  const [carrier, setCarrier] = useState(""); const [vers, setVers] = useState({ amount:"", method:"cash", reference:"" })
+  const [tplDraft, setTplDraft] = useState<any>(null)
+  useEffect(() => { const onKey = (e:any) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette(v => !v) }
+    if (e.key === "Escape") { setPalette(false); setDetailId(null) } }
+    window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey) }, [])
   const saveTasks = (x:any[]) => { setTasks(x); try { localStorage.setItem("cod_admin_tasks", JSON.stringify(x)) } catch {} }
   const load = (silent = false) => fetch("/admin/cod", { credentials:"include" })
     .then(async r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() })
@@ -215,6 +225,21 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
         </>)}
       </div>
 
+      {show("dashboard") && (
+      <Container>
+        <div style={{ display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap", alignItems:"center" }}>
+          <Heading level="h2">{t.cashTitle}</Heading>
+          <a href="/app/cod-ops" style={{ fontSize:12, textDecoration:"underline" }}>{t.dashViewAll} · Ctrl+K</a>
+        </div>
+        <div style={{ ...grid(170), marginTop:12 }}>
+          {[[t.balanceDue, money(data.cash?.balance_due), "#facc15"],[t.inTransit, money(data.cash?.in_transit), "#818cf8"],
+            [t.opsTitle, (data.ops?.batches||[]).filter((b:any)=>b.status!=="dispatched").length, "#a3e635"],
+            [t.auditTitle, (data.ops?.audit||[]).length, "#38bdf8"]].map(([l,v,c]:any)=>(
+            <a key={l} href="/app/cod-ops" style={{ ...card, borderTop:`3px solid ${c}`, color:"inherit", textDecoration:"none" }}>
+              <Text size="small">{l}</Text><div style={{ fontSize:22, fontWeight:800 }}>{v}</div></a>
+          ))}
+        </div>
+      </Container>)}
       {show("dashboard","analytics") && <LivePanel lang={lang} />}
       {show("dashboard") && (
       <div style={{ display:"grid", gap:16 }}>
@@ -404,6 +429,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
               <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
                 {!!o.phone && <a href={`tel:${o.phone}`}><Button size="small" variant="secondary">{t.call}</Button></a>}
                 {!!o.phone && <a href={wa(o.phone, stageMsg(t,o))} target="_blank" rel="noreferrer"><Button size="small" style={{ background:"#22c55e", color:"#fff" }}>{t.whatsapp}</Button></a>}
+                <Button size="small" onClick={()=>setDetailId(o.id)}>{t.details}</Button>
                 <Button size="small" variant="secondary" disabled={busy===o.id} onClick={()=>update(o.id,{ call_attempts:o.call_attempts+1 })}>{t.called} ({o.call_attempts})</Button>
               </div>
             </div>
@@ -449,7 +475,15 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
 
       {show("analytics") && (<>
       <Container>
-        <Heading level="h2">{t.analytics}</Heading>
+        <div style={{ display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap", alignItems:"center" }}>
+          <Heading level="h2">{t.analytics}</Heading>
+          <Button size="small" variant="secondary" onClick={()=>{
+            const rows=[["date","orders","sales_mad","delivered"],...an.days.map((d:any)=>[d.date,d.orders,d.sales,d.delivered]),
+              [],["metric","value"],["confirmation_%",an.rates.confirmation],["delivery_%",an.rates.delivery],["return_%",an.rates.return_rate],["cancel_%",an.rates.cancel_rate],["aov_mad",an.rates.aov]]
+            const csv=rows.map((r:any[])=>r.map((c:any)=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n")
+            const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"})); a.download="lamsa-report.csv"; a.click()
+          }}>{t.reportCsv}</Button>
+        </div>
         <div style={{ display:"flex", gap:6, alignItems:"flex-end", height:120, marginTop:14, direction:"ltr" }}>
           {an.days.map((d:any) => (
             <div key={d.date} title={`${d.date} · ${d.orders} · ${money(d.sales)}`} style={{ flex:1, display:"grid", gap:4, justifyItems:"center" }}>
@@ -500,6 +534,10 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
                   <strong>#{o.display_id} · {o.name||t.customer}</strong>
                   <Badge style={{ background:COLOR[o.stage], color:"#111" }}>{STAGE[lang][o.stage]}</Badge>
                   {o.phone_risk!=="ok" && <Badge color="red">{t.phoneRisk}: {o.phone_risk}</Badge>}
+                  {o.risk?.duplicate && <Badge color="orange">{t.duplicate} ×{o.risk.orders}</Badge>}
+                  {o.risk?.blacklisted && <Badge color="red">{t.blacklisted}</Badge>}
+                  {(o.risk?.score||0) >= 30 && !o.risk?.blacklisted && <Badge color="orange">{t.riskScore} {o.risk.score}</Badge>}
+                  {o.batch_id && <Badge>{t.batchOf}</Badge>}
                 </div>
                 <Text size="small">{o.city} · {o.phone} · {new Date(o.created_at).toLocaleString("fr-MA")}</Text>
                 {!!o.items?.length && <Text size="small">{o.items.join("، ")}</Text>}
@@ -512,6 +550,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
                   style={{ padding:"7px 10px", borderRadius:8, background:"transparent", color:"inherit", border:"1px solid rgba(128,128,128,.45)" }}>
                   {STAGES.map(s=>(<option key={s} value={s}>{STAGE[lang][s]}</option>))}
                 </select>
+                <Button size="small" onClick={()=>setDetailId(o.id)}>{t.details}</Button>
                 <Button size="small" variant="secondary" disabled={busy===o.id} onClick={()=>update(o.id,{ call_attempts:o.call_attempts+1 })}>{t.called} ({o.call_attempts})</Button>
                 <Button size="small" variant="secondary" onClick={()=>{ const n=window.prompt(t.addNote, o.notes||""); if(n!==null) update(o.id,{ notes:n }) }}>{t.note}</Button>
                 <Button size="small" variant="secondary" onClick={()=>printOrderDoc(docOrder(o),"bon",lang)}>{t.printBon}</Button>
@@ -524,9 +563,9 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
               {!!o.phone && (
                 <div style={{ width:"100%", display:"flex", gap:6, flexWrap:"wrap", alignItems:"center" }}>
                   <Text size="small">{t.templates}:</Text>
-                  <a href={wa(o.phone, t.msgConfirm(o.name||t.customer, o.display_id, money(o.total)))} target="_blank" rel="noreferrer"><Badge>{t.tplConfirm}</Badge></a>
-                  <a href={wa(o.phone, t.msgShipped(o.name||t.customer, o.display_id))} target="_blank" rel="noreferrer"><Badge>{t.tplShipped}</Badge></a>
-                  <a href={wa(o.phone, t.msgDelivered(o.name||t.customer))} target="_blank" rel="noreferrer"><Badge>{t.tplDelivered}</Badge></a>
+                  <a href={wa(o.phone, renderTpl(data.ops?.templates?.confirm, t, o))} target="_blank" rel="noreferrer"><Badge>{t.tplConfirm}</Badge></a>
+                  <a href={wa(o.phone, renderTpl(data.ops?.templates?.shipped, t, o))} target="_blank" rel="noreferrer"><Badge>{t.tplShipped}</Badge></a>
+                  <a href={wa(o.phone, renderTpl(data.ops?.templates?.delivered, t, o))} target="_blank" rel="noreferrer"><Badge>{t.tplDelivered}</Badge></a><a href={wa(o.phone, renderTpl(data.ops?.templates?.callback, t, o))} target="_blank" rel="noreferrer"><Badge>{t.tplCallback}</Badge></a>
                 </div>
               )}
             </div>
@@ -543,8 +582,13 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
           {(data.customers||[]).map((c:any,i:number)=>(
             <div key={i} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
               <div><strong>{c.name||t.customer}</strong><Text size="small">{c.phone} · {c.city}</Text></div>
-              <Text size="small">{c.orders} {t.custOrders} · {c.delivered} {t.custDelivered} · {t.spent} {money(c.spent)}</Text>
-              {!!c.phone && <a href={wa(c.phone)} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
+              <Text size="small">{c.orders} {t.custOrders} · {c.delivered} {t.custDelivered} · {t.spent} {money(c.spent)}{c.cancelled?` · ${t.canRate} ${c.cancelled}`:""}{c.returned?` · ${t.returns} ${c.returned}`:""}{c.note?` · 📝 ${c.note}`:""}</Text>
+              <div style={{ display:"flex", gap:6, flexWrap:"wrap", alignItems:"center" }}>
+                {c.blacklisted && <Badge color="red">{t.blacklisted}</Badge>}
+                {!!c.phone && <a href={wa(c.phone)} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
+                {!!c.phone && <Button size="small" variant="secondary" onClick={()=>{ const n=window.prompt(t.custNote, c.note||""); if(n!==null) post({ action:"customer_note", phone:c.phone, note:n }) }}>{t.custNote}</Button>}
+                {!!c.phone && <Button size="small" variant="secondary" onClick={()=>post({ action:"blacklist_toggle", phone:c.phone })}>{c.blacklisted?t.unblacklist:t.blacklist}</Button>}
+              </div>
             </div>
           ))}
         </div>
@@ -576,7 +620,11 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
             {data.abandoned_carts.slice(0,12).map((c:any)=>(
               <div key={c.id} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
                 <Text size="small">{c.phone||c.email||t.visitor} · {c.items} {t.product} · {new Date(c.created_at).toLocaleString("fr-MA")}</Text>
+                <div style={{ display:"flex", gap:6, alignItems:"center" }}>
+                {data.ops?.contacted_carts?.[c.id] ? <Badge color="green">{t.contacted}</Badge> :
+                  <Button size="small" variant="secondary" onClick={()=>post({ action:"cart_contacted", cart_id:c.id })}>{t.markContacted}</Button>}
                 {!!c.phone && <a href={wa(c.phone)} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
+              </div>
               </div>
             ))}
             {!data.abandoned_carts.length && <Text size="small">{t.noAbandoned}</Text>}
@@ -610,6 +658,157 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
           </div>
         </Container>
       </div>)}
+
+      
+      {show("ops") && (<>
+      <Container>
+        <Heading level="h2">{t.cashTitle}</Heading>
+        <div style={{ ...grid(170), marginTop:14 }}>
+          {[[t.deliveredCash, data.cash?.delivered_cash, "#22c55e"],[t.versed, data.cash?.versed, "#38bdf8"],[t.balanceDue, data.cash?.balance_due, "#facc15"],[t.inTransit, data.cash?.in_transit, "#818cf8"]].map(([l,v,c]:any)=>(
+            <div key={l} style={{ ...card, borderTop:`3px solid ${c}` }}><Text size="small">{l}</Text><div style={{ fontSize:24, fontWeight:800 }}>{money(v)}</div></div>
+          ))}
+        </div>
+        <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginTop:14, alignItems:"center" }}>
+          <Input placeholder={t.amount} type="number" value={vers.amount} onChange={(e:any)=>setVers({ ...vers, amount:e.target.value })} />
+          <select value={vers.method} onChange={e=>setVers({ ...vers, method:e.target.value })} style={{ padding:"8px 10px", borderRadius:8, background:"transparent", color:"inherit", border:"1px solid rgba(128,128,128,.45)" }}>
+            <option value="cash">Cash</option><option value="bank">Bank</option><option value="courier">Courier</option>
+          </select>
+          <Input placeholder={t.reference} value={vers.reference} onChange={(e:any)=>setVers({ ...vers, reference:e.target.value })} />
+          <Button size="small" disabled={!(Number(vers.amount)>0)} onClick={async()=>{ await post({ action:"versement_add", amount:Number(vers.amount), method:vers.method, reference:vers.reference }); setVers({ amount:"", method:"cash", reference:"" }) }}>{t.addVersement}</Button>
+        </div>
+        <div style={{ display:"grid", gap:6, marginTop:12 }}>
+          {(data.cash?.versements||[]).slice(0,12).map((v:any)=>(
+            <div key={v.id} style={{ ...card, padding:10, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
+              <Text size="small">{new Date(v.at).toLocaleString("fr-MA")} · {v.method} {v.reference} · {v.by}</Text><strong>{money(v.amount)}</strong>
+            </div>
+          ))}
+        </div>
+      </Container>
+
+      <Container>
+        <Heading level="h2">{t.opsTitle} ({(data.ops?.batches||[]).length})</Heading>
+        <Text size="small">{t.orders}: {data.orders.filter((o:any)=>["confirmed","ready_to_ship"].includes(o.stage) && !o.batch_id).length} {t.batchPrepared}</Text>
+        <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginTop:12, alignItems:"center" }}>
+          <Input placeholder={t.carrier} value={carrier} onChange={(e:any)=>setCarrier(e.target.value)} />
+          <Button size="small" onClick={async()=>{
+            const ready = data.orders.filter((o:any)=>["confirmed","ready_to_ship"].includes(o.stage) && !o.batch_id)
+            if (!ready.length) return
+            await post({ action:"batch_create", carrier:carrier||"يدوي", order_ids:ready.map((o:any)=>o.id),
+              display_ids:ready.map((o:any)=>o.display_id), total:ready.reduce((a:number,o:any)=>a+o.total,0) })
+            setCarrier("")
+          }}>{t.createBatch} ({data.orders.filter((o:any)=>["confirmed","ready_to_ship"].includes(o.stage) && !o.batch_id).length})</Button>
+        </div>
+        <div style={{ display:"grid", gap:8, marginTop:12 }}>
+          {(data.ops?.batches||[]).map((b:any)=>(
+            <div key={b.id} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap", alignItems:"center" }}>
+              <Text size="small"><strong>{b.carrier}</strong> · {new Date(b.created_at).toLocaleString("fr-MA")} · {(b.display_ids||[]).map((x:any)=>"#"+x).join(" ")} · {money(b.total)} · {b.status==="dispatched"?t.batchDispatched:t.batchPrepared}</Text>
+              <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
+                <Button size="small" variant="secondary" onClick={()=>{
+                  const rows=[["batch","carrier","order","total_mad"],...(b.display_ids||[]).map((x:any)=>[b.id,b.carrier,x,""])]
+                  const csv=rows.map((r:any[])=>r.map((c:any)=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n")
+                  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"})); a.download=`lamsa-batch-${b.id}.csv`; a.click()
+                }}>{t.manifest}</Button>
+                {b.status!=="dispatched" && <Button size="small" onClick={()=>post({ action:"batch_dispatch", batch_id:b.id })}>{t.dispatchNow}</Button>}
+                <Button size="small" variant="secondary" onClick={()=>post({ action:"batch_delete", batch_id:b.id })}>×</Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Container>
+
+      <Container>
+        <Heading level="h2">{t.templatesEdit}</Heading>
+        <Text size="small">{"{name} {id} {total}"}</Text>
+        <div style={{ display:"grid", gap:10, marginTop:12 }}>
+          {["confirm","shipped","delivered","callback"].map(k=>(
+            <label key={k} style={{ display:"grid", gap:4 }}>
+              <Text size="small"><strong>{k==="confirm"?t.tplConfirm:k==="shipped"?t.tplShipped:k==="delivered"?t.tplDelivered:t.tplCallback}</strong></Text>
+              <textarea rows={2} value={(tplDraft||data.ops?.templates||{})[k]||""}
+                onChange={e=>setTplDraft({ ...(tplDraft||data.ops?.templates||{}), [k]:e.target.value })}
+                style={{ width:"100%", padding:10, borderRadius:10, background:"transparent", color:"inherit", border:"1px solid rgba(128,128,128,.45)" }} />
+            </label>
+          ))}
+          <div><Button size="small" disabled={!tplDraft} onClick={async()=>{ await post({ action:"templates_save", templates:tplDraft }); setTplDraft(null) }}>{t.saveTemplates}</Button></div>
+        </div>
+      </Container>
+
+      <Container>
+        <Heading level="h2">{t.auditTitle} ({(data.ops?.audit||[]).length})</Heading>
+        <div style={{ display:"grid", gap:6, marginTop:12, maxHeight:420, overflowY:"auto" }}>
+          {(data.ops?.audit||[]).map((a:any,i:number)=>(
+            <div key={i} style={{ ...card, padding:10, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
+              <Text size="small"><strong>{a.action}</strong> {a.detail}</Text>
+              <Text size="small">{a.actor} · {new Date(a.at).toLocaleString("fr-MA")}</Text>
+            </div>
+          ))}
+          {!data.ops?.audit?.length && <Text size="small">{t.historyEmpty}</Text>}
+        </div>
+      </Container>
+      </>)}
+
+      {palette && (
+        <div onClick={()=>setPalette(false)} style={{ position:"fixed", inset:0, background:"rgba(0,0,0,.55)", zIndex:80, display:"flex", justifyContent:"center", alignItems:"flex-start", paddingTop:"10vh" }}>
+          <div dir={dir} onClick={e=>e.stopPropagation()} style={{ width:"min(640px,92vw)", borderRadius:16, padding:16, background:"#17171d", color:"#f5f5f0", border:"1px solid rgba(204,255,0,.4)" }}>
+            <Input autoFocus placeholder={t.searchAll} value={paletteQ} onChange={(e:any)=>setPaletteQ(e.target.value)} />
+            <div style={{ display:"grid", gap:6, marginTop:12, maxHeight:"50vh", overflowY:"auto" }}>
+              {data.orders.filter((o:any)=>!paletteQ || [o.name,o.phone,o.city,String(o.display_id)].join(" ").toLowerCase().includes(paletteQ.toLowerCase())).slice(0,8).map((o:any)=>(
+                <button key={o.id} onClick={()=>{ setPalette(false); setDetailId(o.id) }} style={{ textAlign:"start", cursor:"pointer", padding:10, borderRadius:10, background:"rgba(255,255,255,.06)", color:"inherit", border:"1px solid rgba(255,255,255,.12)" }}>
+                  #{o.display_id} · {o.name} · {o.phone} · {o.city} · {money(o.total)} · {STAGE[lang][o.stage]}
+                </button>
+              ))}
+              {products.filter((p:any)=>paletteQ && p.title.toLowerCase().includes(paletteQ.toLowerCase())).slice(0,5).map((p:any)=>(
+                <a key={p.id} href="/app/cod-products" style={{ padding:10, borderRadius:10, background:"rgba(255,255,255,.06)", color:"inherit", textDecoration:"none" }}>{p.title} · {money(p.price_mad)}</a>
+              ))}
+            </div>
+            <Text size="small">Ctrl+K · Esc</Text>
+          </div>
+        </div>
+      )}
+
+      {detailId && (()=>{ const o = data.orders.find((x:any)=>x.id===detailId); if (!o) return null; return (
+        <div onClick={()=>setDetailId(null)} style={{ position:"fixed", inset:0, background:"rgba(0,0,0,.5)", zIndex:70 }}>
+          <div dir={dir} onClick={e=>e.stopPropagation()} style={{ position:"absolute", insetInlineEnd:0, top:0, bottom:0, width:"min(520px,94vw)", overflowY:"auto", padding:20, background:"#17171d", color:"#f5f5f0", borderInlineStart:"1px solid rgba(204,255,0,.4)" }}>
+            <div style={{ display:"flex", justifyContent:"space-between", gap:8, alignItems:"center" }}>
+              <Heading level="h2">#{o.display_id} · {o.name||t.customer}</Heading>
+              <Button size="small" variant="secondary" onClick={()=>setDetailId(null)}>{t.close} ×</Button>
+            </div>
+            <div style={{ display:"grid", gap:8, marginTop:12 }}>
+              <Text size="small">{o.phone} · {o.city} {o.quartier} {o.address}</Text>
+              <Text size="small">{(o.items||[]).join("، ")} · <strong>{money(o.total)}</strong> · {t.shipping} {money(o.shipping)}</Text>
+              <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
+                <Badge style={{ background:COLOR[o.stage], color:"#111" }}>{STAGE[lang][o.stage]}</Badge>
+                {o.risk?.duplicate && <Badge color="orange">{t.duplicate} ×{o.risk.orders}</Badge>}
+                {o.risk?.blacklisted && <Badge color="red">{t.blacklisted}</Badge>}
+                <Badge>{t.riskScore} {o.risk?.score||0}</Badge>
+              </div>
+              <Text size="small">{t.callOutcome}: {o.call_outcome||"—"} · {t.attempts} {o.call_attempts}{o.next_callback?` · ${t.nextCallback}: ${new Date(o.next_callback).toLocaleString("fr-MA")}`:""}{o.cancel_reason?` · ${t.cancelReason}: ${o.cancel_reason}`:""}</Text>
+              <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
+                {[["no_answer",t.ocNoAnswer],["busy",t.ocBusy],["wrong_number",t.ocWrong],["confirmed",t.ocConfirmed],["refused",t.ocRefused],["callback",t.ocCallback]].map(([v,l]:any)=>(
+                  <Button key={v} size="small" variant="secondary" disabled={busy===o.id} onClick={()=>update(o.id,{
+                    call_outcome:v, call_attempts:o.call_attempts+1,
+                    ...(v==="confirmed"?{ stage:"confirmed" }:{}),
+                    ...(v==="refused"?{ stage:"cancelled", cancel_reason:"refused" }:{}),
+                    ...(v==="callback"||v==="no_answer"||v==="busy"?{ stage:"calling", next_callback:new Date(Date.now()+3*3600000).toISOString() }:{}) })}>{l}</Button>
+                ))}
+              </div>
+              <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
+                {!!o.phone && <a href={`tel:${o.phone}`}><Button size="small" variant="secondary">{t.call}</Button></a>}
+                {!!o.phone && <a href={wa(o.phone, renderTpl(data.ops?.templates?.confirm, t, o))} target="_blank" rel="noreferrer"><Button size="small" style={{ background:"#22c55e", color:"#fff" }}>{t.whatsapp}</Button></a>}
+                <Button size="small" variant="secondary" onClick={()=>printOrderDoc(docOrder(o),"bon",lang)}>{t.printBon}</Button>
+                <Button size="small" variant="secondary" onClick={()=>printOrderDoc(docOrder(o),"label100",lang)}>{t.printLabel}</Button>
+                {!!o.phone && <Button size="small" variant="secondary" onClick={()=>post({ action:"blacklist_toggle", phone:o.phone })}>{o.risk?.blacklisted?t.unblacklist:t.blacklist}</Button>}
+              </div>
+              <Heading level="h3">{t.timeline}</Heading>
+              <div style={{ display:"grid", gap:6 }}>
+                {[...(o.history||[])].reverse().map((h:any,i:number)=>(
+                  <div key={i} style={{ ...card, padding:10 }}><Text size="small"><strong>{h.event}</strong> {h.detail}<br />{h.actor} · {new Date(h.at).toLocaleString("fr-MA")}</Text></div>
+                ))}
+                {!o.history?.length && <Text size="small">{t.historyEmpty}</Text>}
+                <div style={{ ...card, padding:10 }}><Text size="small"><strong>created</strong><br />{new Date(o.created_at).toLocaleString("fr-MA")}</Text></div>
+              </div>
+            </div>
+          </div>
+        </div>) })()}
 
       {!!err && <Container><Text>{err}</Text></Container>}
     </div>

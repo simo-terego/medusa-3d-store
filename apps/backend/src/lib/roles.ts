@@ -3,7 +3,7 @@ import { Modules } from "@medusajs/framework/utils"
 /** Bagisto-style ACL for LAMSA admin: role -> module -> level
  * 0 none, 1 read, 2 read+write, 3 read+write+edit/delete. */
 export const ROLE_MODULES = [
-  "dashboard", "orders", "pos", "alerts", "profits", "products_stock", "customers",
+  "dashboard", "orders", "pos", "alerts", "profits", "ops", "products_stock", "customers",
   "analytics", "sync", "store_settings", "pixels", "roles",
   "medusa_products", "inventory", "medusa_customers", "promotions", "price_lists", "settings",
 ] as const
@@ -12,9 +12,9 @@ const all = (level: number) => Object.fromEntries(ROLE_MODULES.map((m) => [m, le
 export const PRESET_ROLES = [
   { id: "preset_manager", name: "مدير", preset: true, perms: all(3) },
   { id: "preset_confirmer", name: "مؤكد طلبات", preset: true,
-    perms: { ...all(0), dashboard: 1, orders: 3, alerts: 2, customers: 1 } },
+    perms: { ...all(0), dashboard: 1, orders: 3, alerts: 2, customers: 1, ops: 2 } },
   { id: "preset_cashier", name: "كاشير POS", preset: true,
-    perms: { ...all(0), pos: 2, orders: 1, products_stock: 1 } },
+    perms: { ...all(0), pos: 2, orders: 1, products_stock: 1, ops: 1 } },
   { id: "preset_viewer", name: "مشاهد", preset: true, perms: all(1) },
 ]
 export async function getRolesState(scope: any) {

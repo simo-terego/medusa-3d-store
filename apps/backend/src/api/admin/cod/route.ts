@@ -1,7 +1,8 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { Modules, ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { COD_ZONES, FREE_SHIPPING_THRESHOLD_MAD, LOYALTY, CONFIRMATION_STAGES } from "../../../lib/cod-config"
-import { myPerms } from "../../../lib/roles"
+import { myPerms, currentEmail } from "../../../lib/roles"
+import { getOpsState, saveOpsState, audit, uid } from "../../../lib/ops"
 
 
 const sourceBrand = (md: any): string => {
@@ -82,7 +83,10 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
       call_attempts: Number(o.metadata?.cod_call_attempts || 0),
       notes: o.metadata?.cod_notes || "",
       city: o.shipping_address?.city || "", address: o.shipping_address?.address_1 || "", quartier: o.shipping_address?.address_2 || "",
-      sync_sent_at: o.metadata?.cod_sync_sent_at || null, name: [o.shipping_address?.first_name, o.shipping_address?.last_name].filter(Boolean).join(" "),
+      sync_sent_at: o.metadata?.cod_sync_sent_at || null,
+      history: o.metadata?.cod_history || [], call_outcome: o.metadata?.cod_call_outcome || "",
+      next_callback: o.metadata?.cod_next_callback || null, cancel_reason: o.metadata?.cod_cancel_reason || "",
+      batch_id: o.metadata?.cod_batch_id || null, source: o.metadata?.cod_source || (o.metadata?.pos ? "POS" : "store"), name: [o.shipping_address?.first_name, o.shipping_address?.last_name].filter(Boolean).join(" "),
       created_at: o.created_at, stage_updated_at: o.metadata?.cod_stage_updated_at || o.updated_at || o.created_at,
       items: (o.items||[]).map((i:any)=>`${i.title||i.product_title||"منتج"} ×${i.quantity||1}`),
       item_details: (o.items||[]).map((i:any)=>({ product_id: i.product_id || null, title: i.title||i.product_title||"", quantity: Number(i.quantity||1), unit_price: Number(i.unit_price||0) })) }
@@ -205,7 +209,25 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
         items, total_mad: o.total, payment: "COD", created_at: o.created_at })
     }
   }
-  res.json({ sync_queue: syncQueue, affiliate, reminders, alerts, stages: CONFIRMATION_STAGES, stage_counts: stageCounts, orders: orderRows,
+  const { state: ops } = await getOpsState(req.scope)
+  // Duplicate / risk detection per phone: repeat orders, cancels, returns, blacklist.
+  const byPhone: Record<string, any> = {}
+  for (const o of orderRows) { const k = String(o.phone || "").replace(/\D/g, ""); if (!k) continue
+    byPhone[k] = byPhone[k] || { orders: 0, delivered: 0, cancelled: 0, returned: 0 }
+    byPhone[k].orders++; if (o.stage === "delivered") byPhone[k].delivered++
+    if (o.stage === "cancelled") byPhone[k].cancelled++; if (o.stage === "returned") byPhone[k].returned++ }
+  for (const o of orderRows) { const k = String(o.phone || "").replace(/\D/g, ""); const h = byPhone[k] || { orders: 1, delivered: 0, cancelled: 0, returned: 0 }
+    o.risk = { ...h, duplicate: h.orders > 1, blacklisted: !!(k && ops.blacklist?.[k]),
+      score: Math.min(100, h.cancelled * 30 + h.returned * 25 + (o.phone_risk !== "ok" ? 20 : 0) + (ops.blacklist?.[k] ? 100 : 0)) } }
+  for (const c of customers) { const k = String(c.phone || "").replace(/\D/g, "")
+    c.blacklisted = !!(k && ops.blacklist?.[k]); c.note = ops.customer_notes?.[k] || ""
+    c.cancelled = byPhone[k]?.cancelled || 0; c.returned = byPhone[k]?.returned || 0 }
+  // Cash reconciliation: delivered COD cash vs versements recorded.
+  const versed = (ops.versements || []).reduce((a: number, v: any) => a + Number(v.amount || 0), 0)
+  const cash = { delivered_cash: deliveredTotal, versed, balance_due: deliveredTotal - versed,
+    in_transit: pendingCash, versements: ops.versements || [] }
+  res.json({ ops: { batches: ops.batches || [], audit: (ops.audit || []).slice(0, 80), templates: ops.templates,
+      blacklist: ops.blacklist || {}, contacted_carts: ops.contacted_carts || {} }, cash, sync_queue: syncQueue, affiliate, reminders, alerts, stages: CONFIRMATION_STAGES, stage_counts: stageCounts, orders: orderRows,
     ledger: { delivered_total: deliveredTotal, delivered_shipping: deliveredShipping,
       cash_to_collect: pendingCash, net_after_shipping: deliveredTotal - deliveredShipping },
     products: productRows, abandoned_carts: abandoned, analytics: { days, rates, top_products: topProducts, top_cities: topCities }, customers, low_stock: lowStock,
@@ -215,8 +237,76 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const me = await myPerms(req.scope, req)
+  const body = (req.body || {}) as any
+  const { order_id, order_ids, stage, call_attempts, notes, mark_sync, action } = body
+  // Operations actions (dispatch batches, versements, blacklist, templates…)
+  if (action) {
+    const need = action === "templates_save" ? "store_settings" : "ops"
+    if ((me.perms[need] ?? me.perms.orders ?? 0) < 2 && (me.perms.orders ?? 0) < 2)
+      return res.status(403).json({ message: `permission denied: ${need}` })
+    const { state: ops } = await getOpsState(req.scope)
+    const om: any = req.scope.resolve(Modules.ORDER)
+    const actor = (await currentEmail(req.scope, req)) || "admin"
+    const log = (a: string, d: string) => { ops.audit = [{ at: new Date().toISOString(), actor, action: a, detail: d }, ...(ops.audit || [])].slice(0, 300) }
+    if (action === "batch_create") {
+      const ids = (body.order_ids || []).slice(0, 200)
+      if (!ids.length) return res.status(400).json({ message: "order_ids required" })
+      const batch = { id: uid("batch"), carrier: String(body.carrier || "يدوي"), note: String(body.note || ""),
+        order_ids: ids, display_ids: body.display_ids || [], total: Number(body.total || 0),
+        status: "prepared", created_at: new Date().toISOString(), created_by: actor }
+      ops.batches = [batch, ...(ops.batches || [])].slice(0, 100)
+      for (const id of ids) { const ord = await om.retrieveOrder(id).catch(() => null); if (!ord) continue
+        await om.updateOrders(id, { metadata: { ...(ord.metadata || {}), cod_batch_id: batch.id,
+          cod_stage: ord.metadata?.cod_stage === "confirmed" ? "ready_to_ship" : ord.metadata?.cod_stage,
+          cod_history: [...(ord.metadata?.cod_history || []), { at: batch.created_at, actor, event: "batch", detail: batch.carrier }].slice(-50) } }) }
+      log("batch_create", `${batch.carrier} · ${ids.length} orders · ${batch.total} MAD`)
+      await saveOpsState(req.scope, ops); return res.json({ ok: true, batch })
+    }
+    if (action === "batch_dispatch" || action === "batch_delete") {
+      const batch = (ops.batches || []).find((b: any) => b.id === body.batch_id)
+      if (!batch) return res.status(404).json({ message: "batch not found" })
+      if (action === "batch_delete") { ops.batches = ops.batches.filter((b: any) => b.id !== batch.id); log("batch_delete", batch.carrier) }
+      else { batch.status = "dispatched"; batch.dispatched_at = new Date().toISOString()
+        for (const id of batch.order_ids) { const ord = await om.retrieveOrder(id).catch(() => null); if (!ord) continue
+          await om.updateOrders(id, { metadata: { ...(ord.metadata || {}), cod_stage: "dispatched", cod_stage_updated_at: batch.dispatched_at,
+            cod_history: [...(ord.metadata?.cod_history || []), { at: batch.dispatched_at, actor, event: "stage", detail: "dispatched" }].slice(-50) } }) }
+        log("batch_dispatch", `${batch.carrier} · ${batch.order_ids.length} orders`) }
+      await saveOpsState(req.scope, ops); return res.json({ ok: true })
+    }
+    if (action === "versement_add") {
+      const amount = Number(body.amount || 0); if (!(amount > 0)) return res.status(400).json({ message: "amount required" })
+      const v = { id: uid("vers"), amount, method: String(body.method || "cash"), reference: String(body.reference || ""),
+        note: String(body.note || ""), at: body.at || new Date().toISOString(), by: actor }
+      ops.versements = [v, ...(ops.versements || [])].slice(0, 500); log("versement", `${amount} MAD · ${v.method} ${v.reference}`)
+      await saveOpsState(req.scope, ops); return res.json({ ok: true, versement: v })
+    }
+    if (action === "versement_delete") {
+      if ((me.perms.ops ?? 0) < 3 && !me.full) return res.status(403).json({ message: "permission denied: ops delete" })
+      ops.versements = (ops.versements || []).filter((v: any) => v.id !== body.id); log("versement_delete", String(body.id))
+      await saveOpsState(req.scope, ops); return res.json({ ok: true })
+    }
+    if (action === "blacklist_toggle") {
+      const k = String(body.phone || "").replace(/\D/g, ""); if (!k) return res.status(400).json({ message: "phone required" })
+      ops.blacklist = ops.blacklist || {}
+      if (ops.blacklist[k]) delete ops.blacklist[k]; else ops.blacklist[k] = { reason: String(body.reason || ""), at: new Date().toISOString(), by: actor }
+      log("blacklist", k); await saveOpsState(req.scope, ops); return res.json({ ok: true, blacklisted: !!ops.blacklist[k] })
+    }
+    if (action === "customer_note") {
+      const k = String(body.phone || "").replace(/\D/g, ""); if (!k) return res.status(400).json({ message: "phone required" })
+      ops.customer_notes = ops.customer_notes || {}; ops.customer_notes[k] = String(body.note || "")
+      log("customer_note", k); await saveOpsState(req.scope, ops); return res.json({ ok: true })
+    }
+    if (action === "templates_save") {
+      ops.templates = { ...ops.templates, ...(body.templates || {}) }; log("templates_save", "")
+      await saveOpsState(req.scope, ops); return res.json({ ok: true })
+    }
+    if (action === "cart_contacted") {
+      ops.contacted_carts = ops.contacted_carts || {}; ops.contacted_carts[String(body.cart_id)] = new Date().toISOString()
+      log("cart_contacted", String(body.cart_id)); await saveOpsState(req.scope, ops); return res.json({ ok: true })
+    }
+    return res.status(400).json({ message: "unknown action" })
+  }
   if ((me.perms.orders ?? 0) < 2) return res.status(403).json({ message: "permission denied: orders" })
-  const { order_id, order_ids, stage, call_attempts, notes, mark_sync } = (req.body || {}) as any
   if (mark_sync && (order_id || (Array.isArray(order_ids) && order_ids.length))) {
     const om: any = req.scope.resolve(Modules.ORDER)
     for (const id of (order_ids?.length ? order_ids : [order_id]).slice(0, 100)) {
@@ -231,7 +321,8 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     const om: any = req.scope.resolve(Modules.ORDER)
     for (const id of order_ids.slice(0, 100)) {
       const ord = await om.retrieveOrder(id).catch(() => null); if (!ord) continue
-      const md = { ...(ord.metadata || {}), ...(stage ? { cod_stage: stage } : {}), cod_stage_updated_at: new Date().toISOString() }
+      const md = { ...(ord.metadata || {}), ...(stage ? { cod_stage: stage } : {}), cod_stage_updated_at: new Date().toISOString(),
+        cod_history: [...(ord.metadata?.cod_history || []), { at: new Date().toISOString(), actor: "admin", event: "stage", detail: `bulk → ${stage}` }].slice(-50) }
       await om.updateOrders(id, { metadata: md })
     }
     return res.json({ ok: true, updated: order_ids.length })
@@ -241,10 +332,19 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const orderModule: any = req.scope.resolve(Modules.ORDER)
   const order = await orderModule.retrieveOrder(order_id)
   const metadata = { ...(order.metadata || {}) }
+  const actor = (await currentEmail(req.scope, req)) || "admin"
+  const hist = [...(metadata.cod_history || [])]
+  if (stage && stage !== metadata.cod_stage) hist.push({ at: new Date().toISOString(), actor, event: "stage", detail: `${metadata.cod_stage || "new"} → ${stage}` })
   if (stage) metadata.cod_stage = stage
   if (call_attempts !== undefined) metadata.cod_call_attempts = Number(call_attempts)
-  if (notes !== undefined) metadata.cod_notes = String(notes)
+  if (body.call_outcome) { metadata.cod_call_outcome = String(body.call_outcome)
+    hist.push({ at: new Date().toISOString(), actor, event: "call", detail: String(body.call_outcome) }) }
+  if (body.next_callback !== undefined) metadata.cod_next_callback = body.next_callback || null
+  if (body.cancel_reason !== undefined) metadata.cod_cancel_reason = String(body.cancel_reason || "")
+  if (notes !== undefined) { metadata.cod_notes = String(notes); hist.push({ at: new Date().toISOString(), actor, event: "note", detail: String(notes).slice(0, 120) }) }
+  metadata.cod_history = hist.slice(-50)
   metadata.cod_stage_updated_at = new Date().toISOString()
+  await audit(req.scope, req, stage ? "stage" : body.call_outcome ? "call" : "order_update", `#${order.display_id} ${stage || body.call_outcome || ""}`)
   await orderModule.updateOrders(order_id, { metadata })
   res.json({ ok: true, order_id, metadata })
 }
