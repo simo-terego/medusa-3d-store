@@ -47,7 +47,10 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
         "variants.prices.currency_code", "variants.inventory_quantity", "variants.options.value"],
       pagination: { take: 300 } })
     products = (data || []).filter((p: any) => p.status === "published").map((p: any) => ({
-      id: p.id, title: p.title, handle: p.handle, thumbnail: p.thumbnail || p.images?.[0]?.url || "",
+      id: p.id, title: p.title, handle: p.handle,
+      thumbnail: (() => { const u = p.images?.[0]?.url || p.thumbnail || ""
+        const m = String(u).match(/(?:drive\.google\.com\/thumbnail\?id=|lh3\.googleusercontent\.com\/d\/)([A-Za-z0-9_-]+)/)
+        return m ? `https://lh3.googleusercontent.com/d/${m[1]}=w400` : u })(),
       category: p.categories?.[0]?.name || "",
       variants: (p.variants || []).map((v: any) => ({
         id: v.id, title: v.title, sku: v.sku || "", barcode: v.barcode || "",
