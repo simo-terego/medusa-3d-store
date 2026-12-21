@@ -24,6 +24,8 @@ export default async function RootLayout(props: {
     >
       <head>
         <link rel="ucp" href="/.well-known/ucp" />
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <meta name="theme-color" content="#121216" />
       </head>
       <body>
         <PixelLoader />

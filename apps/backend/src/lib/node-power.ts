@@ -32,6 +32,12 @@ type State = {
   cacheMisses: number
   indexBuiltAt: number
   indexSize: number
+  api: { route: string; ms: number; at: number }[]
+  powerLog: { kind: string; label: string; detail: string; at: number; ms?: number }[]
+  workflows: { name: string; order_id?: string; steps: string[]; ms: number; at: number }[]
+  jobs: { name: string; detail: string; at: number; ms: number }[]
+  recsServed: number
+  searchesServed: number
 }
 
 const g = globalThis as any
@@ -49,8 +55,11 @@ const state: State =
     cacheMisses: 0,
     indexBuiltAt: 0,
     indexSize: 0,
+    api: [], powerLog: [], workflows: [], jobs: [], recsServed: 0, searchesServed: 0,
   })
 
+state.api ??= []; state.powerLog ??= []; state.workflows ??= []; state.jobs ??= []
+state.recsServed ??= 0; state.searchesServed ??= 0
 const SESSION_TTL = 45_000
 
 export function heartbeat(sessionId: string, path: string, product?: { id: string; title: string; handle: string; thumbnail?: string | null }) {
@@ -204,4 +213,48 @@ export function fuzzyScore(query: string, haystack: string): number {
     score += best
   }
   return score
+}
+
+/** Medusa power telemetry: real measured timings + event/workflow/job logs. */
+export function recordApi(route: string, ms: number) {
+  state.api.unshift({ route, ms: Math.round(ms), at: Date.now() })
+  state.api = state.api.slice(0, 200)
+}
+export function powerLog(kind: string, label: string, detail = "", ms?: number) {
+  state.powerLog.unshift({ kind, label, detail, at: Date.now(), ms })
+  state.powerLog = state.powerLog.slice(0, 100)
+}
+export function recordWorkflow(name: string, steps: string[], ms: number, order_id?: string) {
+  state.workflows.unshift({ name, steps, ms: Math.round(ms), at: Date.now(), order_id })
+  state.workflows = state.workflows.slice(0, 30)
+  powerLog("workflow", name, steps.join(" ← "), Math.round(ms))
+}
+export function recordJob(name: string, detail: string, ms: number) {
+  state.jobs.unshift({ name, detail, at: Date.now(), ms: Math.round(ms) })
+  state.jobs = state.jobs.slice(0, 20)
+  powerLog("job", name, detail, Math.round(ms))
+}
+export function noteServed(kind: "search" | "recs") {
+  if (kind === "search") state.searchesServed++
+  else state.recsServed++
+}
+export function powerStats() {
+  const byRoute = new Map<string, number[]>()
+  for (const a of state.api) byRoute.set(a.route, [...(byRoute.get(a.route) || []), a.ms])
+  const api = [...byRoute.entries()].map(([route, arr]) => {
+    const sorted = [...arr].sort((x, y) => x - y)
+    return { route, calls: arr.length, avg_ms: Math.round(arr.reduce((a, b) => a + b, 0) / arr.length),
+      p95_ms: sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))], last_ms: arr[0] }
+  }).sort((a, b) => b.calls - a.calls)
+  const hits = state.cacheHits, misses = state.cacheMisses
+  return {
+    api, api_calls: state.api.length,
+    cache: { hits, misses, hit_rate: hits + misses ? Math.round((hits / (hits + misses)) * 100) : null,
+      index_size: state.indexSize, index_built_at: state.indexBuiltAt || null },
+    power_log: state.powerLog.slice(0, 40),
+    workflows: state.workflows.slice(0, 15),
+    jobs: state.jobs.slice(0, 10),
+    searches_served: state.searchesServed,
+    recommendations_served: state.recsServed,
+  }
 }

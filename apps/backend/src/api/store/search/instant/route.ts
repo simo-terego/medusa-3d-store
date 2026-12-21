@@ -1,5 +1,5 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-import { fuzzyScore, recordSearch } from "../../../../lib/node-power"
+import { fuzzyScore, recordSearch, recordApi, noteServed } from "../../../../lib/node-power"
 import { getProductIndex } from "../../../../lib/product-index"
 
 /**
@@ -19,6 +19,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || (a.p.price_mad ?? 1e9) - (b.p.price_mad ?? 1e9))
   recordSearch(q, scored.length)
+  recordApi("store/search/instant", Date.now() - started); noteServed("search")
   res.json({
     query: q,
     results: scored.slice(0, limit).map(({ p, score }) => ({ ...p, haystack: undefined, score })),

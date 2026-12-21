@@ -1,6 +1,6 @@
 import { MedusaContainer } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
-import { pushEvent } from "../lib/node-power"
+import { pushEvent, recordJob } from "../lib/node-power"
 
 /**
  * Node cron: every 30 minutes, flag abandoned carts older than 1h as
@@ -8,6 +8,7 @@ import { pushEvent } from "../lib/node-power"
  * Never messages customers automatically.
  */
 export default async function abandonedCartRecovery(container: MedusaContainer) {
+  const started = Date.now()
   const cartModule: any = container.resolve(Modules.CART)
   const carts = await cartModule
     .listCarts({}, { take: 100, order: { created_at: "DESC" }, relations: ["items"] })
@@ -25,6 +26,7 @@ export default async function abandonedCartRecovery(container: MedusaContainer) 
       flagged++
     } catch { /* keep going */ }
   }
+  recordJob("abandoned-cart-recovery", `checked ${carts.length} carts, flagged ${flagged}`, Date.now() - started)
   if (flagged > 0) {
     pushEvent({ type: "cart" })
     console.log(`[lamsa-node] abandoned-cart recovery: flagged ${flagged} cart(s)`)

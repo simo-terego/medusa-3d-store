@@ -1,6 +1,6 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { getProductIndex } from "../../../lib/product-index"
-import { liveStats } from "../../../lib/node-power"
+import { liveStats, recordApi, noteServed } from "../../../lib/node-power"
 
 /**
  * Smart recommendations without AI: same category + close price band +
@@ -41,6 +41,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     })
     .sort((a, b) => b.score - a.score)
 
+  recordApi("store/recommendations", Date.now() - started); noteServed("recs")
   res.json({
     results: scored.slice(0, limit).map(({ p, score, reasons }) => ({ ...p, haystack: undefined, score, reasons })),
     took_ms: Date.now() - started,
