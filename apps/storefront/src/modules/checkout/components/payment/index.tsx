@@ -216,8 +216,10 @@ const Payment = ({
                   className="txt-medium text-ui-fg-subtle"
                   data-testid="payment-method-summary"
                 >
-                  {getPaymentInfo(activeSession?.provider_id)?.title ||
-                    activeSession?.provider_id}
+                  {activeSession?.provider_id?.startsWith("pp_system_default")
+                    ? `${strings.cod} (COD)`
+                    : getPaymentInfo(activeSession?.provider_id)?.title ||
+                      activeSession?.provider_id}
                 </Text>
               </div>
               <div className="flex flex-col w-1/3">

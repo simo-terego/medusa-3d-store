@@ -1,4 +1,6 @@
 import { Metadata } from "next"
+import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
 
 import OrderOverview from "@modules/account/components/order-overview"
 import { notFound } from "next/navigation"
@@ -6,9 +8,9 @@ import { listOrders } from "@lib/data/orders"
 import Divider from "@modules/common/components/divider"
 import TransferRequestForm from "@modules/account/components/transfer-request-form"
 
-export const metadata: Metadata = {
-  title: "Orders",
-  description: "Overview of your previous orders.",
+export async function generateMetadata(): Promise<Metadata> {
+  const strings = t(await getLocale())
+  return { title: `${strings.orders} | ${strings.storeName}`, description: strings.orders }
 }
 
 export default async function Orders() {

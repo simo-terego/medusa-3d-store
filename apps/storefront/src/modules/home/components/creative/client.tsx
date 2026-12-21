@@ -60,7 +60,7 @@ export function CompareBar({ currentLocale }: { currentLocale?: string | null })
           {items.map((p) =>
             p.thumbnail ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.handle} src={p.thumbnail} alt={p.title} className="h-10 w-10 rounded-lg border border-[#30303a] object-cover" />
+              <img key={p.handle} src={p.thumbnail} alt={p.title} loading="lazy" decoding="async" className="h-10 w-10 rounded-lg border border-[#30303a] object-cover" />
             ) : null
           )}
         </div>
@@ -94,7 +94,7 @@ export function CompareBar({ currentLocale }: { currentLocale?: string | null })
                 <div key={p.handle} className="rounded-2xl border border-[#30303a] bg-[#1a1a20] p-2">
                   {p.thumbnail && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.thumbnail} alt={p.title} className="aspect-[4/5] w-full rounded-xl object-cover" />
+                    <img src={p.thumbnail} alt={p.title} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl object-cover" />
                   )}
                   <div className="mt-2 line-clamp-2 min-h-10 text-sm font-bold text-[#f2f2f2]">{p.title}</div>
                   <div className="font-black text-[#ccff00]">{p.price}</div>

@@ -1,4 +1,6 @@
 import { Metadata } from "next"
+import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
 
 import ProfilePhone from "@modules/account//components/profile-phone"
 import ProfileBillingAddress from "@modules/account/components/profile-billing-address"
@@ -8,9 +10,9 @@ import { notFound } from "next/navigation"
 import { listRegions } from "@lib/data/regions"
 import { retrieveCustomer } from "@lib/data/customer"
 
-export const metadata: Metadata = {
-  title: "Profile",
-  description: "لمسة — LAMSA",
+export async function generateMetadata(): Promise<Metadata> {
+  const strings = t(await getLocale())
+  return { title: `${strings.profile} | ${strings.storeName}`, description: strings.profile }
 }
 
 export default async function Profile() {

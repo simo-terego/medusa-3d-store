@@ -1,6 +1,7 @@
 import { Label } from "@modules/common/components/ui"
 import React, { useEffect, useImperativeHandle, useState } from "react"
 
+import { useLocaleStrings } from "@lib/hooks/use-locale-strings"
 import Eye from "@modules/common/icons/eye"
 import EyeOff from "@modules/common/icons/eye-off"
 
@@ -18,6 +19,7 @@ type InputProps = Omit<
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ type, name, label, touched: _touched, required, topLabel, ...props }, ref) => {
     const inputRef = React.useRef<HTMLInputElement>(null)
+    const strings = useLocaleStrings()
     const [showPassword, setShowPassword] = useState(false)
     const [inputType, setInputType] = useState(type)
 
@@ -41,6 +43,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         <div className="flex relative z-0 w-full txt-compact-medium">
           <input
             type={inputType}
+            id={props.id ?? name}
             name={name}
             placeholder=" "
             required={required}
@@ -59,6 +62,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           {type === "password" && (
             <button
               type="button"
+              aria-label={showPassword ? strings.hidePassword : strings.showPassword}
               onClick={() => setShowPassword(!showPassword)}
               className="text-ui-fg-subtle px-4 focus:outline-none transition-all duration-150 outline-none focus:text-ui-fg-base absolute end-0 top-3"
             >

@@ -77,7 +77,7 @@ const CodCheckoutForm = ({ cart }: { cart: HttpTypes.StoreCart }) => {
         name="shipping_address.phone"
         autoComplete="tel"
         inputMode="tel"
-        pattern="(\+212|00212|0)[67][0-9]{8}"
+        pattern="(\+212|00212|0)[\s-]?[67]([\s-]?[0-9]){8}" dir="ltr"
         title={strings.phoneTitle}
         defaultValue={cart.shipping_address?.phone || ""}
         required
@@ -100,7 +100,7 @@ const CodCheckoutForm = ({ cart }: { cart: HttpTypes.StoreCart }) => {
                 ? stockDyaliOnly
                   ? strings.shippingIncluded
                   : strings.freeShipping
-                : `${COD_ZONES.find((z) => z.code === c.zone)?.feeMad} ${locale === "ar" ? "درهم" : "DH"}`}
+                : `${COD_ZONES.find((z) => z.code === c.zone)?.feeMad} ${locale === "ar" ? "د.م." : locale === "en" ? "MAD" : "DH"}`}
             </option>
           ))}
         </select>

@@ -24,7 +24,7 @@ const Page = () => {
   const [sel, setSel] = useState<any>(null); const [name, setName] = useState(""); const [perms, setPerms] = useState<Record<string,number>>({})
   const [msg, setMsg] = useState("")
   const t = T[lang]
-  const load = () => fetch("/admin/roles", { credentials:"include" }).then(async (r) => { if (!r.ok) throw new Error(r.status); return r.json() }).then(setData).catch((e) => setError(String(e.message || e)))
+  const load = () => fetch("/admin/roles", { credentials:"include" }).then(async (r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() }).then(setData).catch((e) => setError(String(e.message || e)))
   useEffect(() => {
     try { const s = localStorage.getItem("cod_admin_lang"); if (s === "ar" || s === "fr" || s === "en") setLang(s) } catch {}
     const on = (e: any) => e.detail && setLang(e.detail); window.addEventListener("lamsa-lang", on); load()

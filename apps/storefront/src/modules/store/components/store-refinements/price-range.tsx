@@ -6,18 +6,16 @@ import { useRange } from "react-instantsearch"
 
 import { indexedCurrency, priceAttribute } from "@lib/search-client"
 import { t } from "@lib/i18n"
+import { convertToLocale } from "@lib/util/money"
 
-function formatAmount(amount: number, currency: string) {
-    try {
-      return new Intl.NumberFormat(undefined, {
-        style: "currency",
-        currency: currency.toUpperCase(),
-        maximumFractionDigits: 0,
-      }).format(amount)
-    } catch {
-      // An unrecognised currency code shouldn't take the sidebar down.
-      return `${Math.round(amount)} ${currency.toUpperCase()}`
-    }
+function formatAmount(amount: number, currency: string, locale?: string | null) {
+    // MAD reads د.م. in Arabic and DH in French, like everywhere else.
+    return convertToLocale({
+      amount: Math.round(amount),
+      currency_code: currency,
+      locale: locale || undefined,
+      maximumFractionDigits: 0,
+    })
 }
 
 /**
@@ -30,7 +28,7 @@ const PriceRange = ({ currencyCode, locale }: { currencyCode: string; locale?: s
     attribute: priceAttribute("min_price", currencyCode),
   })
   const currency = indexedCurrency(currencyCode)
-  const format = (amount: number) => formatAmount(amount, currency)
+  const format = (amount: number) => formatAmount(amount, currency, locale)
 
   const min = Math.floor(range.min ?? 0)
   const max = Math.ceil(range.max ?? 0)
@@ -56,7 +54,7 @@ const PriceRange = ({ currencyCode, locale }: { currencyCode: string; locale?: s
     <div className="flex flex-col gap-y-4">
       <span className="txt-compact-small-plus text-ui-fg-subtle">{t(locale).price}</span>
 
-      <div className="flex flex-col gap-y-3 pr-6">
+      <div className="flex flex-col gap-y-3 pe-6">
         <Slider.Root
           className="relative flex h-5 w-full touch-none select-none items-center"
           value={value}
@@ -68,7 +66,7 @@ const PriceRange = ({ currencyCode, locale }: { currencyCode: string; locale?: s
           // Only refine when the thumb is released, so dragging doesn't fire a
           // search per pixel.
           onValueCommit={(committed) => refine([committed[0], committed[1]])}
-          aria-label="Price range"
+          aria-label={t(locale).priceRange}
           data-testid="price-range"
         >
           <Slider.Track className="relative h-0.5 w-full grow rounded-full bg-ui-border-base">
@@ -78,7 +76,7 @@ const PriceRange = ({ currencyCode, locale }: { currencyCode: string; locale?: s
             <Slider.Thumb
               key={index}
               className="block h-4 w-4 rounded-full border border-ui-border-interactive bg-ui-bg-base shadow-elevation-card-rest outline-none focus-visible:ring-2 focus-visible:ring-ui-fg-interactive"
-              aria-label={index === 0 ? "Minimum price" : "Maximum price"}
+              aria-label={`${t(locale).priceRange} ${index === 0 ? "−" : "+"}`}
             />
           ))}
         </Slider.Root>

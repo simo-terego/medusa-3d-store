@@ -86,7 +86,7 @@ export default async function Footer() {
                     {strings.whatsappOrder}
                   </a>
                 </li>
-                <li dir="ltr" className="text-start">0664 88 00 65</li>
+                <li dir="ltr" className="text-start"><a href="tel:+212664880065" className="hover:text-[#ccff00] font-semibold">0664 88 00 65</a></li>
                 <li>{strings.trustCod}</li>
                 <li>{strings.trustFreeText}</li>
               </ul>

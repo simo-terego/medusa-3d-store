@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react"
 import { FullWidthStyle, fullRoot, responsiveGrid } from "../../lib/full-width"
 import { printOrderDoc } from "../../lib/print-docs"
 import { PowerPanel } from "../../lib/power-panel"
+import { AbandonedRecoveryQueue, SmartConfirmationQueue } from "../../lib/growth-panels"
 
 type Lang = "ar" | "fr" | "en"
 const STAGES = ["new","calling","confirmed","ready_to_ship","dispatched","delivered","returned","cancelled"]
@@ -86,6 +87,7 @@ const stageMsg = (t:any, o:any) => {
 
 const renderTpl = (tpl:string, t:any, o:any) => String(tpl||"")
   .split("{name}").join(o.name||t.customer).split("{id}").join(String(o.display_id)).split("{total}").join(money(o.total))
+  .split("{city}").join(o.city||"").split("{items}").join((o.items||[]).join("، ")).split("{phone}").join(o.phone||"")
 const STATUS_T: Record<Lang, Record<string,string>> = {
   ar: { not_paid:"غير مدفوع", paid:"مدفوع", captured:"مقبوض", authorized:"مصرّح", partially_paid:"مدفوع جزئياً", partially_captured:"مقبوض جزئياً", refunded:"مرجوع", canceled:"ملغى", not_fulfilled:"ما تصيفطش", fulfilled:"تصيفط", partially_fulfilled:"تصيفط جزئياً", shipped:"في الطريق", partially_shipped:"تصيفط جزئياً", delivered:"توصل", partially_delivered:"توصل جزئياً", pending:"قيد الانتظار", completed:"كامل", draft:"مسودة", requires_action:"خاص إجراء", awaiting:"كنستناو" },
   fr: { not_paid:"Non payé", paid:"Payé", captured:"Encaissé", authorized:"Autorisé", partially_paid:"Partiellement payé", refunded:"Remboursé", canceled:"Annulé", not_fulfilled:"Non expédié", fulfilled:"Expédié", partially_fulfilled:"Partiellement expédié", shipped:"En route", delivered:"Livré", pending:"En attente", completed:"Terminé", draft:"Brouillon", requires_action:"Action requise", awaiting:"En attente" },
@@ -162,7 +164,8 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
   }, [])
   const post = async (body:any) => {
     const r = await fetch("/admin/cod", { method:"POST", credentials:"include", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) })
-    if (!r.ok) throw new Error(`HTTP ${r.status}`); await load()
+    const json = await r.json().catch(() => ({}))
+    if (!r.ok) throw new Error(json.message || `HTTP ${r.status}`); await load(); return json
   }
   const update = async (order_id:string, patch:any) => { setBusy(order_id); try { await post({ order_id, ...patch }) } catch(e){ setErr(String(e)) } finally { setBusy("") } }
   const orders = useMemo(() => {
@@ -427,28 +430,9 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
 
       </>)}
 
-      {show("alerts") && (<>
-      <Container>
-        <Heading level="h2">{t.remindersTitle} ({data.reminders?.length || 0})</Heading>
-        <div style={{ display:"grid", gap:8, marginTop:12 }}>
-          {(data.reminders||[]).map((o:any)=>(
-            <div key={o.id} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap", alignItems:"center" }}>
-              <Text size="small"><strong>#{o.display_id} · {o.name||t.customer}</strong> · {o.city} · {money(o.total)} · {t.age}: {o.age_hours} {t.hours} · {o.call_attempts} {t.attempts}</Text>
-              <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
-                {!!o.phone && <a href={`tel:${o.phone}`}><Button size="small" variant="secondary">{t.call}</Button></a>}
-                {!!o.phone && <a href={wa(o.phone, stageMsg(t,o))} target="_blank" rel="noreferrer"><Button size="small" style={{ background:"#22c55e", color:"#fff" }}>{t.whatsapp}</Button></a>}
-                <Button size="small" onClick={()=>setDetailId(o.id)}>{t.details}</Button>
-                <Button size="small" variant="secondary" disabled={busy===o.id} onClick={()=>update(o.id,{ call_attempts:o.call_attempts+1 })}>{t.called} ({o.call_attempts})</Button>
-              </div>
-            </div>
-          ))}
-          {!data.reminders?.length && <Text size="small">{t.remindersNone}</Text>}
-        </div>
-      </Container>
-
-
-
-      </>)}
+      {show("alerts") && (
+        <SmartConfirmationQueue data={data} lang={lang} money={money} busy={busy} update={update} setDetailId={setDetailId} />
+      )}
 
       {show("ops","sync") && (<>
       <Container>
@@ -514,6 +498,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
       </>)}
 
       {show("orders") && (<>
+      <SmartConfirmationQueue data={data} lang={lang} money={money} busy={busy} update={update} setDetailId={setDetailId} limit={5} />
       <Container>
         <div style={{ display:"flex", justifyContent:"space-between", gap:12, flexWrap:"wrap", alignItems:"center" }}>
           <Heading level="h2">{t.orders} ({orders.length})</Heading>
@@ -574,6 +559,10 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
                   <a href={wa(o.phone, renderTpl(data.ops?.templates?.confirm, t, o))} target="_blank" rel="noreferrer"><Badge>{t.tplConfirm}</Badge></a>
                   <a href={wa(o.phone, renderTpl(data.ops?.templates?.shipped, t, o))} target="_blank" rel="noreferrer"><Badge>{t.tplShipped}</Badge></a>
                   <a href={wa(o.phone, renderTpl(data.ops?.templates?.delivered, t, o))} target="_blank" rel="noreferrer"><Badge>{t.tplDelivered}</Badge></a><a href={wa(o.phone, renderTpl(data.ops?.templates?.callback, t, o))} target="_blank" rel="noreferrer"><Badge>{t.tplCallback}</Badge></a>
+                  <a href={wa(o.phone, renderTpl(data.ops?.templates?.confirmed, t, o))} target="_blank" rel="noreferrer"><Badge>{STAGE[lang].confirmed}</Badge></a>
+                  <a href={wa(o.phone, renderTpl(data.ops?.templates?.ready, t, o))} target="_blank" rel="noreferrer"><Badge>{STAGE[lang].ready_to_ship}</Badge></a>
+                  <a href={wa(o.phone, renderTpl(data.ops?.templates?.returned, t, o))} target="_blank" rel="noreferrer"><Badge>{STAGE[lang].returned}</Badge></a>
+                  <a href={wa(o.phone, renderTpl(data.ops?.templates?.cancelled, t, o))} target="_blank" rel="noreferrer"><Badge>{STAGE[lang].cancelled}</Badge></a>
                 </div>
               )}
             </div>
@@ -628,22 +617,9 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
         </div>
       </Container>}
 
-      {show("alerts") &&         <Container>
-          <Heading level="h2">{t.abandoned} ({data.abandoned_carts.length})</Heading>
-          <div style={{ display:"grid", gap:8, marginTop:12 }}>
-            {data.abandoned_carts.slice(0,12).map((c:any)=>(
-              <div key={c.id} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
-                <Text size="small">{c.phone||c.email||t.visitor} · {c.items} {t.product} · {new Date(c.created_at).toLocaleString("fr-MA")}</Text>
-                <div style={{ display:"flex", gap:6, alignItems:"center" }}>
-                {data.ops?.contacted_carts?.[c.id] ? <Badge color="green">{t.contacted}</Badge> :
-                  <Button size="small" variant="secondary" onClick={()=>post({ action:"cart_contacted", cart_id:c.id })}>{t.markContacted}</Button>}
-                {!!c.phone && <a href={wa(c.phone)} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
-              </div>
-              </div>
-            ))}
-            {!data.abandoned_carts.length && <Text size="small">{t.noAbandoned}</Text>}
-          </div>
-        </Container>}
+      {show("alerts") && (
+        <AbandonedRecoveryQueue data={data} lang={lang} money={money} post={post} />
+      )}
 
       {show("dashboard") && (
       <div style={grid(340)}>
@@ -732,11 +708,11 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
 
       <Container>
         <Heading level="h2">{t.templatesEdit}</Heading>
-        <Text size="small">{"{name} {id} {total}"}</Text>
+        <Text size="small">{"{name} {id} {total} {city} {items} {phone} · recovery: {code} {link} {discount}"}</Text>
         <div style={{ display:"grid", gap:10, marginTop:12 }}>
-          {["confirm","shipped","delivered","callback"].map(k=>(
+          {["confirm","callback","confirmed","ready","shipped","delivered","returned","cancelled","recovery"].map(k=>(
             <label key={k} style={{ display:"grid", gap:4 }}>
-              <Text size="small"><strong>{k==="confirm"?t.tplConfirm:k==="shipped"?t.tplShipped:k==="delivered"?t.tplDelivered:t.tplCallback}</strong></Text>
+              <Text size="small"><strong>{{ confirm:t.tplConfirm, callback:t.tplCallback, confirmed:STAGE[lang].confirmed, ready:STAGE[lang].ready_to_ship, shipped:t.tplShipped, delivered:t.tplDelivered, returned:STAGE[lang].returned, cancelled:STAGE[lang].cancelled, recovery:(lang==="ar"?"استرجاع سلة متروكة":lang==="fr"?"Panier abandonné":"Abandoned cart") }[k]}</strong></Text>
               <textarea rows={2} value={(tplDraft||data.ops?.templates||{})[k]||""}
                 onChange={e=>setTplDraft({ ...(tplDraft||data.ops?.templates||{}), [k]:e.target.value })}
                 style={{ width:"100%", padding:10, borderRadius:10, background:"transparent", color:"inherit", border:"1px solid rgba(128,128,128,.45)" }} />

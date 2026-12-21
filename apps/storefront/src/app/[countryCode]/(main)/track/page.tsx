@@ -20,7 +20,7 @@ const T = {
     none: "حتى طلب ما لقينا بهاد الرقم. تأكد من الرقم وعاود المحاولة.",
     error: "وقع مشكل، عاود المحاولة",
     order: "طلب",
-    total: "المجموع عند الاستلام",
+    total: "المجموع عند الاستلام", currencyMad: "د.م.",
     stages: {
       new: "توصلنا بالطلب",
       calling: "كنعيطو للتأكيد",
@@ -40,7 +40,7 @@ const T = {
     none: "Aucune commande trouvée avec ce numéro.",
     error: "Un problème est survenu, réessayez",
     order: "Commande",
-    total: "Total à la livraison",
+    total: "Total à la livraison", currencyMad: "DH",
     stages: {
       new: "Commande reçue",
       calling: "Appel de confirmation",
@@ -60,7 +60,7 @@ const T = {
     none: "No order found for this number.",
     error: "Something went wrong, retry",
     order: "Order",
-    total: "Total on delivery",
+    total: "Total on delivery", currencyMad: "MAD",
     stages: {
       new: "Order received",
       calling: "Confirmation call",
@@ -117,9 +117,13 @@ export default function TrackPage() {
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           required
+          type="tel"
+          dir="ltr"
+          autoComplete="tel"
+          aria-label={t.phone}
           inputMode="tel"
           placeholder={t.phone}
-          className="flex-1 rounded-xl border border-white/15 bg-white/5 px-4 py-3 outline-none focus:border-[#ccff00]"
+          className="min-w-0 flex-1 rounded-xl border border-[#30303a] bg-[#1a1a20] px-4 py-3 text-start outline-none focus:border-[#ccff00]"
         />
         <button
           disabled={busy}
@@ -136,7 +140,7 @@ export default function TrackPage() {
           return (
             <section
               key={o.display_id}
-              className="rounded-3xl border border-white/10 bg-white/5 p-5"
+              className="rounded-3xl border border-[#30303a] bg-[#1a1a20] p-5"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <strong>
@@ -156,14 +160,14 @@ export default function TrackPage() {
                           className={`flex h-7 w-7 items-center justify-center rounded-full text-sm font-black ${
                             i <= idx
                               ? "bg-[#ccff00] text-black"
-                              : "border border-white/25 opacity-50"
+                              : "border border-[#30303a] opacity-50"
                           }`}
                         >
                           {i < idx ? "✓" : i + 1}
                         </span>
                         {i < STAGES.length - 1 && (
                           <span
-                            className={`h-8 w-0.5 ${i < idx ? "bg-[#ccff00]" : "bg-white/20"}`}
+                            className={`h-8 w-0.5 ${i < idx ? "bg-[#ccff00]" : "bg-[#30303a]"}`}
                           />
                         )}
                       </div>

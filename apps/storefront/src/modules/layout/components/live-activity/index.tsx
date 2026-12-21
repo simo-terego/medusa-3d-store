@@ -130,7 +130,7 @@ export default function LiveActivity({ currentLocale }: { currentLocale?: string
           </button>
           <p className="text-xs font-bold text-[#ccff00]">🟢 {s.liveNow}</p>
           <p className="mt-1 text-sm text-[#f2f2f2]">
-            {s.orderedFrom} {toast.city || "المغرب"}: <span className="font-semibold">{toast.product_title}</span>
+            {s.orderedFrom} {toast.city || s.storeName}: <span className="font-semibold">{toast.product_title}</span>
           </p>
           <p className="mt-0.5 text-xs text-[#a7a7b3]">{ago(toast.at)}</p>
         </div>

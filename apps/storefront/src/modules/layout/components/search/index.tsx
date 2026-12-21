@@ -149,7 +149,7 @@ const Search = ({ currentLocale }: { currentLocale?: string | null }) => {
         <MagnifyingGlass />
       </Link>
 
-      <SearchDrawer isOpen={isOpen} close={close}>
+      <SearchDrawer isOpen={isOpen} close={close} title={strings.search} closeLabel={strings.closeLabel}>
         <SearchPanel onNavigate={close} currentLocale={currentLocale} />
       </SearchDrawer>
     </>

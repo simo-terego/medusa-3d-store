@@ -7,10 +7,12 @@ import React, { Fragment } from "react"
 type SearchDrawerProps = {
   isOpen: boolean
   close: () => void
+  title?: string
+  closeLabel?: string
   children: React.ReactNode
 }
 
-const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
+const SearchDrawer = ({ isOpen, close, title = "Search", closeLabel = "Close", children }: SearchDrawerProps) => {
   return (
     <Transition appear show={isOpen} as={Fragment}>
       <Dialog as="div" className="relative z-[75]" onClose={close}>
@@ -44,12 +46,12 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
                 <div className="flex h-full flex-col border-l border-ui-border-base bg-ui-bg-base shadow-elevation-modal">
                   <div className="flex items-center justify-between border-b border-ui-border-base px-4 py-3">
                     <Dialog.Title className="text-large-semi text-ui-fg-base">
-                      Search
+                      {title}
                     </Dialog.Title>
                     <button
                       type="button"
                       onClick={close}
-                      aria-label="Close search"
+                      aria-label={closeLabel}
                       className="text-ui-fg-muted hover:text-ui-fg-base"
                       data-testid="close-search-drawer"
                     >

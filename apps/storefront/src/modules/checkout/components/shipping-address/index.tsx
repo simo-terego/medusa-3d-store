@@ -76,13 +76,13 @@ const ShippingAddress = ({
           {COD_CITIES.map((c) => (
             <option key={c.city} value={c.city}>
               {c.city} — {strings.shipping}{" "}
-              {COD_ZONES.find((z) => z.code === c.zone)?.feeMad} {locale === "ar" ? "درهم" : "DH"}
+              {COD_ZONES.find((z) => z.code === c.zone)?.feeMad} {locale === "ar" ? "د.م." : locale === "en" ? "MAD" : "DH"}
             </option>
           ))}
         </select>
         {zone && (
           <span className="text-ui-fg-subtle">
-            {(cart?.item_subtotal ?? 0) > FREE_SHIPPING_THRESHOLD_MAD ? `${strings.shipping}: ${strings.freeShipping}` : `${strings.shipping}: ${zone.feeMad} ${locale === "ar" ? "درهم" : "DH"}`} · {strings.codDeliveryNote}
+            {(cart?.item_subtotal ?? 0) > FREE_SHIPPING_THRESHOLD_MAD ? `${strings.shipping}: ${strings.freeShipping}` : `${strings.shipping}: ${zone.feeMad} ${locale === "ar" ? "د.م." : locale === "en" ? "MAD" : "DH"}`} · {strings.codDeliveryNote}
           </span>
         )}
       </label>

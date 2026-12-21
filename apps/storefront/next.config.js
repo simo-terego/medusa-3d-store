@@ -40,11 +40,11 @@ const nextConfig = {
       ],
     }
   },
-  logging: {
-    fetches: {
-      fullUrl: true,
-    },
-  },
+  // Full fetch URLs in dev only: production logs stay clean/fast.
+  logging:
+    process.env.NODE_ENV === "development"
+      ? { fetches: { fullUrl: true } }
+      : undefined,
   typescript: {
     ignoreBuildErrors: true,
   },

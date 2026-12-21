@@ -31,6 +31,13 @@ main:has(.lamsa-full) > div {
   max-width: 100%;
 }
 .lamsa-full button, .lamsa-full select { min-height: 40px; }
+.lamsa-full button:focus-visible, .lamsa-full a:focus-visible,
+.lamsa-full input:focus-visible, .lamsa-full select:focus-visible,
+.lamsa-full textarea:focus-visible { outline: 2px solid #8fb300; outline-offset: 2px; }
+/* Volt text is unreadable on the light admin theme: darken it there
+   (Medusa admin marks dark mode with a .dark class on <html>). */
+html:not(.dark) .lamsa-full [style*="color: rgb(204, 255, 0)"] { color: #5a7300 !important; }
+html:not(.dark) .lamsa-full [style*="color:#ccff00"] { color: #5a7300 !important; }
 .lamsa-hero { padding: clamp(18px, 3vw, 30px) clamp(16px, 3vw, 34px) !important; }
 .lamsa-hero-title { font-size: clamp(24px, 3vw, 34px) !important; }
 .lamsa-stage-row {

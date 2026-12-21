@@ -6,8 +6,10 @@ import { useActionState } from "react"
 // TODO: Re-add Toaster component when needed
 import { SubmitButton } from "@modules/checkout/components/submit-button"
 import { useEffect, useState } from "react"
+import { useLocaleStrings } from "@lib/hooks/use-locale-strings"
 
 export default function TransferRequestForm() {
+  const strings = useLocaleStrings()
   const [showSuccess, setShowSuccess] = useState(false)
 
   const [state, formAction] = useActionState(createTransferRequest, {
@@ -26,12 +28,11 @@ export default function TransferRequestForm() {
     <div className="flex flex-col gap-y-4 w-full">
       <div className="grid sm:grid-cols-2 items-center gap-x-8 gap-y-4 w-full">
         <div className="flex flex-col gap-y-1">
-          <Heading level="h3" className="!text-sm font-semibold text-neutral-950">
-            Order transfers
+          <Heading level="h3" className="!text-sm font-semibold text-[#f2f2f2]">
+            {strings.transferTitle}
           </Heading>
-          <p className="text-small-regular text-neutral-500">
-            Can&apos;t find the order you are looking for?
-            <br /> Connect an order to your account.
+          <p className="text-small-regular text-[#a7a7b3]">
+            {strings.transferText}
           </p>
         </div>
         <form
@@ -39,19 +40,19 @@ export default function TransferRequestForm() {
           className="flex flex-col gap-y-1 sm:items-end"
         >
           <div className="flex flex-col gap-y-2 w-full">
-            <Input className="w-full" name="order_id" placeholder="Order ID" />
+            <Input className="w-full" name="order_id" placeholder={strings.orderNumber} aria-label={strings.orderNumber} />
             <SubmitButton
               variant="secondary"
               size="small"
               className="w-fit whitespace-nowrap self-end"
             >
-              Request transfer
+              {strings.transferRequest}
             </SubmitButton>
           </div>
         </form>
       </div>
       {!state.success && state.error && (
-        <Text className="text-base-regular text-rose-500 text-right">
+        <Text className="text-base-regular text-rose-400 text-end">
           {state.error}
         </Text>
       )}
@@ -60,19 +61,20 @@ export default function TransferRequestForm() {
           <div className="flex gap-x-2 items-center">
             <CheckCircleMiniSolid className="w-4 h-4 text-emerald-500" />
             <div className="flex flex-col gap-y-1">
-              <Text className="text-medim-pl text-neutral-950">
-                Transfer for order {state.order?.id} requested
+              <Text className="text-base-regular text-[#f2f2f2]">
+                {strings.transferDone.replace("{id}", String(state.order?.id ?? ""))}
               </Text>
-              <Text className="text-base-regular text-neutral-600">
-                Transfer request email sent to {state.order?.email}
+              <Text className="text-base-regular text-[#a7a7b3]">
+                {strings.transferEmailSent.replace("{email}", String(state.order?.email ?? ""))}
               </Text>
             </div>
           </div>
           <IconButton
             className="h-fit"
+            aria-label={strings.closeLabel}
             onClick={() => setShowSuccess(false)}
           >
-            <XCircleSolid className="w-4 h-4 text-neutral-500" />
+            <XCircleSolid className="w-4 h-4 text-[#a7a7b3]" />
           </IconButton>
         </div>
       )}

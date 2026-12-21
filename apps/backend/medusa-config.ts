@@ -3,6 +3,8 @@ import { loadEnv, defineConfig } from '@medusajs/framework/utils'
 loadEnv(process.env.NODE_ENV || 'development', process.cwd())
 
 module.exports = defineConfig({
+  // Self-hosted: Medusa Cloud admin extensions are not used (2.25 defineConfig adds them by default)
+  plugins: [{ resolve: "@medusajs/cloud", options: { disabled: true } }],
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
     http: {

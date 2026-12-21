@@ -1,4 +1,6 @@
 import { Metadata } from "next"
+import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
 import { notFound } from "next/navigation"
 
 import AddressBook from "@modules/account/components/address-book"
@@ -6,9 +8,9 @@ import AddressBook from "@modules/account/components/address-book"
 import { getRegion } from "@lib/data/regions"
 import { retrieveCustomer } from "@lib/data/customer"
 
-export const metadata: Metadata = {
-  title: "Addresses",
-  description: "View your addresses",
+export async function generateMetadata(): Promise<Metadata> {
+  const strings = t(await getLocale())
+  return { title: `${strings.addresses} | ${strings.storeName}`, description: strings.addresses }
 }
 
 export default async function Addresses(props: {

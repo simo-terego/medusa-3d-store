@@ -1,8 +1,68 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { Modules, ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import { createPromotionsWorkflow } from "@medusajs/medusa/core-flows"
 import { COD_ZONES, FREE_SHIPPING_THRESHOLD_MAD, LOYALTY, CONFIRMATION_STAGES } from "../../../lib/cod-config"
+import {
+  rankConfirmationQueue,
+  recoveryDiscountLabel,
+  recoveryResumePath,
+  renderTemplate,
+  sanitizeRecoveryConfig,
+  STAGE_TEMPLATE,
+  type RecoveryConfig,
+} from "../../../lib/cod-growth"
 import { myPerms, currentEmail } from "../../../lib/roles"
 import { getOpsState, saveOpsState, audit, uid } from "../../../lib/ops"
+
+/** Create the abandoned-cart recovery promotion if missing (idempotent).
+ * If the code already exists with a different value/type we report the
+ * mismatch instead of silently changing a live promotion. */
+async function ensureRecoveryPromo(scope: any, cfg: RecoveryConfig) {
+  const query: any = scope.resolve(ContainerRegistrationKeys.QUERY)
+  let promos: any[] = []
+  try {
+    const { data } = await query.graph({
+      entity: "promotion",
+      fields: ["id", "code", "status", "application_method.type", "application_method.value"],
+    })
+    promos = data || []
+  } catch {
+    const { data } = await query.graph({ entity: "promotion", fields: ["id", "code", "status"] }).catch(() => ({ data: [] }))
+    promos = data || []
+  }
+  const existing = promos.find((p: any) => String(p.code || "").toUpperCase() === cfg.code)
+  if (existing) {
+    const am = existing.application_method || {}
+    const mismatch =
+      (am.type && am.type !== cfg.type) ||
+      (am.value != null && Number(am.value) !== cfg.value)
+    return { code: cfg.code, exists: true, created: false, status: existing.status || "",
+      mismatch: !!mismatch,
+      note: mismatch
+        ? "الكود موجود بقيمة مختلفة — بدّل القيمة في Promotions ولا ختار كود جديد"
+        : "الكود موجود وجاهز" }
+  }
+  await createPromotionsWorkflow(scope).run({
+    input: {
+      promotionsData: [
+        {
+          code: cfg.code,
+          type: "standard",
+          status: "active",
+          is_automatic: false,
+          application_method: {
+            type: cfg.type,
+            target_type: "items",
+            allocation: "across",
+            value: cfg.value,
+            currency_code: "mad",
+          },
+        } as any,
+      ],
+    },
+  })
+  return { code: cfg.code, exists: true, created: true, status: "active", mismatch: false, note: "تخلق الكود" }
+}
 
 
 const sourceBrand = (md: any): string => {
@@ -30,7 +90,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const cartModule: any = req.scope.resolve(Modules.CART)
   const productModule: any = req.scope.resolve(Modules.PRODUCT)
   const orders = await orderModule.listOrders({}, { take: 200, order: { created_at: "DESC" }, relations: ["shipping_address", "items", "summary"] }).catch(() => [])
-  const carts = await cartModule.listCarts({}, { take: 100, order: { created_at: "DESC" }, relations: ["items"] }).catch(() => [])
+  const carts = await cartModule.listCarts({}, { take: 200, order: { created_at: "DESC" }, relations: ["items", "shipping_address"] }).catch(() => [])
   const products = await productModule.listProducts({}, { take: 200, relations: ["images"] }).catch(() => [])
   // Prices live in the pricing module link: fetch via query graph.
   const priceByProduct: Record<string, number> = {}
@@ -107,8 +167,15 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
       sync_sent_at: o.metadata?.cod_sync_sent_at || null,
       history: o.metadata?.cod_history || [], call_outcome: o.metadata?.cod_call_outcome || "",
       next_callback: o.metadata?.cod_next_callback || null, cancel_reason: o.metadata?.cod_cancel_reason || "",
-      batch_id: o.metadata?.cod_batch_id || null, source: o.metadata?.cod_source || (o.metadata?.pos ? "POS" : "store"), name: [o.shipping_address?.first_name, o.shipping_address?.last_name].filter(Boolean).join(" "),
+      batch_id: o.metadata?.cod_batch_id || null, source: o.metadata?.cod_source || o.metadata?.source || (o.metadata?.pos ? "POS" : "store"), name: [o.shipping_address?.first_name, o.shipping_address?.last_name].filter(Boolean).join(" "),
+      attribution: {
+        utm_source: o.metadata?.utm_source || "", utm_medium: o.metadata?.utm_medium || "",
+        utm_campaign: o.metadata?.utm_campaign || "", utm_content: o.metadata?.utm_content || "",
+        utm_term: o.metadata?.utm_term || "", lp_handle: o.metadata?.lp_handle || "",
+        recovery_code: o.metadata?.recovery_code || "",
+      },
       created_at: o.created_at, stage_updated_at: o.metadata?.cod_stage_updated_at || o.updated_at || o.created_at,
+      item_units: (o.items||[]).reduce((a:number,i:any)=>a+Number(i.quantity||1),0),
       items: (o.items||[]).map((i:any)=>`${i.title||i.product_title||"منتج"} ×${i.quantity||1}`),
       item_details: (o.items||[]).map((i:any)=>({ product_id: i.product_id || null, title: i.title||i.product_title||"", quantity: Number(i.quantity||1), unit_price: Number(i.unit_price||0) })) }
   })
@@ -137,9 +204,41 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
       supplier: p.metadata?.supplier || p.metadata?.source || "", stock: stockByProduct[p.id] ?? null,
       source_brand: sourceBrand(p.metadata), profit_mad: profitOf(p, price) }
   })
-  const abandoned = carts.filter((c: any) => !c.completed_at && (c.items?.length || 0) > 0)
-    .map((c: any) => ({ id: c.id, email: c.email || "", phone: c.shipping_address?.phone || c.metadata?.phone || "",
-      items: c.items?.length || 0, created_at: c.created_at }))
+  // Real carts only: open carts with items (recovery queue) plus completed
+  // carts that were flagged/contacted for recovery (recovered proof).
+  const cartRow = (c: any) => {
+    const items = (c.items || []).map((i: any) => ({
+      title: i.title || i.product_title || "منتج",
+      quantity: Number(i.quantity || 1),
+      unit_price: Number(i.unit_price || 0),
+    }))
+    return {
+      id: c.id,
+      email: c.email || "",
+      phone: c.shipping_address?.phone || c.metadata?.phone || c.metadata?.cod_phone || "",
+      name: [c.shipping_address?.first_name, c.shipping_address?.last_name].filter(Boolean).join(" "),
+      city: c.shipping_address?.city || "",
+      items: items.length,
+      item_units: items.reduce((a: number, i: any) => a + i.quantity, 0),
+      item_details: items,
+      items_label: items.map((i: any) => `${i.title} ×${i.quantity}`).join("، "),
+      subtotal: items.reduce((a: number, i: any) => a + i.unit_price * i.quantity, 0),
+      created_at: c.created_at,
+      updated_at: c.updated_at || c.created_at,
+      completed_at: c.completed_at || null,
+      recovery_due: !!c.metadata?.recovery_due,
+      recovery_flagged_at: c.metadata?.recovery_flagged_at || null,
+      recovery_status_meta: c.metadata?.recovery_status || "",
+      recovery_contacted_at: c.metadata?.recovery_contacted_at || null,
+      recovery_code: c.metadata?.recovery_code || "",
+      utm_source: c.metadata?.utm_source || "",
+      utm_campaign: c.metadata?.utm_campaign || "",
+      lp_handle: c.metadata?.lp_handle || "",
+    }
+  }
+  let abandoned = carts
+    .filter((c: any) => (c.items?.length || 0) > 0 && (!c.completed_at || c.metadata?.recovery_due || c.metadata?.recovery_contacted_at || c.metadata?.recovery_status))
+    .map(cartRow)
 
   // Analytics like jemlaenligne/cod dashboard: sales buckets, rates, tops, customers.
   const days: any[] = []
@@ -209,22 +308,60 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     by_product: Object.values(byProduct).sort((a: any, b: any) => (b.earned + b.pending) - (a.earned + a.pending)).slice(0, 20),
     unknown_profit_units: unknownProfitUnits,
   }
-  // Confirmation reminders: unconfirmed orders, oldest first, with age + attempts.
+  // Smart confirmation queue: unconfirmed orders ranked by confirmation
+  // probability from real signals (see lib/cod-growth). `reminders` keeps
+  // the old field name for compatibility, now in ranked order.
   const now = Date.now()
-  const reminders = orderRows
-    .filter((o: any) => ["new", "calling"].includes(o.stage))
-    .map((o: any) => ({ ...o, age_hours: Math.round((now - new Date(o.created_at).getTime()) / 360000) / 10 }))
-    .sort((a: any, b: any) => b.age_hours - a.age_hours)
+  const { state: ops } = await getOpsState(req.scope)
+  const phoneHist: Record<string, any> = {}
+  const cityHist: Record<string, any> = {}
+  for (const o of orderRows) {
+    const k = String(o.phone || "").replace(/\D/g, "")
+    if (k) {
+      phoneHist[k] = phoneHist[k] || { orders: 0, delivered: 0, cancelled: 0, returned: 0 }
+      phoneHist[k].orders++
+      if (o.stage === "delivered") phoneHist[k].delivered++
+      if (o.stage === "cancelled") phoneHist[k].cancelled++
+      if (o.stage === "returned") phoneHist[k].returned++
+    }
+    if (o.city) {
+      cityHist[o.city] = cityHist[o.city] || { orders: 0, confirmed_or_delivered: 0 }
+      cityHist[o.city].orders++
+      if (["confirmed", "ready_to_ship", "dispatched", "delivered"].includes(o.stage))
+        cityHist[o.city].confirmed_or_delivered++
+    }
+  }
+  const recoveryCfg = sanitizeRecoveryConfig(ops.recovery)
+  const storefrontUrl = String(process.env.STOREFRONT_URL || process.env.NEXT_PUBLIC_BASE_URL || "").replace(/\/$/, "")
+  const confirmationQueue = rankConfirmationQueue(
+    orderRows.map((o: any) => {
+      const k = String(o.phone || "").replace(/\D/g, "")
+      return {
+        ...o,
+        phone_history: { ...(phoneHist[k] || { orders: 1 }), blacklisted: !!(k && ops.blacklist?.[k]) },
+        city_history: cityHist[o.city] || { orders: 0, confirmed_or_delivered: 0 },
+        wa_template_key: STAGE_TEMPLATE[o.stage] || "confirm",
+      }
+    }),
+    now
+  ).map((o: any) => ({
+    ...o,
+    wa_message: renderTemplate(ops.templates?.[o.wa_template_key] || "", {
+      name: o.name || "زبون", id: o.display_id, total: `${Number(o.total || 0).toLocaleString("fr-MA")} د.م.`,
+      city: o.city, items: (o.items || []).join("، "), phone: o.phone,
+    }),
+  }))
+  const reminders = confirmationQueue
   // Live alerts: new orders, unconfirmed >2h, out/low stock, abandoned carts >1h.
   const alerts: any[] = []
   for (const o of orderRows.filter((x: any) => x.stage === "new").slice(0, 10))
     alerts.push({ type: "new_order", id: o.id, display_id: o.display_id, name: o.name, city: o.city, total: o.total, phone: o.phone, at: o.created_at })
   for (const o of reminders.filter((x: any) => x.age_hours >= 2).slice(0, 10))
-    alerts.push({ type: "unconfirmed", id: o.id, display_id: o.display_id, name: o.name, age_hours: o.age_hours, call_attempts: o.call_attempts, phone: o.phone, total: o.total, at: o.created_at })
+    alerts.push({ type: "unconfirmed", id: o.id, display_id: o.display_id, name: o.name, age_hours: o.age_hours, call_attempts: o.call_attempts, phone: o.phone, total: o.total, confirm_score: o.confirm_score, confirm_rank: o.confirm_rank, at: o.created_at })
   for (const p of productRows.filter((x: any) => x.status === "published" && x.stock != null && x.stock <= 5))
     alerts.push({ type: p.stock <= 0 ? "out_of_stock" : "low_stock", id: p.id, title: p.title, stock: p.stock })
-  for (const c of abandoned.filter((x: any) => now - new Date(x.created_at).getTime() > 3600000).slice(0, 10))
-    alerts.push({ type: "abandoned_cart", id: c.id, phone: c.phone, email: c.email, items: c.items, at: c.created_at })
+  for (const c of abandoned.filter((x: any) => !x.completed_at && now - new Date(x.created_at).getTime() > 3600000).slice(0, 10))
+    alerts.push({ type: "abandoned_cart", id: c.id, phone: c.phone, email: c.email, items: c.items, subtotal: c.subtotal, at: c.created_at })
 
   // Sync center: confirmed+ orders ready to send to affiliate platforms.
   // Prepare-only (CSV / API payload + mark sent) — never submits itself.
@@ -243,7 +380,6 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
         items, total_mad: o.total, payment: "COD", created_at: o.created_at })
     }
   }
-  const { state: ops } = await getOpsState(req.scope)
   // Duplicate / risk detection per phone: repeat orders, cancels, returns, blacklist.
   const byPhone: Record<string, any> = {}
   for (const o of orderRows) { const k = String(o.phone || "").replace(/\D/g, ""); if (!k) continue
@@ -256,16 +392,64 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   for (const c of customers) { const k = String(c.phone || "").replace(/\D/g, "")
     c.blacklisted = !!(k && ops.blacklist?.[k]); c.note = ops.customer_notes?.[k] || ""
     c.cancelled = byPhone[k]?.cancelled || 0; c.returned = byPhone[k]?.returned || 0 }
+  // Abandoned-cart recovery queue: status from ops marks + cart metadata +
+  // real completion. Nothing is auto-sent; admin clicks the wa.me link.
+  abandoned = abandoned.map((c: any) => {
+    const mark = ops.recovery_carts?.[c.id] || {}
+    const contactedAt = mark.contacted_at || ops.contacted_carts?.[c.id] || c.recovery_contacted_at || null
+    const status = c.completed_at || mark.status === "recovered" || c.recovery_status_meta === "recovered"
+      ? "recovered"
+      : contactedAt || mark.status === "contacted" || c.recovery_status_meta === "contacted"
+        ? "contacted"
+        : "pending"
+    const resumePath = recoveryResumePath(c.id, recoveryCfg.code)
+    return {
+      ...c,
+      age_hours: Math.round(((now - new Date(c.created_at).getTime()) / 3600000) * 10) / 10,
+      recovery_status: status,
+      contacted_at: contactedAt,
+      recovered_at: mark.recovered_at || c.completed_at || null,
+      resume_path: resumePath,
+      resume_url: storefrontUrl ? `${storefrontUrl}${resumePath}` : "",
+      promo_code: recoveryCfg.code,
+      discount_label: recoveryDiscountLabel(recoveryCfg),
+      wa_message: renderTemplate(ops.templates?.recovery || "", {
+        name: c.name || "زبون", items: c.items_label, total: `${Number(c.subtotal || 0).toLocaleString("fr-MA")} د.م.`,
+        city: c.city, phone: c.phone, code: recoveryCfg.code,
+        discount: recoveryDiscountLabel(recoveryCfg),
+        link: storefrontUrl ? `${storefrontUrl}${resumePath}` : resumePath,
+      }),
+    }
+  }).sort((a: any, b: any) =>
+    (a.recovery_status === "pending" ? 0 : a.recovery_status === "contacted" ? 1 : 2) -
+      (b.recovery_status === "pending" ? 0 : b.recovery_status === "contacted" ? 1 : 2) ||
+    b.subtotal - a.subtotal)
+  const recovery = {
+    config: recoveryCfg,
+    discount_label: recoveryDiscountLabel(recoveryCfg),
+    storefront_url: storefrontUrl,
+    stats: {
+      pending: abandoned.filter((c: any) => c.recovery_status === "pending" && !c.completed_at).length,
+      contacted: abandoned.filter((c: any) => c.recovery_status === "contacted").length,
+      recovered: abandoned.filter((c: any) => c.recovery_status === "recovered").length,
+      pending_value_mad: abandoned
+        .filter((c: any) => c.recovery_status === "pending" && !c.completed_at)
+        .reduce((a: number, c: any) => a + Number(c.subtotal || 0), 0),
+      with_phone: abandoned.filter((c: any) => c.phone && !c.completed_at).length,
+    },
+  }
   // Cash reconciliation: delivered COD cash vs versements recorded.
   const versed = (ops.versements || []).reduce((a: number, v: any) => a + Number(v.amount || 0), 0)
   const cash = { delivered_cash: deliveredTotal, versed, balance_due: deliveredTotal - versed,
     in_transit: pendingCash, versements: ops.versements || [] }
   res.json({ ops: { batches: ops.batches || [], audit: (ops.audit || []).slice(0, 80), templates: ops.templates,
-      blacklist: ops.blacklist || {}, contacted_carts: ops.contacted_carts || {} }, cash, sync_queue: syncQueue, affiliate, reminders, alerts, stages: CONFIRMATION_STAGES, stage_counts: stageCounts, orders: orderRows,
+      blacklist: ops.blacklist || {}, contacted_carts: ops.contacted_carts || {},
+      recovery: recoveryCfg, recovery_carts: ops.recovery_carts || {} },
+    cash, sync_queue: syncQueue, affiliate, reminders, confirmation_queue: confirmationQueue, recovery, alerts, stages: CONFIRMATION_STAGES, stage_counts: stageCounts, orders: orderRows,
     ledger: { delivered_total: deliveredTotal, delivered_shipping: deliveredShipping,
       cash_to_collect: pendingCash, net_after_shipping: deliveredTotal - deliveredShipping },
     products: productRows, abandoned_carts: abandoned, analytics: { days, rates, top_products: topProducts, top_cities: topCities }, customers, low_stock: lowStock,
-    settings: { zones: COD_ZONES, free_shipping_threshold_mad: FREE_SHIPPING_THRESHOLD_MAD, stockdyali_shipping_included: true, affiliate_shipping_included: true, loyalty: LOYALTY,
+    settings: { zones: COD_ZONES, free_shipping_threshold_mad: FREE_SHIPPING_THRESHOLD_MAD, stockdyali_shipping_included: true, affiliate_shipping_included: true, loyalty: LOYALTY, recovery: recoveryCfg, storefront_url: storefrontUrl,
       promotions_note: "أكواد التخفيض: من Promotions في القائمة الجانبية (FREESHIP300 للتوصيل المجاني فوق 300)" } })
 }
 
@@ -363,9 +547,59 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
       ops.templates = { ...ops.templates, ...(body.templates || {}) }; log("templates_save", "")
       await saveOpsState(req.scope, ops); return res.json({ ok: true })
     }
-    if (action === "cart_contacted") {
-      ops.contacted_carts = ops.contacted_carts || {}; ops.contacted_carts[String(body.cart_id)] = new Date().toISOString()
-      log("cart_contacted", String(body.cart_id)); await saveOpsState(req.scope, ops); return res.json({ ok: true })
+    if (action === "cart_contacted" || action === "cart_recovery_status") {
+      const cartId = String(body.cart_id || "")
+      if (!cartId) return res.status(400).json({ message: "cart_id required" })
+      const status = ["contacted", "recovered", "pending"].includes(body.status) ? body.status : "contacted"
+      const at = new Date().toISOString()
+      ops.contacted_carts = ops.contacted_carts || {}
+      ops.recovery_carts = ops.recovery_carts || {}
+      if (status === "pending") {
+        delete ops.contacted_carts[cartId]
+        delete ops.recovery_carts[cartId]
+      } else {
+        if (status === "contacted") ops.contacted_carts[cartId] = at
+        ops.recovery_carts[cartId] = {
+          ...(ops.recovery_carts[cartId] || {}),
+          status,
+          by: actor,
+          ...(status === "contacted" ? { contacted_at: at } : { recovered_at: at }),
+        }
+      }
+      // Mirror onto cart metadata so the job/storefront see the same state.
+      try {
+        const cm: any = req.scope.resolve(Modules.CART)
+        const cart = await cm.retrieveCart(cartId).catch(() => null)
+        if (cart) {
+          await cm.updateCarts(cartId, {
+            metadata: {
+              ...(cart.metadata || {}),
+              recovery_status: status,
+              ...(status === "contacted" ? { recovery_contacted_at: at } : {}),
+              ...(status === "recovered" ? { recovery_recovered_at: at } : {}),
+            },
+          })
+        }
+      } catch { /* ops mark above is the source of truth */ }
+      log("cart_recovery_status", `${cartId} → ${status}`)
+      await saveOpsState(req.scope, ops); return res.json({ ok: true, cart_id: cartId, status })
+    }
+    if (action === "recovery_config_save" || action === "recovery_promo_ensure") {
+      if (action === "recovery_config_save") {
+        ops.recovery = sanitizeRecoveryConfig(body.recovery || {})
+        log("recovery_config", `${ops.recovery.code} ${ops.recovery.type} ${ops.recovery.value}`)
+        await saveOpsState(req.scope, ops)
+      }
+      const cfg = sanitizeRecoveryConfig(ops.recovery)
+      if (!cfg.enabled) return res.json({ ok: true, recovery: cfg, promo: null, note: "الاسترجاع طافي" })
+      try {
+        const promo = await ensureRecoveryPromo(req.scope, cfg)
+        log("recovery_promo", `${promo.code} ${promo.created ? "created" : "exists"}${promo.mismatch ? " mismatch" : ""}`)
+        await saveOpsState(req.scope, ops)
+        return res.json({ ok: true, recovery: cfg, promo })
+      } catch (e: any) {
+        return res.status(500).json({ ok: false, recovery: cfg, message: `promo: ${String(e?.message || e).slice(0, 200)}` })
+      }
     }
     return res.status(400).json({ message: "unknown action" })
   }

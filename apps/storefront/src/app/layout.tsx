@@ -23,6 +23,14 @@ export default async function RootLayout(props: {
       suppressHydrationWarning
     >
       <head>
+        {/* Apply saved theme before first paint (dark/light/auto):
+            no dark flash, and checkout (no nav toggle) honours it too. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var m=localStorage.getItem('lamsa_theme')||'dark';var e=m==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;document.documentElement.dataset.theme=e;document.documentElement.style.colorScheme=e}catch(_){}",
+          }}
+        />
         <link rel="ucp" href="/.well-known/ucp" />
         <link rel="manifest" href="/manifest.webmanifest" />
         <meta name="theme-color" content="#121216" />

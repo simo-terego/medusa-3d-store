@@ -181,7 +181,7 @@ const ImageGallery = ({
           <>
             <button
               type="button"
-              aria-label="Previous photo"
+              aria-label={strings.prevPhoto}
               onClick={() => go(safeIndex - 1)}
               className="absolute left-2 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-xl text-[#f2f2f2] hover:bg-[#ccff00] hover:text-black transition-colors"
             >
@@ -189,7 +189,7 @@ const ImageGallery = ({
             </button>
             <button
               type="button"
-              aria-label="Next photo"
+              aria-label={strings.nextPhoto}
               onClick={() => go(safeIndex + 1)}
               className="absolute right-2 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-xl text-[#f2f2f2] hover:bg-[#ccff00] hover:text-black transition-colors"
             >

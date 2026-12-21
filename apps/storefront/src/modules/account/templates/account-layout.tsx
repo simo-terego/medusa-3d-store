@@ -32,7 +32,7 @@ const AccountLayout: React.FC<AccountLayoutProps> = async ({
             </span>
           </div>
           <div>
-            <UnderlineLink href="/customer-service">
+            <UnderlineLink href="/contact">
               {strings.customerService}
             </UnderlineLink>
           </div>

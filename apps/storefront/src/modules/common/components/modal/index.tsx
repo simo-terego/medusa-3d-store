@@ -3,6 +3,7 @@ import { clx } from "@modules/common/components/ui"
 import React, { Fragment } from "react"
 
 import { ModalProvider, useModal } from "@lib/context/modal-context"
+import { useLocaleStrings } from "@lib/hooks/use-locale-strings"
 import X from "@modules/common/icons/x"
 
 type ModalProps = {
@@ -81,12 +82,13 @@ const Modal = ({
 
 const Title: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { close } = useModal()
+  const strings = useLocaleStrings()
 
   return (
     <Dialog.Title className="flex items-center justify-between">
       <div className="text-large-semi">{children}</div>
       <div>
-        <button onClick={close} data-testid="close-modal-button">
+        <button onClick={close} aria-label={strings.closeLabel} data-testid="close-modal-button">
           <X size={20} />
         </button>
       </div>

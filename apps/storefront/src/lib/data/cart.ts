@@ -612,19 +612,39 @@ export async function listCartOptions() {
   })
 }
 
-/** Landing-page order: fresh cart with only this product, then COD flow. */
+/**
+ * Landing-page order: fresh cart with only this product, then COD flow.
+ * Ad attribution (UTM + LP handle) is stored in cart metadata; Medusa's
+ * complete-cart workflow copies cart metadata onto the order, so the COD
+ * admin queue can show which campaign produced the order.
+ */
 export async function placeLpOrder(currentState: unknown, formData: FormData) {
   const variantId = String(formData.get("variant_id") || "")
   const quantity = Math.max(1, Number(formData.get("quantity") || 1))
   const countryCode = String(formData.get("country_code") || "ma")
   if (!variantId) return "generic"
+  const metadata: Record<string, string> = { source: "lp" }
+  for (const key of [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content",
+    "utm_term",
+    "lp_handle",
+  ]) {
+    const clean = String(formData.get(key) || "")
+      .replace(/[<>"'`]/g, "")
+      .trim()
+      .slice(0, 120)
+    if (clean) metadata[key] = clean
+  }
   try {
     const region = await getRegion(countryCode)
     if (!region) return "generic"
     const headers = { ...(await getAuthHeaders()) }
     const locale = await getLocale()
     const { cart } = await sdk.store.cart.create(
-      { region_id: region.id, locale: locale || undefined },
+      { region_id: region.id, locale: locale || undefined, metadata },
       {},
       headers
     )

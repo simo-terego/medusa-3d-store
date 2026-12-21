@@ -696,3 +696,45 @@ html[data-theme="light"] .cj-marquee-track b { color: #5a7300; }
 html[data-theme="light"] .lamsa-footer a { background: transparent !important; }
 html[data-theme="light"] body .lamsa-footer a { background-color: transparent !important; color: #3d3d46 !important; }
 html[data-theme="light"] body .lamsa-footer a:hover { color: #5a7300 !important; }
+
+/* Audit 2026-12-21: remaining light-mode remaps + hover/contrast safety.
+   Dark surfaces/text that had no light counterpart (sticky bar /95,
+   account nav, table headers, hero dots, progress track) turned
+   invisible or stayed black in light mode. */
+html[data-theme="light"] .bg-\[\#121216\]\/95 { background-color: rgba(255,255,255,.95) !important; }
+html[data-theme="light"] .bg-\[\#30303a\] { background-color: #dcdcd2 !important; }
+html[data-theme="light"] .bg-\[\#3a3a44\] { background-color: #c6c6ba !important; }
+html[data-theme="light"] .border-\[\#3a3a44\] { border-color: #c6c6ba !important; }
+html[data-theme="light"] .border-\[\#ccff00\]\/40 { border-color: rgba(143,179,0,.55) !important; }
+html[data-theme="light"] .border-\[\#ccff00\]\/50 { border-color: rgba(143,179,0,.65) !important; }
+html[data-theme="light"] .text-\[\#d4d4d4\],
+html[data-theme="light"] .text-\[\#d4d4d8\] { color: #3d3d46 !important; }
+html[data-theme="light"] .text-\[\#a3a3a3\],
+html[data-theme="light"] .text-\[\#8a8a94\] { color: #5c5c66 !important; }
+html[data-theme="light"] .hover\:bg-\[\#22222a\]:hover,
+html[data-theme="light"] .hover\:bg-\[\#262626\]:hover { background-color: #efefe8 !important; }
+html[data-theme="light"] .hover\:bg-\[\#55555f\]:hover { background-color: #8fb300 !important; }
+html[data-theme="light"] .hover\:text-\[\#f2f2f2\]:hover { color: #17171c !important; }
+html[data-theme="light"] .hover\:border-\[\#f2f2f2\]:hover { border-color: #17171c !important; }
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder { color: #6d6d78; }
+html[data-theme="light"] input:-webkit-autofill,
+html[data-theme="light"] textarea:-webkit-autofill,
+html[data-theme="light"] select:-webkit-autofill {
+  border: 1px solid #dcdcd2;
+  -webkit-text-fill-color: #17171c;
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset;
+}
+/* Volt hover must never paint text volt-on-volt / volt-on-green:
+   exact single-class bg and WhatsApp-green buttons keep dark text. */
+a[class="bg-[#ccff00]"]:hover,
+button[class="bg-[#ccff00]"]:hover,
+a[class*="bg-[#25D366]"]:hover,
+a[class*="bg-[#25d366]"]:hover,
+button[class*="bg-[#25D366]"]:hover,
+button[class*="bg-[#25d366]"]:hover { color: #121216 !important; }
+/* Floating labels follow the writing direction (RTL start, not left). */
+input:focus ~ label { left: auto; inset-inline-start: 0; }
+/* Visible keyboard focus everywhere (volt ring, darkened in light). */
+:focus-visible { outline: 2px solid #ccff00; outline-offset: 2px; }
+html[data-theme="light"] :focus-visible { outline-color: #5a7300; }

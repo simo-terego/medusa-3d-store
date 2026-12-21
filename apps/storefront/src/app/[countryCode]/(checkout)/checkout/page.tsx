@@ -3,10 +3,13 @@ import TrackEvent from "@modules/pixels/track-event"
 import CheckoutForm from "@modules/checkout/templates/checkout-form"
 import CheckoutSummary from "@modules/checkout/templates/checkout-summary"
 import { Metadata } from "next"
+import { getLocale } from "@lib/data/locale-actions"
+import { t } from "@lib/i18n"
 import { redirect } from "next/navigation"
 
-export const metadata: Metadata = {
-  title: "كمّل الطلب | لمسة — LAMSA",
+export async function generateMetadata(): Promise<Metadata> {
+  const strings = t(await getLocale())
+  return { title: `${strings.placeOrder} | ${strings.storeName}` }
 }
 
 export default async function Checkout(props: { params: Promise<{ countryCode: string }> }) {

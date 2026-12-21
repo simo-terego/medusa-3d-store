@@ -37,7 +37,7 @@ const Login = ({ setCurrentView }: Props) => {
             label={strings.email}
             name="email"
             type="email"
-            title="Enter a valid email address."
+            title={strings.email} dir="ltr"
             autoComplete="email"
             required
             data-testid="email-input"
