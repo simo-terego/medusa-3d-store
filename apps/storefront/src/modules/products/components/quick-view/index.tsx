@@ -1,7 +1,6 @@
 "use client"
 
 import { addToCart } from "@lib/data/cart"
-import { isFreeShippingProduct } from "@lib/cod"
 import { t } from "@lib/i18n"
 import { driveImageUrl } from "@lib/util/drive-image"
 import { notifyCartUpdated } from "@lib/util/cart-events"
@@ -212,23 +211,3 @@ export default function QuickView({
     </>
   )
 }
-
-export const toQuickViewProduct = (
-  product: any,
-  priceLabel: string,
-  isVariantInStock: (v: any) => boolean
-): QuickViewProduct => ({
-  title: product.title,
-  handle: product.handle,
-  priceLabel,
-  freeShipping: isFreeShippingProduct(product),
-  images: [
-    product.thumbnail,
-    ...(product.images?.map((i: any) => i.url) ?? []),
-  ].filter((u: any, i: number, a: any[]) => !!u && a.indexOf(u) === i),
-  variants: (product.variants ?? []).map((v: any) => ({
-    id: v.id,
-    title: v.title ?? "",
-    inStock: isVariantInStock(v),
-  })),
-})
