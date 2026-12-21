@@ -3,6 +3,7 @@ import { ChartBar } from "@medusajs/icons"
 import { Container, Heading, Text, Badge, Button, Input } from "@medusajs/ui"
 import { useEffect, useMemo, useState } from "react"
 import { FullWidthStyle, fullRoot, responsiveGrid } from "../../lib/full-width"
+import { printOrderDoc } from "../../lib/print-docs"
 
 type Lang = "ar" | "fr" | "en"
 const STAGES = ["new","calling","confirmed","ready_to_ship","dispatched","delivered","returned","cancelled"]
@@ -18,7 +19,7 @@ const T: Record<Lang, any> = {
     customers:"الزبناء", custOrders:"طلب", custDelivered:"توصل", spent:"خلّص", returns:"الإرجاعات", noReturns:"حتى إرجاع ما كاين 🎉",
     products:"المنتجات — الربح والصور", published:"منشور", draft:"مسودة", photos:"صور", needPhotos:"خاص بزاف ديال الصور", price:"ثمن", cost:"كلفة", margin:"هامش", commission:"عمولة", stock:"ستوك", lowStock:"تنبيه ستوك قليل",
     abandoned:"سلال متروكة", visitor:"زائر", product:"منتج", noAbandoned:"حتى سلة متروكة ما كاينة.", settings:"إعدادات COD", freeOver:"توصيل مجاني فوق", sdIncluded:"منتجات الأفيلييت (Stock Dyali + COD Outfit): التوصيل داخل في الثمن (0) ديما", loyalty:"الولاء: نقطة لكل", loyalty2:"نقطة = 10 د.م.",
-    bulk:"إجراءات جماعية", selected:"مختار", applyStage:"طبّق المرحلة", exportCsv:"تصدير CSV", printLabel:"اطبع ملصق", note:"ملاحظة", addNote:"زيد ملاحظة للطلب",
+    bulk:"إجراءات جماعية", selected:"مختار", applyStage:"طبّق المرحلة", exportCsv:"تصدير CSV", printLabel:"الملصق", printBon:"البون", printFacture:"الفاتورة", note:"ملاحظة", addNote:"زيد ملاحظة للطلب",
     tasks:"مهام اليوم", addTask:"زيد مهمة…", add:"زيد", templates:"قوالب واتساب", pay:"الدفع", fulfill:"التنفيذ", channel:"القناة", medusaDetails:"تفاصيل Medusa", codPay:"عند الاستلام", tplConfirm:"تأكيد", tplShipped:"تصيفط", tplDelivered:"توصل",
 affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)", affPending:"كنستنى يتصرف (تأكد/في الطريق)", affInConf:"في التأكيد", affLost:"ضاع في الإرجاع", affCancelled:"ضاع في الإلغاء", affBySource:"حسب المصدر", affByProduct:"حسب المنتج", affPerUnit:"ربح/قطعة", affUnits:"قطعة توصلات", affNote:"الربح كيتحسب غير ملي الطلب كيوصل. اللي تأكد ولا في الطريق هو اللي كنستناو يتصرف.", affUnknown:"قطع بلا عمولة معروفة",
     alertsTitle:"تنبيهات مباشرة", alertsNone:"حتى تنبيه ما كاين 🎉", alNew:"طلب جديد", alUnconf:"ما تأكدش", alOut:"سالا الستوك", alLow:"ستوك قليل", alCart:"سلة متروكة", hours:"ساعة", attempts:"محاولات",
@@ -32,7 +33,7 @@ affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)"
     customers:"Clients", custOrders:"commande(s)", custDelivered:"livrée(s)", spent:"payé", returns:"Retours", noReturns:"Aucun retour 🎉",
     products:"Produits — marge et photos", published:"Publié", draft:"Brouillon", photos:"photos", needPhotos:"il faut plus de photos", price:"Prix", cost:"Coût", margin:"Marge", commission:"Commission", stock:"Stock", lowStock:"Alerte stock faible",
     abandoned:"Paniers abandonnés", visitor:"Visiteur", product:"produit(s)", noAbandoned:"Aucun panier abandonné.", settings:"Réglages COD", freeOver:"Livraison gratuite dès", sdIncluded:"Affiliation (Stock Dyali + COD Outfit) : livraison incluse dans le prix (0)", loyalty:"Fidélité : 1 point par", loyalty2:"points = 10 DH",
-    bulk:"Actions groupées", selected:"sélectionné(s)", applyStage:"Appliquer l'étape", exportCsv:"Exporter CSV", printLabel:"Imprimer étiquette", note:"Note", addNote:"Ajouter une note",
+    bulk:"Actions groupées", selected:"sélectionné(s)", applyStage:"Appliquer l'étape", exportCsv:"Exporter CSV", printLabel:"Étiquette", printBon:"Bon", printFacture:"Facture", note:"Note", addNote:"Ajouter une note",
     tasks:"Tâches du jour", addTask:"Ajouter une tâche…", add:"Ajouter", templates:"Modèles WhatsApp", pay:"Paiement", fulfill:"Expédition", channel:"Canal", medusaDetails:"Détails Medusa", codPay:"à la livraison", tplConfirm:"Confirmation", tplShipped:"Expédié", tplDelivered:"Livré",
     affTitle:"Gains affiliation", affEarned:"Gagné (livré)", affPending:"En attente de paiement (confirmé/en route)", affInConf:"En confirmation", affLost:"Perdu en retours", affCancelled:"Perdu en annulations", affBySource:"Par source", affByProduct:"Par produit", affPerUnit:"Gain/pièce", affUnits:"pièces livrées", affNote:"Le gain ne compte qu'à la livraison. Confirmé/en route = en attente de paiement.", affUnknown:"pièces sans commission connue",
     alertsTitle:"Alertes en direct", alertsNone:"Aucune alerte 🎉", alNew:"Nouvelle commande", alUnconf:"Non confirmée", alOut:"Rupture de stock", alLow:"Stock faible", alCart:"Panier abandonné", hours:"h", attempts:"tentatives",
@@ -46,7 +47,7 @@ affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)"
     customers:"Customers", custOrders:"order(s)", custDelivered:"delivered", spent:"paid", returns:"Returns", noReturns:"No returns 🎉",
     products:"Products — margin & photos", published:"Published", draft:"Draft", photos:"photos", needPhotos:"needs more photos", price:"Price", cost:"Cost", margin:"Margin", commission:"Commission", stock:"Stock", lowStock:"Low stock alert",
     abandoned:"Abandoned carts", visitor:"Visitor", product:"item(s)", noAbandoned:"No abandoned carts.", settings:"COD settings", freeOver:"Free shipping over", sdIncluded:"Affiliate (Stock Dyali + COD Outfit): delivery included in price (0)", loyalty:"Loyalty: 1 point per", loyalty2:"points = 10 MAD",
-    bulk:"Bulk actions", selected:"selected", applyStage:"Apply stage", exportCsv:"Export CSV", printLabel:"Print label", note:"Note", addNote:"Add order note",
+    bulk:"Bulk actions", selected:"selected", applyStage:"Apply stage", exportCsv:"Export CSV", printLabel:"Label", printBon:"Receipt", printFacture:"Invoice", note:"Note", addNote:"Add order note",
     tasks:"Today's tasks", addTask:"Add a task…", add:"Add", templates:"WhatsApp templates", pay:"Payment", fulfill:"Fulfillment", channel:"Channel", medusaDetails:"Medusa details", codPay:"cash on delivery", tplConfirm:"Confirm", tplShipped:"Shipped", tplDelivered:"Delivered",
     affTitle:"Affiliate profit", affEarned:"Earned (delivered)", affPending:"Awaiting payout (confirmed/on the way)", affInConf:"In confirmation", affLost:"Lost in returns", affCancelled:"Lost in cancellations", affBySource:"By source", affByProduct:"By product", affPerUnit:"Profit/unit", affUnits:"units delivered", affNote:"Profit counts only when delivered. Confirmed/on the way = awaiting payout.", affUnknown:"units with unknown commission",
     alertsTitle:"Live alerts", alertsNone:"No alerts 🎉", alNew:"New order", alUnconf:"Unconfirmed", alOut:"Out of stock", alLow:"Low stock", alCart:"Abandoned cart", hours:"h", attempts:"attempts",
@@ -165,11 +166,10 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
     const csv = rows.map(r=>r.map((c:any)=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n")
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"})); a.download = "casa-jemla-cod-orders.csv"; a.click()
   }
-  const printLabel = (o:any) => {
-    const w = window.open("", "_blank"); if (!w) return
-    w.document.write(`<html dir="rtl"><body style="font-family:sans-serif;padding:24px"><h1>LAMSA — #${o.display_id}</h1><h2>${o.name||""}</h2><p style="font-size:22px">${o.phone||""} · ${o.city||""}</p><p>${(o.items||[]).join("<br>")}</p><h2>الدفع عند الاستلام: ${money(o.total)}</h2><script>window.print()</script></body></html>`)
-    w.document.close()
-  }
+  const docOrder = (o:any) => ({ display_id:o.display_id, created_at:o.created_at, name:o.name, phone:o.phone, city:o.city,
+    address:o.address, quartier:o.quartier, notes:o.notes, total:o.total, shipping:o.shipping,
+    items:(o.item_details?.length ? o.item_details : (o.items||[]).map((x:string)=>({title:x,quantity:1,unit_price:0})))
+      .map((i:any)=>({ title:i.title, quantity:i.quantity, unit_price:i.unit_price })) })
   if (err && !data) return <Container dir={dir}><Heading>{t.error}</Heading><Text>{err}</Text><Button onClick={load}>{t.retry}</Button></Container>
   if (!data) return <Container dir={dir}><Text>{t.loading}</Text></Container>
   const today = new Date().toDateString()
@@ -514,7 +514,10 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
                 </select>
                 <Button size="small" variant="secondary" disabled={busy===o.id} onClick={()=>update(o.id,{ call_attempts:o.call_attempts+1 })}>{t.called} ({o.call_attempts})</Button>
                 <Button size="small" variant="secondary" onClick={()=>{ const n=window.prompt(t.addNote, o.notes||""); if(n!==null) update(o.id,{ notes:n }) }}>{t.note}</Button>
-                <Button size="small" variant="secondary" onClick={()=>printLabel(o)}>{t.printLabel}</Button>
+                <Button size="small" variant="secondary" onClick={()=>printOrderDoc(docOrder(o),"bon",lang)}>{t.printBon}</Button>
+                <Button size="small" variant="secondary" onClick={()=>printOrderDoc(docOrder(o),"facture",lang)}>{t.printFacture}</Button>
+                <Button size="small" variant="secondary" onClick={()=>printOrderDoc(docOrder(o),"label100",lang)}>{t.printLabel} 100×150</Button>
+                <Button size="small" variant="secondary" onClick={()=>printOrderDoc(docOrder(o),"label80",lang)}>{t.printLabel} 80</Button>
                 {!!o.phone && <a href={`tel:${o.phone}`}><Button size="small" variant="secondary">{t.call}</Button></a>}
                 {!!o.phone && <a href={wa(o.phone, stageMsg(t,o))} target="_blank" rel="noreferrer"><Button size="small" style={{ background:"#22c55e", color:"#fff" }}>{t.whatsapp}</Button></a>}
               </div>

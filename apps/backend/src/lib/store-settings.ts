@@ -18,6 +18,7 @@ export const DEFAULT_SETTINGS: Record<string, any> = {
   meta_pixel_id: "",
   google_tag_id: "",
   tiktok_pixel_id: "",
+  seller_name: "", seller_address: "", seller_ice: "", seller_rc: "", seller_tva_id: "", seller_tva_rate: 0,
 }
 
 export async function getSettings(scope: any) {
