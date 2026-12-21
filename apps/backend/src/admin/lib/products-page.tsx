@@ -102,7 +102,7 @@ export const ProductsPage = () => {
         body: JSON.stringify({ action, ids: [...selected] }) })
       const j = await r.json().catch(() => ({}))
       if (!r.ok) throw new Error(j.message || String(r.status))
-      setBulkMsg(`${t.bulkDone} (${j.count})`)
+      setBulkMsg(j.message_ar || `${t.bulkDone} (${j.count})`)
       setSelected(new Set()); setConfirmDelete(false); load()
     } catch (e: any) { setBulkMsg(String(e?.message || e)) } finally { setBulkBusy(false) }
   }
