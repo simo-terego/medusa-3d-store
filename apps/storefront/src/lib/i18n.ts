@@ -168,7 +168,7 @@ const strings = {
     viewAll: "Tout voir",
     allProducts: "Tous les produits",
     addToCart: "Ajouter au panier",
-    bundlesTitle: "Packs économies 🎁", bundlesText: "Prenez deux articles ensemble et économisez 30 MAD, livraison incluse.", bundleSave: "Économisez", bundleInsteadOf: "au lieu de", bundleAdd: "Ajouter le pack", bundleBuy: "Acheter le pack", quickView: "Aperçu rapide", orderNowShort: "Commander", currencyMad: "MAD",
+    bundlesTitle: "Packs économies 🎁", bundlesText: "Prenez deux articles ensemble et économisez 30 DH, livraison incluse.", bundleSave: "Économisez", bundleInsteadOf: "au lieu de", bundleAdd: "Ajouter le pack", bundleBuy: "Acheter le pack", quickView: "Aperçu rapide", orderNowShort: "Commander", currencyMad: "DH",
     buyNow: "Acheter maintenant",
     addedToCart: "Ajouté au panier ✓",
     inStock: "En stock",

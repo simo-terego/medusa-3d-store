@@ -23,12 +23,12 @@ const Hero = async () => {
     name: p.name[lang],
     tagline: p.tagline[lang],
     sub: p.sub[lang],
-    price: lang === "ar" ? `${p.price} د.م.` : `${p.price} MAD`,
+    price: lang === "ar" ? `${p.price} د.م.` : lang === "fr" ? `${p.price} DH` : `${p.price} MAD`,
     cta:
       lang === "ar"
         ? `اطلب دابا — ${p.price} د.م.`
         : lang === "fr"
-          ? `Commander — ${p.price} MAD`
+          ? `Commander — ${p.price} DH`
           : `Order now — ${p.price} MAD`,
     img: p.img,
     href: `/products/${p.handle}`,

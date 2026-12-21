@@ -146,7 +146,7 @@ export default function LpForm({
       <div className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3">
         <span className="text-white/70">{t.total}</span>
         <strong className="text-2xl text-[#ccff00]">
-          {((variant?.price || 0) * qty).toLocaleString("fr-MA")} د.م.
+          {((variant?.price || 0) * qty).toLocaleString("fr-MA")} {t.currencyMad}
         </strong>
       </div>
       {!!message && <p className="text-red-400">{t.error}</p>}

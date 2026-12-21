@@ -111,7 +111,7 @@ const SearchPanel = ({
                     </span>
                     {p.price_mad != null && (
                       <span className="shrink-0 font-black text-[#ccff00]">
-                        {p.price_mad.toLocaleString("fr-MA")} د.م.
+                        {p.price_mad.toLocaleString("fr-MA")} {strings.currencyMad}
                       </span>
                     )}
                   </LocalizedClientLink>

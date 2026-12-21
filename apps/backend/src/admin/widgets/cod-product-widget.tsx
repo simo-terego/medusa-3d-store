@@ -8,12 +8,13 @@ const L: any = {
 const CodProductWidget = ({ data }: any) => {
   const lang = (typeof localStorage !== "undefined" && localStorage.getItem("cod_admin_lang")) || "ar"
   const t = L[lang] || L.ar
+  const cur = lang === "fr" ? "DH" : lang === "en" ? "MAD" : "د.م."
   const photos = data?.images?.length || 0
   return (
     <Container dir={t.dir}>
       <Heading level="h2">{t.title}</Heading>
       <Text>{t.photos}: {photos} {photos < 3 ? t.need : "✅"}</Text>
-      <Text>{t.cost}: {data?.metadata?.cost_mad ?? "-"} د.م. · {t.commission}: {data?.metadata?.commission_mad ?? data?.metadata?.commission ?? "-"} د.م. · {t.supplier}: {data?.metadata?.supplier || data?.metadata?.source || "-"}</Text>
+      <Text>{t.cost}: {data?.metadata?.cost_mad ?? "-"} {cur} · {t.commission}: {data?.metadata?.commission_mad ?? data?.metadata?.commission ?? "-"} {cur} · {t.supplier}: {data?.metadata?.supplier || data?.metadata?.source || "-"}</Text>
     </Container>
   )
 }

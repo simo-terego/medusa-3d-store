@@ -5,7 +5,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import { t } from "@lib/i18n"
 import { liveFetch, viewedIds, type LiveProduct } from "@lib/live-client"
 
-function Card({ p, badge }: { p: LiveProduct & { count?: number }; badge?: string }) {
+function Card({ p, badge, currency = "د.م." }: { p: LiveProduct & { count?: number }; badge?: string; currency?: string }) {
   return (
     <LocalizedClientLink
       href={`/products/${p.handle}`}
@@ -24,7 +24,7 @@ function Card({ p, badge }: { p: LiveProduct & { count?: number }; badge?: strin
       </div>
       <p className="mt-2 line-clamp-2 min-h-10 text-sm font-semibold leading-snug text-[#f2f2f2]">{p.title}</p>
       {p.price_mad != null && (
-        <p className="mt-1 font-black text-[#ccff00]">{p.price_mad.toLocaleString("fr-MA")} د.م.</p>
+        <p className="mt-1 font-black text-[#ccff00]">{p.price_mad.toLocaleString("fr-MA")} {currency}</p>
       )}
     </LocalizedClientLink>
   )
@@ -73,7 +73,7 @@ export default function LiveSections({ currentLocale }: { currentLocale?: string
           <h2 className="mb-4 text-2xl font-black text-[#f2f2f2]">{s.trendingNow}</h2>
           <div className="grid grid-cols-2 gap-3 medium:grid-cols-4">
             {trending.map((p) => (
-              <Card key={p.id} p={p} badge={`👁 ${p.count}`} />
+              <Card currency={s.currencyMad} key={p.id} p={p} badge={`👁 ${p.count}`} />
             ))}
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function LiveSections({ currentLocale }: { currentLocale?: string
           <h2 className="mb-4 text-2xl font-black text-[#f2f2f2]">{s.forYou}</h2>
           <div className="grid grid-cols-2 gap-3 medium:grid-cols-4">
             {recs.map((p) => (
-              <Card key={p.id} p={p} badge={p.free_shipping ? s.freeShipping : undefined} />
+              <Card currency={s.currencyMad} key={p.id} p={p} badge={p.free_shipping ? s.freeShipping : undefined} />
             ))}
           </div>
         </div>

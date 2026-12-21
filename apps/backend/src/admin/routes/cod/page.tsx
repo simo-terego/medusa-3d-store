@@ -56,7 +56,8 @@ affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)"
     msgShipped:(n:string,id:any)=>`Hi ${n}, order #${id} shipped, arrives in 24–48h. Cash on delivery.`,
     msgDelivered:(n:string)=>`Hi ${n}, thanks for trusting LAMSA!` },
 }
-const money = (n: any) => `${Number(n || 0).toLocaleString("fr-MA", { maximumFractionDigits: 0 })} د.م.`
+let CUR = "د.م."
+const money = (n: any) => `${Number(n || 0).toLocaleString("fr-MA", { maximumFractionDigits: 0 })} ${CUR}`
 const card: React.CSSProperties = { border:"1px solid rgba(128,128,128,.25)", borderRadius:14, padding:16, background:"rgba(128,128,128,.06)" }
 const grid = responsiveGrid
 const SECTION: Record<string, Record<Lang,[string,string]>> = {
@@ -126,7 +127,7 @@ const LivePanel = ({ lang }: { lang: Lang }) => {
 const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
   const show = (...xs: string[]) => xs.includes(section)
   const [lang, setLang] = useState<Lang>(() => (typeof localStorage !== "undefined" && (localStorage.getItem("cod_admin_lang") as Lang)) || "ar")
-  const t = T[lang]; const dir = lang === "ar" ? "rtl" : "ltr"
+  const t = T[lang]; CUR = lang === "ar" ? "د.م." : lang === "fr" ? "DH" : "MAD"; const dir = lang === "ar" ? "rtl" : "ltr"
   useEffect(() => { const on = (e:any) => { if (["ar","fr","en"].includes(e.detail)) setLang(e.detail) }; window.addEventListener("lamsa-lang", on); return () => window.removeEventListener("lamsa-lang", on) }, [])
   const [data, setData] = useState<any>(null); const [err, setErr] = useState("")
   const [q, setQ] = useState(""); const [stageFilter, setStageFilter] = useState("all"); const [busy, setBusy] = useState("")
@@ -600,7 +601,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
           <Heading level="h2">{t.settings}</Heading>
           <div style={{ display:"grid", gap:6, marginTop:12 }}>
             {data.settings.zones.map((z:any)=>(<div key={z.code} style={{ display:"flex", justifyContent:"space-between" }}><Text size="small">{z.name}</Text><strong>{money(z.feeMad)}</strong></div>))}
-            <Text size="small">{t.freeOver} {money(data.settings.free_shipping_threshold_mad)} · {t.loyalty} {data.settings.loyalty.earnMadPerPoint} د.م.، {data.settings.loyalty.pointsPer10Mad} {t.loyalty2}</Text>
+            <Text size="small">{t.freeOver} {money(data.settings.free_shipping_threshold_mad)} · {t.loyalty} {money(data.settings.loyalty.earnMadPerPoint)}، {data.settings.loyalty.pointsPer10Mad} {t.loyalty2}</Text>
             <Text size="small">{t.sdIncluded}</Text>
             <Text size="small">{data.settings.promotions_note}</Text>
           </div>

@@ -143,7 +143,7 @@ export default function TrackPage() {
                   {t.order} #{o.display_id} · {o.name_masked} · {o.city}
                 </strong>
                 <span className="font-black text-[#ccff00]">
-                  {t.total}: {Number(o.total).toLocaleString("fr-MA")} د.م.
+                  {t.total}: {Number(o.total).toLocaleString("fr-MA")} {t.currencyMad}
                 </span>
               </div>
               <p className="mt-1 text-sm opacity-75">{o.items.join("، ")}</p>
