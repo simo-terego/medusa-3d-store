@@ -530,3 +530,32 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
 @media (prefers-reduced-motion: reduce) {
   .cj-rail-info { animation: none; }
 }
+
+/* Gentle pendulum swing + background mouse parallax (Simo 2026-12-21,
+   inspired by viral hanging-rack hero). Swing rotates the garment image
+   around the hanger pivot only — no spin, no width compression.
+   Parallax moves glow/watermark via --px/--py set from pointermove. */
+.cj-rail { --px: 0; --py: 0; }
+@keyframes cj-swing {
+  from { transform: rotate(-1.15deg); }
+  to { transform: rotate(1.15deg); }
+}
+.cj-rail-img {
+  animation: cj-swing var(--sway-dur, 5s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+  transform-origin: 50% -10px;
+  will-change: transform;
+}
+.cj-rope-hover .cj-rail-img,
+.cj-rail-spot .cj-rail-img { animation-play-state: paused; }
+.cj-rail-glow {
+  transform: translate(calc(-50% + var(--px) * 36px), calc(var(--py) * 18px));
+  transition: left .8s cubic-bezier(.22,1,.36,1), transform .35s ease-out;
+}
+.cj-rail-watermark {
+  transform: translate(calc(-50% + var(--px) * -26px), calc(var(--py) * -14px));
+  transition: transform .45s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cj-rail-img { animation: none; }
+  .cj-rail-glow, .cj-rail-watermark { transform: translateX(-50%); transition: none; }
+}

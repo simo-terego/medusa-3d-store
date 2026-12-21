@@ -60,6 +60,26 @@ export default function HeroClient({
   // Two-stage (Simo): hover grows a little only; click grows more + info
   const [hover, setHover] = useState<number | null>(null)
   const drag = useRef<{ x: number; id: number } | null>(null)
+  const railRef = useRef<HTMLDivElement>(null)
+  const raf = useRef(0)
+  // Background parallax: mouse only, CSS vars, no re-render (light)
+  const parallax = useCallback((e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || !railRef.current) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const el = railRef.current
+    const r = el.getBoundingClientRect()
+    const px = (e.clientX - r.left) / r.width - 0.5
+    const py = (e.clientY - r.top) / r.height - 0.5
+    cancelAnimationFrame(raf.current)
+    raf.current = requestAnimationFrame(() => {
+      el.style.setProperty("--px", px.toFixed(3))
+      el.style.setProperty("--py", py.toFixed(3))
+    })
+  }, [])
+  const parallaxReset = useCallback(() => {
+    railRef.current?.style.setProperty("--px", "0")
+    railRef.current?.style.setProperty("--py", "0")
+  }, [])
   const slide = slides[active]
 
   const go = useCallback(
@@ -114,6 +134,8 @@ export default function HeroClient({
 
       <div onMouseLeave={() => setHover(null)}>
       <div
+        ref={railRef}
+        onPointerMove={parallax}
         className={`cj-rail${spot !== null ? " cj-rail-has-spot" : ""}`}
         dir="ltr"
         role="region"
@@ -121,7 +143,10 @@ export default function HeroClient({
         aria-label={featured}
         tabIndex={0}
         onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
+        onMouseLeave={() => {
+          setPaused(false)
+          parallaxReset()
+        }}
         onFocus={() => setPaused(true)}
         onBlur={() => {
           setPaused(false)
@@ -167,7 +192,8 @@ export default function HeroClient({
                 opacity: spot !== null && !isSpot ? 0.1 : hover !== null && hover !== i && spot === null ? 0.62 : 1,
                 transformOrigin:
                   i === 0 ? "18% 0" : i === n - 1 ? "82% 0" : "50% 0",
-                ["--sway-delay" as string]: `${(i % 5) * 0.7}s`,
+                ["--sway-delay" as string]: `${-(i * 0.83).toFixed(2)}s`,
+                ["--sway-dur" as string]: `${(4.6 + (i % 4) * 0.55).toFixed(2)}s`,
               }}
             >
               <span className="cj-rail-hook" aria-hidden="true" />
