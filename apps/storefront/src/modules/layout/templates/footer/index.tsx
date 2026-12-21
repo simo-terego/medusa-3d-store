@@ -29,7 +29,7 @@ export default async function Footer() {
   ]
 
   return (
-    <footer className="border-t border-[#30303a] bg-[#0c0c0f] w-full">
+    <footer className="lamsa-footer border-t border-[#30303a] bg-[#0c0c0f] w-full">
       <div className="content-container flex flex-col w-full">
         <div className="flex flex-col gap-y-10 md:flex-row items-start justify-between py-14">
           <div className="max-w-xs">

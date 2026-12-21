@@ -636,3 +636,19 @@ html[data-theme="light"] body .bg-\[\#0c0c0f\] { background-color: #ccff00 !impo
 html[data-theme="light"] body .bg-\[\#0c0c0f\] p,
 html[data-theme="light"] body .bg-\[\#0c0c0f\] span { color: #121216 !important; }
 html[data-theme="light"] body .bg-\[\#0c0c0f\] a { background-color: #121216 !important; color: #ccff00 !important; }
+
+/* Calm premium light palette (Simo 2026-12-21): no flashy volt
+   bands, no black highlight behind text. Volt = small accents only. */
+html[data-theme="light"] body .bg-\[\#0c0c0f\] { background-color: #f0efe9 !important; }
+html[data-theme="light"] .lamsa-announce { background-color: #eef3d8 !important; border-color: #dde3c4 !important; }
+html[data-theme="light"] .lamsa-announce p,
+html[data-theme="light"] .lamsa-announce span { color: #3d4423 !important; }
+html[data-theme="light"] .lamsa-announce a {
+  background-color: #5a7300 !important; color: #ffffff !important;
+}
+html[data-theme="light"] .lamsa-footer {
+  background-color: #f0efe9 !important; border-color: #dcdcd2 !important; color: #17171c !important;
+}
+html[data-theme="light"] .lamsa-footer * { color: #3d3d46 !important; }
+html[data-theme="light"] .lamsa-footer a:hover { color: #5a7300 !important; }
+html[data-theme="light"] .lamsa-footer .text-\[\#ccff00\] { color: #5a7300 !important; }

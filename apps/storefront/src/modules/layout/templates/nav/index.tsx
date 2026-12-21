@@ -26,7 +26,7 @@ export default async function Nav() {
   return (
     <div className="sticky top-0 inset-x-0 z-50 group">
       {/* Top COD bar, like jemlaenligne */}
-      <div className="bg-[#0c0c0f] border-b border-[#30303a] text-xs text-[#f2f2f2]">
+      <div className="lamsa-announce bg-[#0c0c0f] border-b border-[#30303a] text-xs text-[#f2f2f2]">
         <div className="content-container relative flex items-center justify-center py-1">
           <span className="hidden small:block absolute start-6 text-[#a7a7b3]" dir="ltr">DH · MAD</span>
           <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center whitespace-nowrap">
