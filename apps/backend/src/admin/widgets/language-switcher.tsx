@@ -11,6 +11,7 @@ const LANGS = [
 
 const SIDEBAR_CSS = `
 nav.py-3 a svg { width: 18px; height: 18px; flex: none; }
+a[href="/app/settings"] { display: none !important; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/orders"]) { display: none !important; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-power"]) { display: none !important; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/products"]) { display: none !important; }
