@@ -1,6 +1,7 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { Modules, ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { COD_ZONES, FREE_SHIPPING_THRESHOLD_MAD, LOYALTY, CONFIRMATION_STAGES } from "../../../lib/cod-config"
+import { myPerms } from "../../../lib/roles"
 
 
 const sourceBrand = (md: any): string => {
@@ -21,6 +22,9 @@ const profitOf = (p: any, price: number | null): number | null => {
 
 /** COD admin API (like cod/Bagisto): pipeline, cash ledger, abandoned carts, product helpers. */
 export async function GET(req: MedusaRequest, res: MedusaResponse) {
+  const me = await myPerms(req.scope, req)
+  if (!["dashboard","orders","alerts","profits","analytics","customers","products_stock","sync"].some((m) => (me.perms[m] ?? 0) >= 1))
+    return res.status(403).json({ message: "permission denied" })
   const orderModule: any = req.scope.resolve(Modules.ORDER)
   const cartModule: any = req.scope.resolve(Modules.CART)
   const productModule: any = req.scope.resolve(Modules.PRODUCT)
@@ -210,6 +214,8 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 }
 
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
+  const me = await myPerms(req.scope, req)
+  if ((me.perms.orders ?? 0) < 2) return res.status(403).json({ message: "permission denied: orders" })
   const { order_id, order_ids, stage, call_attempts, notes, mark_sync } = (req.body || {}) as any
   if (mark_sync && (order_id || (Array.isArray(order_ids) && order_ids.length))) {
     const om: any = req.scope.resolve(Modules.ORDER)

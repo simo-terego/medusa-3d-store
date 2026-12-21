@@ -1,6 +1,6 @@
 import { defineWidgetConfig } from "@medusajs/admin-sdk"
 import { useTranslation } from "react-i18next"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 
 const LANGS = [
   { code: "ar", label: "العربية" },
@@ -14,23 +14,35 @@ nav.py-3 a svg { width: 18px; height: 18px; flex: none; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/orders"]) { display: none !important; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod"]) { order: 1; }
 nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-orders"]) { order: 2; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-alerts"]) { order: 3; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-profits"]) { order: 4; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-products"]) { order: 5; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-customers"]) { order: 6; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-analytics"]) { order: 7; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-sync"]) { order: 8; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/store-settings"]) { order: 9; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/pixels"]) { order: 10; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/products"]) { order: 11; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/inventory"]) { order: 12; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/customers"]) { order: 13; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/promotions"]) { order: 14; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/price-lists"]) { order: 15; }
-nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/settings"]) { order: 16; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-pos"]) { order: 3; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-alerts"]) { order: 4; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-profits"]) { order: 5; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-products"]) { order: 6; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-customers"]) { order: 7; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-analytics"]) { order: 8; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-sync"]) { order: 9; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/store-settings"]) { order: 10; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/pixels"]) { order: 11; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/cod-roles"]) { order: 12; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/products"]) { order: 13; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/inventory"]) { order: 14; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/customers"]) { order: 15; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/promotions"]) { order: 16; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/price-lists"]) { order: 17; }
+nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/settings"]) { order: 18; }
 `
 
+const HREF_MODULE: Record<string,string> = { cod:"dashboard", "cod-orders":"orders", "cod-pos":"pos", "cod-alerts":"alerts", "cod-profits":"profits", "cod-products":"products_stock", "cod-customers":"customers", "cod-analytics":"analytics", "cod-sync":"sync", "store-settings":"store_settings", pixels:"pixels", "cod-roles":"roles", products:"medusa_products", inventory:"inventory", customers:"medusa_customers", promotions:"promotions", "price-lists":"price_lists", settings:"settings" }
 const LanguageSwitcher = () => {
+  const [hideCss, setHideCss] = useState("")
+  useEffect(() => {
+    fetch("/admin/roles", { credentials: "include" }).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d?.me || d.me.full) return
+      try { localStorage.setItem("lamsa_perms", JSON.stringify(d.me.perms)) } catch {}
+      setHideCss(Object.entries(HREF_MODULE).filter(([,m]) => (d.me.perms[m] ?? 0) < 1)
+        .map(([h]) => `nav.py-3 div.flex.flex-col > div:has(> div.w-full > a[href="/app/${h}"]) { display: none !important; }`).join("\n"))
+    }).catch(() => {})
+  }, [])
   const { i18n } = useTranslation()
   const current = (i18n.language || "ar").slice(0, 2)
 
@@ -56,7 +68,7 @@ const LanguageSwitcher = () => {
 
   return (
     <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
-      <style>{SIDEBAR_CSS}</style>
+      <style>{SIDEBAR_CSS + hideCss}</style>
       {LANGS.map((l) => (
         <button
           key={l.code}
