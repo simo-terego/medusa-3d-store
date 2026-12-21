@@ -7,9 +7,9 @@ import { printOrderDoc } from "../../lib/print-docs"
 
 type Lang = "ar" | "fr" | "en"
 const T: Record<Lang, any> = {
-  ar: { title: "نقطة البيع POS", sub: "بيع في المحل: منتجات، سلة، دفع، فاتورة ووردية كاشير — كلشي مباشر.", live: "مباشر", search: "قلّب بالاسم، SKU ولا الباركود…", all: "الكل", cart: "السلة", empty: "السلة خاوية — كليكي على منتج", subtotal: "المجموع", cartDisc: "خصم السلة %", total: "المجموع النهائي", customer: "الزبون (اختياري)", name: "الاسم", phone: "الهاتف", city: "المدينة", notes: "ملاحظة", cash: "نقداً", cod: "عند الاستلام", card: "بطاقة (مسجلة)", received: "المبلغ المستلم", change: "الصرف", checkout: "أكّد البيع", hold: "علّق السلة", held: "سلال معلقة", resume: "كمّل", clear: "فرّغ", lineDisc: "خصم", shift: "وردية الكاشير", openShift: "افتح الوردية", startCash: "النقد في البداية", cashier: "الكاشير", closeShift: "سد الوردية", counted: "النقد المحسوب", expected: "المتوقع في الصندوق", diff: "الفرق", salesToday: "مبيعات POS اليوم", history: "آخر مبيعات POS", refund: "إرجاع/استرجاع", receipt: "الفاتورة", print: "اطبع البون", facture: "الفاتورة", label: "الملصق", waReceipt: "فاتورة واتساب", thanks: "شكراً على ثقتكم — لمسة", order: "طلب", noShift: "ما كاينة وردية مفتوحة", openSince: "مفتوحة من", sales: "بيع", stock: "ستوك", loading: "كنحمّل POS…", err: "وقع مشكل", done: "تم البيع", pickSize: "ختار المقاس" },
-  fr: { title: "Point de vente POS", sub: "Vente en boutique : produits, panier, paiement, reçu et session caisse — en direct.", live: "En direct", search: "Rechercher nom, SKU ou code-barres…", all: "Tout", cart: "Panier", empty: "Panier vide — cliquez un produit", subtotal: "Sous-total", cartDisc: "Remise panier %", total: "Total", customer: "Client (optionnel)", name: "Nom", phone: "Téléphone", city: "Ville", notes: "Note", cash: "Espèces", cod: "À la livraison", card: "Carte (enregistrée)", received: "Montant reçu", change: "Monnaie", checkout: "Valider la vente", hold: "Mettre en attente", held: "Paniers en attente", resume: "Reprendre", clear: "Vider", lineDisc: "Remise", shift: "Session caisse", openShift: "Ouvrir la session", startCash: "Fonds de caisse", cashier: "Caissier", closeShift: "Fermer la session", counted: "Espèces comptées", expected: "Attendu en caisse", diff: "Écart", salesToday: "Ventes POS du jour", history: "Dernières ventes POS", refund: "Retour/remboursement", receipt: "Reçu", print: "Imprimer le bon", facture: "Facture", label: "Étiquette", waReceipt: "Reçu WhatsApp", thanks: "Merci de votre confiance — LAMSA", order: "Commande", noShift: "Aucune session ouverte", openSince: "Ouverte depuis", sales: "vente(s)", stock: "Stock", loading: "Chargement POS…", err: "Un problème est survenu", done: "Vente terminée", pickSize: "Choisir la taille" },
-  en: { title: "Point of Sale POS", sub: "In-store selling: products, cart, payment, receipt and cashier shift — live.", live: "Live", search: "Search name, SKU or barcode…", all: "All", cart: "Cart", empty: "Cart is empty — tap a product", subtotal: "Subtotal", cartDisc: "Cart discount %", total: "Total", customer: "Customer (optional)", name: "Name", phone: "Phone", city: "City", notes: "Note", cash: "Cash", cod: "Cash on delivery", card: "Card (recorded)", received: "Amount received", change: "Change", checkout: "Complete sale", hold: "Hold cart", held: "Held carts", resume: "Resume", clear: "Clear", lineDisc: "Discount", shift: "Cashier shift", openShift: "Open shift", startCash: "Starting cash", cashier: "Cashier", closeShift: "Close shift", counted: "Counted cash", expected: "Expected in drawer", diff: "Difference", salesToday: "POS sales today", history: "Recent POS sales", refund: "Return/refund", receipt: "Receipt", print: "Print receipt", facture: "Invoice", label: "Label", waReceipt: "WhatsApp receipt", thanks: "Thanks for trusting LAMSA", order: "Order", noShift: "No open shift", openSince: "Open since", sales: "sale(s)", stock: "Stock", loading: "Loading POS…", err: "Something went wrong", done: "Sale complete", pickSize: "Pick size" },
+  ar: { title: "نقطة البيع POS", sub: "بيع في المحل: منتجات، سلة، دفع، فاتورة ووردية كاشير — كلشي مباشر.", live: "مباشر", search: "قلّب بالاسم، SKU ولا الباركود…", all: "الكل", cart: "السلة", empty: "السلة خاوية — كليكي على منتج", subtotal: "المجموع", cartDisc: "خصم السلة %", total: "المجموع النهائي", customer: "الزبون (اختياري)", name: "الاسم", phone: "الهاتف", city: "المدينة", notes: "ملاحظة", cash: "نقداً", cod: "عند الاستلام", card: "بطاقة (مسجلة)", received: "المبلغ المستلم", change: "الصرف", checkout: "أكّد البيع", hold: "علّق السلة", held: "سلال معلقة", resume: "كمّل", clear: "فرّغ", lineDisc: "خصم", shift: "وردية الكاشير", openShift: "افتح الوردية", startCash: "النقد في البداية", cashier: "الكاشير", closeShift: "سد الوردية", counted: "النقد المحسوب", expected: "المتوقع في الصندوق", diff: "الفرق", salesToday: "مبيعات POS اليوم", history: "آخر مبيعات POS", refund: "إرجاع/استرجاع", receipt: "الفاتورة", print: "اطبع البون", facture: "الفاتورة", label: "الملصق", waReceipt: "فاتورة واتساب", thanks: "شكراً على ثقتكم — لمسة", order: "طلب", noShift: "ما كاينة وردية مفتوحة", openSince: "مفتوحة من", sales: "بيع", stock: "ستوك", loading: "كنحمّل POS…", err: "وقع مشكل", done: "تم البيع", pickSize: "ختار المقاس", added: "تزاد للسلة ✓", undo: "تراجع", needSize: "ختار المقاس أولاً قبل تأكيد البيع", chooseInCart: "ختار المقاس في السلة" },
+  fr: { title: "Point de vente POS", sub: "Vente en boutique : produits, panier, paiement, reçu et session caisse — en direct.", live: "En direct", search: "Rechercher nom, SKU ou code-barres…", all: "Tout", cart: "Panier", empty: "Panier vide — cliquez un produit", subtotal: "Sous-total", cartDisc: "Remise panier %", total: "Total", customer: "Client (optionnel)", name: "Nom", phone: "Téléphone", city: "Ville", notes: "Note", cash: "Espèces", cod: "À la livraison", card: "Carte (enregistrée)", received: "Montant reçu", change: "Monnaie", checkout: "Valider la vente", hold: "Mettre en attente", held: "Paniers en attente", resume: "Reprendre", clear: "Vider", lineDisc: "Remise", shift: "Session caisse", openShift: "Ouvrir la session", startCash: "Fonds de caisse", cashier: "Caissier", closeShift: "Fermer la session", counted: "Espèces comptées", expected: "Attendu en caisse", diff: "Écart", salesToday: "Ventes POS du jour", history: "Dernières ventes POS", refund: "Retour/remboursement", receipt: "Reçu", print: "Imprimer le bon", facture: "Facture", label: "Étiquette", waReceipt: "Reçu WhatsApp", thanks: "Merci de votre confiance — LAMSA", order: "Commande", noShift: "Aucune session ouverte", openSince: "Ouverte depuis", sales: "vente(s)", stock: "Stock", loading: "Chargement POS…", err: "Un problème est survenu", done: "Vente terminée", pickSize: "Choisir la taille", added: "Ajouté au panier ✓", undo: "Annuler", needSize: "Choisissez la taille avant de valider", chooseInCart: "Choisir la taille dans le panier" },
+  en: { title: "Point of Sale POS", sub: "In-store selling: products, cart, payment, receipt and cashier shift — live.", live: "Live", search: "Search name, SKU or barcode…", all: "All", cart: "Cart", empty: "Cart is empty — tap a product", subtotal: "Subtotal", cartDisc: "Cart discount %", total: "Total", customer: "Customer (optional)", name: "Name", phone: "Phone", city: "City", notes: "Note", cash: "Cash", cod: "Cash on delivery", card: "Card (recorded)", received: "Amount received", change: "Change", checkout: "Complete sale", hold: "Hold cart", held: "Held carts", resume: "Resume", clear: "Clear", lineDisc: "Discount", shift: "Cashier shift", openShift: "Open shift", startCash: "Starting cash", cashier: "Cashier", closeShift: "Close shift", counted: "Counted cash", expected: "Expected in drawer", diff: "Difference", salesToday: "POS sales today", history: "Recent POS sales", refund: "Return/refund", receipt: "Receipt", print: "Print receipt", facture: "Invoice", label: "Label", waReceipt: "WhatsApp receipt", thanks: "Thanks for trusting LAMSA", order: "Order", noShift: "No open shift", openSince: "Open since", sales: "sale(s)", stock: "Stock", loading: "Loading POS…", err: "Something went wrong", done: "Sale complete", pickSize: "Pick size", added: "Added to cart ✓", undo: "Undo", needSize: "Pick a size before completing the sale", chooseInCart: "Pick size in cart" },
 }
 let CUR = "د.م."
 const money = (n: any) => `${Number(n || 0).toLocaleString("fr-MA", { maximumFractionDigits: 2 })} ${CUR}`
@@ -29,6 +29,8 @@ const Page = () => {
   const [discPct, setDiscPct] = useState(0); const [busy, setBusy] = useState(false)
   const [receipt, setReceipt] = useState<any>(null)
   const [perm, setPerm] = useState(3)
+  const [toast, setToast] = useState<any>(null)
+  const [pulse, setPulse] = useState(0)
   const [startCash, setStartCash] = useState(""); const [cashier, setCashier] = useState(""); const [counted, setCounted] = useState("")
   const t = T[lang]; CUR = lang === "ar" ? "د.م." : lang === "fr" ? "DH" : "MAD"
   const load = () => fetch("/admin/pos", { credentials: "include" }).then(async (r) => { if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || r.status); return r.json() }).then(setData).catch((e) => setError(String(e.message || e)))
@@ -44,11 +46,16 @@ const Page = () => {
   const cats = useMemo(() => [...new Set(products.map((p: any) => p.category).filter(Boolean))], [data])
   const shown = products.filter((p: any) => (!cat || p.category === cat) &&
     (!q || p.title.toLowerCase().includes(q.toLowerCase()) || p.variants.some((v: any) => `${v.sku} ${v.barcode} ${v.size}`.toLowerCase().includes(q.toLowerCase())))).slice(0, 60)
-  const add = (p: any, v: any) => setCart((c) => {
-    const ex = c.find((l) => l.variant_id === v.id)
-    return ex ? c.map((l) => l.variant_id === v.id ? { ...l, quantity: l.quantity + 1 } : l)
-      : [...c, { product_id: p.id, variant_id: v.id, title: p.title, size: v.size, unit_price: v.price, quantity: 1, line_discount: 0, thumbnail: p.thumbnail }]
-  })
+  const showToast = (label: string, prev: any[]) => { setToast({ label, prev, at: Date.now() }); setPulse((x) => x + 1)
+    setTimeout(() => setToast((cur: any) => cur && Date.now() - cur.at >= 2900 ? null : cur), 3000) }
+  const add = (p: any, v: any) => { const prev = cart
+    const ex = cart.find((l) => l.variant_id === v.id && !l.pending)
+    setCart(ex ? cart.map((l) => l === ex ? { ...l, quantity: l.quantity + 1 } : l)
+      : [...cart, { key: `${v.id}-${Date.now()}`, product_id: p.id, variant_id: v.id, title: p.title, size: v.size, variants: p.variants, unit_price: v.price, quantity: 1, line_discount: 0, thumbnail: p.thumbnail, pending: false }])
+    showToast(`${p.title} · ${v.size}`, prev) }
+  const addPending = (p: any) => { const prev = cart; const v = p.variants[0]
+    setCart([...cart, { key: `pending-${p.id}-${Date.now()}`, product_id: p.id, variant_id: v.id, title: p.title, size: "", variants: p.variants, unit_price: v.price, quantity: 1, line_discount: 0, thumbnail: p.thumbnail, pending: true }])
+    showToast(`${p.title} · ${t.chooseInCart}`, prev) }
   const subtotal = cart.reduce((a, l) => a + l.unit_price * l.quantity - Number(l.line_discount || 0), 0)
   const total = Math.max(0, subtotal * (1 - Math.min(90, Math.max(0, discPct)) / 100))
   const change = Math.max(0, Number(received || 0) - total)
@@ -57,6 +64,7 @@ const Page = () => {
     const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.message || r.status); return d
   }
   const checkout = async () => {
+    if (cart.some((l) => l.pending || !l.size)) { setError(t.needSize); return }
     setBusy(true); setError("")
     try {
       const d = await post({ action: "sale", items: cart, cart_discount_pct: discPct, payment, received: Number(received || total), customer: cust, notes })
@@ -81,6 +89,10 @@ const Page = () => {
           <span style={{ ...btn(true), cursor: "default" }}>● {t.live}</span>
         </div>
       </Container>
+      {toast && <div role="status" style={{ position: "fixed", bottom: 22, insetInlineStart: "50%", transform: "translateX(50%)", zIndex: 9999, background: "#111", color: "#fff", border: "1px solid #ccff00", borderRadius: 14, padding: "12px 16px", display: "flex", gap: 14, alignItems: "center", boxShadow: "0 14px 40px rgba(0,0,0,.45)", animation: "lamsaToast .25s ease" }}>
+        <b>{t.added} {toast.label}</b>
+        <button style={btn(true)} onClick={() => { setCart(toast.prev); setToast(null) }}>{t.undo}</button>
+      </div>}
       {error && <Container><Text style={{ color: "#f87171", fontWeight: 700 }}>{t.err}: {error}</Text></Container>}
       <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit,minmax(min(430px,100%),1fr))", alignItems: "start" }}>
         <Container>
@@ -93,7 +105,7 @@ const Page = () => {
           <div style={{ display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fill,minmax(min(150px,100%),1fr))" }}>
             {shown.map((p: any) => (
               <div key={p.id} style={card}>
-                {p.thumbnail ? <img src={p.thumbnail} alt="" style={{ width: "100%", height: 120, objectFit: "cover", borderRadius: 10 }} /> : <div style={{ height: 120, borderRadius: 10, background: "rgba(128,128,128,.15)" }} />}
+                {p.thumbnail ? <img src={p.thumbnail} alt={p.title} onClick={() => addPending(p)} style={{ width: "100%", height: 120, objectFit: "cover", borderRadius: 10, cursor: "pointer" }} /> : <div onClick={() => addPending(p)} style={{ height: 120, borderRadius: 10, background: "rgba(128,128,128,.15)", cursor: "pointer" }} />}
                 <div style={{ fontWeight: 800, fontSize: 13, marginTop: 8 }}>{p.title}</div>
                 <div style={{ color: "#ccff00", fontWeight: 900 }}>{money(p.variants[0].price)}</div>
                 <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 6 }}>
@@ -104,18 +116,23 @@ const Page = () => {
         </Container>
         <div style={{ display: "grid", gap: 14 }}>
           <Container>
-            <Heading level="h2">{t.cart} ({cart.reduce((a, l) => a + l.quantity, 0)})</Heading>
+            <Heading key={pulse} level="h2" style={{ display: "inline-block", animation: pulse ? "lamsaPulse .45s ease" : undefined }}>{t.cart} ({cart.reduce((a, l) => a + l.quantity, 0)})</Heading><style>{`@keyframes lamsaPulse{0%{transform:scale(1)}40%{transform:scale(1.18);color:#ccff00}100%{transform:scale(1)}} @keyframes lamsaToast{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}`}</style>
             {!cart.length && <Text>{t.empty}</Text>}
             {cart.map((l) => (
-              <div key={l.variant_id} style={{ display: "grid", gap: 6, padding: "10px 0", borderBottom: "1px solid rgba(128,128,128,.2)" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><b>{l.title} · {l.size}</b><b>{money(l.unit_price * l.quantity - Number(l.line_discount || 0))}</b></div>
+              <div key={l.key || l.variant_id} style={{ display: "grid", gap: 6, padding: "10px 0", borderBottom: "1px solid rgba(128,128,128,.2)", ...(l.pending ? { outline: "2px solid #facc15", borderRadius: 10, paddingInline: 8 } : {}) }}>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><b>{l.title}{l.size ? ` · ${l.size}` : ` · ⚠️ ${t.chooseInCart}`}</b><b>{money(l.unit_price * l.quantity - Number(l.line_discount || 0))}</b></div>
                 <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
-                  <button style={btn()} onClick={() => setCart(cart.map((x) => x.variant_id === l.variant_id ? { ...x, quantity: Math.max(1, x.quantity - 1) } : x))}>−</button>
+                  <select aria-label={t.pickSize} style={{ ...inp, width: 110, ...(l.pending ? { borderColor: "#facc15", borderWidth: 2 } : {}) }} value={l.pending ? "" : l.variant_id}
+                    onChange={(e) => { const v = (l.variants || []).find((x: any) => x.id === e.target.value); if (v) setCart(cart.map((x) => x === l ? { ...x, variant_id: v.id, size: v.size, unit_price: v.price, pending: false } : x)) }}>
+                    <option value="">{t.pickSize}</option>
+                    {(l.variants || []).map((v: any) => <option key={v.id} value={v.id}>{v.size}</option>)}
+                  </select>
+                  <button style={btn()} onClick={() => setCart(cart.map((x) => x === l ? { ...x, quantity: Math.max(1, x.quantity - 1) } : x))}>−</button>
                   <b>{l.quantity}</b>
-                  <button style={btn()} onClick={() => setCart(cart.map((x) => x.variant_id === l.variant_id ? { ...x, quantity: x.quantity + 1 } : x))}>+</button>
+                  <button style={btn()} onClick={() => setCart(cart.map((x) => x === l ? { ...x, quantity: x.quantity + 1 } : x))}>+</button>
                   <label style={{ fontSize: 12 }}>{t.lineDisc} <input type="number" min="0" style={{ ...inp, width: 80, display: "inline-block" }} value={l.line_discount}
-                    onChange={(e) => setCart(cart.map((x) => x.variant_id === l.variant_id ? { ...x, line_discount: Number(e.target.value || 0) } : x))} /></label>
-                  <button style={btn()} onClick={() => setCart(cart.filter((x) => x.variant_id !== l.variant_id))}>✕</button>
+                    onChange={(e) => setCart(cart.map((x) => x === l ? { ...x, line_discount: Number(e.target.value || 0) } : x))} /></label>
+                  <button style={btn()} onClick={() => setCart(cart.filter((x) => x !== l))}>✕</button>
                 </div>
               </div>))}
             <div style={{ display: "grid", gap: 8, marginTop: 12 }}>
