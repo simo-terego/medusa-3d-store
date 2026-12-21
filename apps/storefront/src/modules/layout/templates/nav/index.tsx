@@ -27,7 +27,7 @@ export default async function Nav() {
     <div className="sticky top-0 inset-x-0 z-50 group">
       {/* Top COD bar, like jemlaenligne */}
       <div className="bg-[#0c0c0f] border-b border-[#30303a] text-xs text-[#f2f2f2]">
-        <div className="content-container relative flex items-center justify-center py-1.5">
+        <div className="content-container relative flex items-center justify-center py-1">
           <span className="hidden small:block absolute start-6 text-[#a7a7b3]" dir="ltr">DH · MAD</span>
           <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center whitespace-nowrap">
             {(currentLocale||"ar").startsWith("fr") ? (settings.announcement_fr || strings.topCod) : (settings.announcement_ar || strings.topCod)}{" "}
@@ -38,7 +38,7 @@ export default async function Nav() {
           
         </div>
       </div>
-      <header className="relative h-16 mx-auto border-b duration-200 bg-[#121216] border-[#30303a]">
+      <header className="relative h-14 mx-auto border-b duration-200 bg-[#121216] border-[#30303a]">
         <nav className="content-container txt-xsmall-plus text-ui-fg-subtle relative flex items-center w-full h-full text-small-regular">
           {/* Menu + category links together at the start side */}
           <div className="flex items-center gap-x-6 h-full">
@@ -73,7 +73,7 @@ export default async function Nav() {
               <img
                 src="/lamsa-logo-header.png"
                 alt={strings.storeName}
-                className="h-12 w-auto object-contain"
+                className="h-9 w-auto object-contain"
               />
             </LocalizedClientLink>
           </div>

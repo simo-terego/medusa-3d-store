@@ -29,11 +29,11 @@ export async function CategoryChips() {
   const s = t(await getLocale())
   const cats = [["🌙", s.catShoes], ["🧥", s.catTrench], ["👚", s.catClothes], ["👗", s.catWatch], ["👔", s.catChemises]]
   return (
-    <div className="content-container sticky top-[92px] z-40 bg-[#121216]/90 py-4 backdrop-blur">
-      <h2 className="text-2xl font-black text-[#f2f2f2] mb-4">{s.shopByCat}</h2>
-      <div className="flex flex-wrap gap-3">
+    <div className="content-container sticky top-[76px] z-40 bg-[#121216]/90 py-2.5 backdrop-blur">
+      <h2 className="text-lg font-black text-[#f2f2f2] mb-2">{s.shopByCat}</h2>
+      <div className="flex flex-wrap gap-2">
         {cats.map(([icon, name]) => (
-          <LocalizedClientLink key={name} href="/store" className="rounded-full border border-[#30303a] bg-[#1a1a20] px-5 py-3 font-bold text-[#f2f2f2] transition-colors hover:border-[#ccff00] hover:text-[#ccff00]">
+          <LocalizedClientLink key={name} href="/store" className="rounded-full border border-[#30303a] bg-[#1a1a20] px-4 py-1.5 text-sm font-bold text-[#f2f2f2] transition-colors hover:border-[#ccff00] hover:text-[#ccff00]">
             {icon} {name}
           </LocalizedClientLink>
         ))}
