@@ -15,7 +15,7 @@ const big: React.CSSProperties = { fontSize: 30, fontWeight: 900, color: "#ccff0
 const lbl: React.CSSProperties = { color: "#a1a1aa", fontSize: 13, marginTop: 4 }
 const ago = (at: number) => { const s = Math.max(0, Math.round((Date.now() - at) / 1000)); return s < 60 ? `${s}s` : s < 3600 ? `${Math.round(s / 60)}m` : `${Math.round(s / 3600)}h` }
 
-export default function PowerPage() {
+const PowerPage = () => {
   const [lang, setLang] = useState<Lang>(() => (typeof localStorage !== "undefined" && (localStorage.getItem("cod_admin_lang") as Lang)) || "ar")
   const [d, setD] = useState<any>(null)
   useEffect(() => { const on = (e: any) => { if (["ar", "fr", "en"].includes(e.detail)) setLang(e.detail) }; window.addEventListener("lamsa-lang", on); return () => window.removeEventListener("lamsa-lang", on) }, [])
@@ -110,4 +110,5 @@ export default function PowerPage() {
     </div>
   )
 }
+export default PowerPage
 export const config = defineRouteConfig({ icon: Bolt, label: "lamsaMenu.power", rank: 9.5 as any, translationNs: "translation" })
