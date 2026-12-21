@@ -47,6 +47,25 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
       if (qtys.length) stockByProduct[prod.id]=qtys.reduce((a:number,b:number)=>a+Number(b),0)
     }
   } catch { /* prices optional in admin */ }
+  // Real stock per variant from inventory levels (inventory_quantity is not
+  // populated in admin graph queries).
+  const stockByVariant: Record<string, number> = {}
+  try {
+    const query: any = req.scope.resolve(ContainerRegistrationKeys.QUERY)
+    const { data } = await query.graph({ entity: "product", fields: ["id",
+      "variants.id", "variants.inventory_items.inventory.location_levels.stocked_quantity",
+      "variants.inventory_items.inventory.location_levels.reserved_quantity"], pagination: { take: 300 } })
+    for (const prod of data || []) {
+      let total = 0, seen = false
+      for (const v of prod.variants || []) {
+        const levels = (v.inventory_items || []).flatMap((ii: any) => ii.inventory?.location_levels || [])
+        if (!levels.length) continue
+        const qty = levels.reduce((a: number, l: any) => a + Number(l.stocked_quantity || 0) - Number(l.reserved_quantity || 0), 0)
+        stockByVariant[v.id] = qty; total += qty; seen = true
+      }
+      if (seen) stockByProduct[prod.id] = total
+    }
+  } catch { /* stock optional in admin */ }
 
   const medusaById: Record<string, any> = {}
   try {
@@ -109,7 +128,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
       variants: (g.variants || []).map((v: any) => ({ id: v.id, title: v.title || "",
         size: (v.options || []).map((o: any) => o.value).join(" / ") || v.title || "",
         sku: v.sku || "", manage_inventory: v.manage_inventory !== false,
-        stock: v.inventory_quantity ?? null,
+        stock: stockByVariant[v.id] ?? v.inventory_quantity ?? null,
         price_mad: Number((v.prices || []).find((x: any) => x.currency_code === "mad")?.amount ?? price ?? 0) || null })),
       photos: p.images?.length || 0, price_mad: price,
       margin_mad: price != null && cost != null ? price - cost : (commission || null),
