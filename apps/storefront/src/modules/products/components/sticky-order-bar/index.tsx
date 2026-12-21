@@ -4,7 +4,8 @@ import { addToCart } from "@lib/data/cart"
 import { t } from "@lib/i18n"
 import { notifyCartUpdated } from "@lib/util/cart-events"
 import { useParams, useRouter } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { createPortal } from "react-dom"
 
 /**
  * Sticky mobile order bar (Simo 2026-12-21): price + order now +
@@ -27,6 +28,8 @@ export default function StickyOrderBar({
   const router = useRouter()
   const countryCode = useParams().countryCode as string
   const [busy, setBusy] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
 
   const orderNow = async () => {
     if (!variantId || busy) return
@@ -40,7 +43,8 @@ export default function StickyOrderBar({
     setBusy(false)
   }
 
-  return (
+  if (!mounted) return null
+  return createPortal(
     <div
       data-testid="sticky-order-bar"
       className="fixed inset-x-0 bottom-0 z-[80] small:hidden border-t border-[#30303a] bg-[#121216]/95 backdrop-blur px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
@@ -67,6 +71,7 @@ export default function StickyOrderBar({
           💬
         </a>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
