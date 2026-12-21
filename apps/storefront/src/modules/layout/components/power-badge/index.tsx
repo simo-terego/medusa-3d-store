@@ -7,10 +7,13 @@ export default function PowerBadge({ locale }: { locale?: string | null }) {
   useEffect(() => {
     const measure = () => {
       const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined
-      if (nav && nav.loadEventEnd > 0) setMs(Math.round(nav.loadEventEnd))
+      const v = nav ? (nav.loadEventEnd || nav.domContentLoadedEventEnd || nav.responseEnd) : 0
+      if (v > 0) setMs(Math.round(v))
     }
-    if (document.readyState === "complete") measure()
-    else window.addEventListener("load", measure)
+    measure()
+    window.addEventListener("load", measure)
+    const iv = setInterval(measure, 1000)
+    setTimeout(() => clearInterval(iv), 10000)
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {})
     const onPrompt = (e: any) => { e.preventDefault(); setInstall(e) }
     window.addEventListener("beforeinstallprompt", onPrompt)
