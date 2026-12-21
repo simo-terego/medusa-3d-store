@@ -29,6 +29,7 @@ const LanguageSwitcher = () => {
   const switchLang = async (code: string) => {
     try { localStorage.setItem("cod_admin_lang", code) } catch {}
     await apply(code)
+    window.dispatchEvent(new CustomEvent("lamsa-lang", { detail: code }))
   }
 
   return (

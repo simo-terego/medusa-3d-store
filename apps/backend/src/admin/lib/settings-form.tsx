@@ -3,6 +3,24 @@ import { useEffect, useState } from "react"
 
 const card: React.CSSProperties = { border:"1px solid rgba(128,128,128,.25)", borderRadius:14, padding:16, background:"rgba(128,128,128,.06)" }
 const grid = (min:number): React.CSSProperties => ({ display:"grid", gap:12, gridTemplateColumns:`repeat(auto-fit,minmax(${min}px,1fr))` })
+type Lang = "ar"|"fr"|"en"
+const useLang = (): Lang => {
+  const [lang,setLang]=useState<Lang>(()=>((typeof localStorage!=="undefined"&&localStorage.getItem("cod_admin_lang")) as Lang)||"ar")
+  useEffect(()=>{ const on=(e:any)=>{ if(["ar","fr","en"].includes(e.detail)) setLang(e.detail) }; window.addEventListener("lamsa-lang",on); return ()=>window.removeEventListener("lamsa-lang",on) },[])
+  return lang
+}
+const ST: Record<Lang,any> = {
+ ar:{loading:"كنحمّل…",storeTitle:"🎨 إعدادات الواجهة",storeSub:"هاد الإعدادات كتبان في المتجر مباشرة بعد الحفظ والتحديث، بلا كود.",annAr:"شريط الإعلان — عربية",annFr:"شريط الإعلان — فرنسية",ctaAr:"زر الإعلان — عربية",ctaFr:"زر الإعلان — فرنسية",wa:"رقم واتساب (بصيغة دولية)",nameAr:"اسم المتجر — عربية",nameFr:"اسم المتجر — لاتيني",freeOver:"توصيل مجاني فوق (د.م.)",accent:"لون التمييز",live:"{t.live}",hero3d:"واجهة 3D",langs:"اللغات في الواجهة: العربية + Français",save:"حفظ الإعدادات",pixTitle:"🎯 البيكسلات",pixSub:"دخل الـID هنا وحفظ: كيتفعّل في المتجر بلا كود وبلا إعادة تشغيل. الأحداث: PageView، ViewContent، AddToCart، InitiateCheckout، Purchase.",on:"مفعّل",off:"طافي",savePix:"حفظ وتفعيل البيكسلات",guide:(n:string)=>`كيفاش تجيب ${n} — خطوة بخطوة`},
+ fr:{loading:"Chargement…",storeTitle:"🎨 Réglages vitrine",storeSub:"Ces réglages apparaissent dans le magasin après enregistrement et actualisation, sans code.",annAr:"Bandeau annonce — arabe",annFr:"Bandeau annonce — français",ctaAr:"Bouton annonce — arabe",ctaFr:"Bouton annonce — français",wa:"Numéro WhatsApp (international)",nameAr:"Nom du magasin — arabe",nameFr:"Nom du magasin — latin",freeOver:"Livraison gratuite dès (DH)",accent:"Couleur accent",live:"Activité en direct (commandes/visiteurs)",hero3d:"Hero 3D",langs:"Langues vitrine : العربية + Français",save:"Enregistrer",pixTitle:"🎯 Pixels",pixSub:"Entrez l'ID et enregistrez : actif dans le magasin sans code ni redémarrage. Événements : PageView, ViewContent, AddToCart, InitiateCheckout, Purchase.",on:"Actif",off:"Inactif",savePix:"Enregistrer et activer",guide:(n:string)=>`Obtenir ${n} — étape par étape`},
+ en:{loading:"Loading…",storeTitle:"🎨 Storefront settings",storeSub:"These settings show in the store after saving and refreshing, no code.",annAr:"Announcement bar — Arabic",annFr:"Announcement bar — French",ctaAr:"Announcement button — Arabic",ctaFr:"Announcement button — French",wa:"WhatsApp number (international)",nameAr:"Store name — Arabic",nameFr:"Store name — Latin",freeOver:"Free shipping over (MAD)",accent:"Accent colour",live:"Live activity (orders/visitors)",hero3d:"3D hero",langs:"Storefront languages: العربية + Français",save:"Save settings",pixTitle:"🎯 Pixels",pixSub:"Enter the ID and save: active in the store with no code or restart. Events: PageView, ViewContent, AddToCart, InitiateCheckout, Purchase.",on:"Active",off:"Off",savePix:"Save & activate pixels",guide:(n:string)=>`How to get ${n} — step by step`},
+}
+const Hero = ({title,sub}:{title:string,sub:string}) => (
+  <div style={{borderRadius:20,padding:"26px 28px",color:"#f5f5f0",background:"radial-gradient(600px 220px at 85% -40px, rgba(204,255,0,.28), transparent 60%), linear-gradient(135deg,#101014,#1b1b22 60%,#141a08)",border:"1px solid rgba(204,255,0,.35)",boxShadow:"0 18px 44px rgba(0,0,0,.35)"}}>
+    <div style={{letterSpacing:3,fontSize:11,fontWeight:800,color:"#ccff00"}}>LAMSA · COD</div>
+    <div style={{fontSize:30,fontWeight:900,lineHeight:1.25,marginTop:6}}>{title}</div>
+    <div style={{opacity:.78,marginTop:4,fontSize:14}}>{sub}</div>
+  </div>
+)
 
 export const useSettings = () => {
   const [s, setS] = useState<any>(null); const [msg, setMsg] = useState("")
@@ -19,40 +37,33 @@ const Field = ({label,value,onChange,placeholder,dir}:any) => (
 )
 
 export const StoreSettingsPage = () => {
+  const lang = useLang(); const t = ST[lang]; const dir = lang==="ar"?"rtl":"ltr"
   const { s, setS, msg, save } = useSettings()
-  if (!s) return <Container dir="rtl"><Text>كنحمّل الإعدادات…</Text></Container>
+  if (!s) return <Container dir={dir}><Text>{t.loading}</Text></Container>
   const set = (k:string,v:any)=>setS({...s,[k]:v})
   return (
-    <div dir="rtl" style={{display:"grid",gap:16,maxWidth:1100,margin:"0 auto"}}>
+    <div dir={dir} style={{display:"grid",gap:16,maxWidth:1280,margin:"0 auto"}}>
+      <Hero title={t.storeTitle} sub={t.storeSub} />
       <Container>
-        <Heading>🎨 إعدادات الواجهة — Front</Heading>
-        <Text size="small">هاد الإعدادات كتبان في المتجر مباشرة بعد الحفظ والتحديث، بلا كود.</Text>
         <div style={{...grid(300),marginTop:16}}>
-          <Field label="شريط الإعلان — عربية" value={s.announcement_ar} onChange={(v:any)=>set("announcement_ar",v)} />
-          <Field label="شريط الإعلان — فرنسية" dir="ltr" value={s.announcement_fr} onChange={(v:any)=>set("announcement_fr",v)} />
-          <Field label="زر الإعلان — عربية" value={s.announcement_cta_ar} onChange={(v:any)=>set("announcement_cta_ar",v)} />
-          <Field label="زر الإعلان — فرنسية" dir="ltr" value={s.announcement_cta_fr} onChange={(v:any)=>set("announcement_cta_fr",v)} />
-          <Field label="رقم واتساب (بصيغة دولية)" dir="ltr" placeholder="212664880065" value={s.whatsapp} onChange={(v:any)=>set("whatsapp",v)} />
-          <Field label="اسم المتجر — عربية" value={s.store_name_ar} onChange={(v:any)=>set("store_name_ar",v)} />
-          <Field label="اسم المتجر — لاتيني" dir="ltr" value={s.store_name_fr} onChange={(v:any)=>set("store_name_fr",v)} />
-          <Field label="توصيل مجاني فوق (د.م.)" dir="ltr" value={s.free_shipping_threshold_mad} onChange={(v:any)=>set("free_shipping_threshold_mad",Number(v)||0)} />
-          <Field label="لون التمييز" dir="ltr" placeholder="#ccff00" value={s.accent_color} onChange={(v:any)=>set("accent_color",v)} />
+          <Field label={t.annAr} value={s.announcement_ar} onChange={(v:any)=>set("announcement_ar",v)} />
+          <Field label={t.annFr} dir="ltr" value={s.announcement_fr} onChange={(v:any)=>set("announcement_fr",v)} />
+          <Field label={t.ctaAr} value={s.announcement_cta_ar} onChange={(v:any)=>set("announcement_cta_ar",v)} />
+          <Field label={t.ctaFr} dir="ltr" value={s.announcement_cta_fr} onChange={(v:any)=>set("announcement_cta_fr",v)} />
+          <Field label={t.wa} dir="ltr" placeholder="212664880065" value={s.whatsapp} onChange={(v:any)=>set("whatsapp",v)} />
+          <Field label={t.nameAr} value={s.store_name_ar} onChange={(v:any)=>set("store_name_ar",v)} />
+          <Field label={t.nameFr} dir="ltr" value={s.store_name_fr} onChange={(v:any)=>set("store_name_fr",v)} />
+          <Field label={t.freeOver} dir="ltr" value={s.free_shipping_threshold_mad} onChange={(v:any)=>set("free_shipping_threshold_mad",Number(v)||0)} />
+          <Field label={t.accent} dir="ltr" placeholder="#ccff00" value={s.accent_color} onChange={(v:any)=>set("accent_color",v)} />
         </div>
         <div style={{display:"flex",gap:16,flexWrap:"wrap",marginTop:16}}>
-          <label style={{display:"flex",gap:8,cursor:"pointer"}}><input type="checkbox" checked={!!s.show_live_activity} onChange={e=>set("show_live_activity",e.target.checked)} /> نشاط مباشر (طلبات/زوار)</label>
-          <label style={{display:"flex",gap:8,cursor:"pointer"}}><input type="checkbox" checked={!!s.show_hero_3d} onChange={e=>set("show_hero_3d",e.target.checked)} /> واجهة 3D</label>
-          <Text size="small">اللغات في الواجهة: <strong>العربية + Français</strong> (الإنجليزية محيّدة من الهيدر)</Text>
+          <label style={{display:"flex",gap:8,cursor:"pointer"}}><input type="checkbox" checked={!!s.show_live_activity} onChange={e=>set("show_live_activity",e.target.checked)} /> {t.live}</label>
+          <label style={{display:"flex",gap:8,cursor:"pointer"}}><input type="checkbox" checked={!!s.show_hero_3d} onChange={e=>set("show_hero_3d",e.target.checked)} /> {t.hero3d}</label>
+          <Text size="small">{t.langs}</Text>
         </div>
         <div style={{display:"flex",gap:10,alignItems:"center",marginTop:18}}>
-          <Button onClick={save} style={{background:"#ccff00",color:"#111",fontWeight:800}}>حفظ الإعدادات</Button>
+          <Button onClick={save} style={{background:"#ccff00",color:"#111",fontWeight:800}}>{t.save}</Button>
           {!!msg && <Text size="small">{msg}</Text>}
-        </div>
-      </Container>
-      <Container>
-        <Heading level="h2">روابط سريعة</Heading>
-        <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:12}}>
-          {[["/app/cod","📊 لوحة COD"],["/app/pixels","🎯 البيكسلات"],["/app/products","المنتجات"],["/app/orders","الطلبات"]].map(([h,l])=>(
-            <a key={h} href={h} style={{border:"1px solid rgba(128,128,128,.4)",borderRadius:999,padding:"7px 14px",fontWeight:700,textDecoration:"none",color:"inherit"}}>{l}</a>))}
         </div>
       </Container>
     </div>
@@ -69,33 +80,33 @@ const GUIDES = [
 ]
 
 export const PixelsPage = () => {
+  const lang = useLang(); const t = ST[lang]; const dir = lang==="ar"?"rtl":"ltr"
   const { s, setS, msg, save } = useSettings()
-  if (!s) return <Container dir="rtl"><Text>كنحمّل البيكسلات…</Text></Container>
+  if (!s) return <Container dir={dir}><Text>{t.loading}</Text></Container>
   const set = (k:string,v:any)=>setS({...s,[k]:v})
   return (
-    <div dir="rtl" style={{display:"grid",gap:16,maxWidth:1100,margin:"0 auto"}}>
+    <div dir={dir} style={{display:"grid",gap:16,maxWidth:1280,margin:"0 auto"}}>
+      <Hero title={t.pixTitle} sub={t.pixSub} />
       <Container>
-        <Heading>🎯 البيكسلات — فيسبوك، غوغل، تيك توك</Heading>
-        <Text size="small">دخل الـID هنا وحفظ: كيتفعّل في المتجر بلا كود وبلا إعادة تشغيل. الأحداث الجاهزة: PageView، ViewContent، AddToCart، InitiateCheckout، Purchase بالمبلغ ورقم الطلب.</Text>
         <div style={{...grid(300),marginTop:16}}>
           {GUIDES.map(g=>(
             <div key={g.key} style={{...card,borderTop:`4px solid ${g.color}`}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                 <strong>{g.name}</strong>
-                <Badge color={s[g.key]?"green":"grey"}>{s[g.key]?"مفعّل":"طافي"}</Badge>
+                <Badge color={s[g.key]?"green":"grey"}>{s[g.key]?t.on:t.off}</Badge>
               </div>
               <div style={{marginTop:10}}><Input dir="ltr" placeholder={g.ph} value={s[g.key]??""} onChange={(e:any)=>set(g.key,e.target.value.trim())} /></div>
             </div>
           ))}
         </div>
         <div style={{display:"flex",gap:10,alignItems:"center",marginTop:18}}>
-          <Button onClick={save} style={{background:"#ccff00",color:"#111",fontWeight:800}}>حفظ وتفعيل البيكسلات</Button>
+          <Button onClick={save} style={{background:"#ccff00",color:"#111",fontWeight:800}}>{t.savePix}</Button>
           {!!msg && <Text size="small">{msg}</Text>}
         </div>
       </Container>
       {GUIDES.map(g=>(
         <Container key={g.key}>
-          <Heading level="h2">كيفاش تجيب {g.name} — خطوة بخطوة</Heading>
+          <Heading level="h2">{t.guide(g.name)}</Heading>
           <ol style={{marginTop:12,display:"grid",gap:8,paddingInlineStart:22}}>
             {g.steps.map((st,i)=>(<li key={i}><Text size="small">{st}</Text></li>))}
           </ol>

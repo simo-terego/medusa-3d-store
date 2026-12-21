@@ -57,6 +57,16 @@ affTitle:"💰 أرباح الأفيلييت", affEarned:"ربح مؤكد (تو�
 const money = (n: any) => `${Number(n || 0).toLocaleString("fr-MA", { maximumFractionDigits: 0 })} د.م.`
 const card: React.CSSProperties = { border:"1px solid rgba(128,128,128,.25)", borderRadius:14, padding:16, background:"rgba(128,128,128,.06)" }
 const grid = (min:number): React.CSSProperties => ({ display:"grid", gap:12, gridTemplateColumns:`repeat(auto-fit,minmax(${min}px,1fr))` })
+const SECTION: Record<string, Record<Lang,[string,string]>> = {
+  dashboard:{ar:["📊 لوحة قيادة COD","نظرة وحدة على الطلبات والفلوس والمهام ديال اليوم."],fr:["📊 Tableau COD","Commandes, argent et tâches du jour en un coup d'œil."],en:["📊 COD Dashboard","Orders, money and today's tasks at a glance."]},
+  orders:{ar:["🧾 طلبات COD","أكّد بالتيليفون، بدّل المرحلة، وصيفط واتساب من نفس البلاصة."],fr:["🧾 Commandes COD","Confirmer, changer d'étape et écrire sur WhatsApp au même endroit."],en:["🧾 COD Orders","Confirm, move stages and message on WhatsApp in one place."]},
+  alerts:{ar:["🔔 التنبيهات والتذكير","شنو خاصو يتصلّح دابا: طلبات جديدة، تأكيدات متأخرة وسلال متروكة."],fr:["🔔 Alertes et rappels","À traiter maintenant : nouvelles commandes, confirmations en retard, paniers abandonnés."],en:["🔔 Alerts & reminders","Act now: new orders, late confirmations and abandoned carts."]},
+  profits:{ar:["💰 أرباح الأفيلييت","الربح المؤكد واللي كنستناو يتصرف، حسب المصدر والمنتج."],fr:["💰 Gains affiliation","Gains confirmés et en attente, par source et par produit."],en:["💰 Affiliate profit","Earned and awaiting payout, by source and product."]},
+  sync:{ar:["🔄 مزامنة المنصات","طلبات تأكدات وجاهزة لـStock Dyali وCOD Outfit — تحضير فقط."],fr:["🔄 Synchro plateformes","Commandes confirmées prêtes pour Stock Dyali et COD Outfit — préparation seulement."],en:["🔄 Platform sync","Confirmed orders ready for Stock Dyali and COD Outfit — prepare only."]},
+  analytics:{ar:["📈 التحليلات","المبيعات والنسب وأكثر المنتجات والمدن، آخر 14 يوم."],fr:["📈 Analyses","Ventes, taux, top produits et villes, 14 derniers jours."],en:["📈 Analytics","Sales, rates, top products and cities, last 14 days."]},
+  customers:{ar:["👥 الزبناء والإرجاع","شكون شرا، شحال خلّص، والإرجاعات."],fr:["👥 Clients et retours","Qui a acheté, combien payé, et les retours."],en:["👥 Customers & returns","Who bought, how much they paid, and returns."]},
+  products:{ar:["📦 المنتجات والستوك","الربح والصور والستوك ديال كل منتج."],fr:["📦 Produits et stock","Marge, photos et stock de chaque produit."],en:["📦 Products & stock","Margin, photos and stock per product."]},
+}
 const wa = (phone:string, text?:string) => `https://wa.me/212${String(phone).replace(/\D/g,"").replace(/^212/,"").replace(/^0/,"")}${text ? `?text=${encodeURIComponent(text)}` : ""}`
 const stageMsg = (t:any, o:any) => {
   const n = o.name || t.customer
@@ -109,7 +119,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
   const show = (...xs: string[]) => xs.includes(section)
   const [lang, setLang] = useState<Lang>(() => (typeof localStorage !== "undefined" && (localStorage.getItem("cod_admin_lang") as Lang)) || "ar")
   const t = T[lang]; const dir = lang === "ar" ? "rtl" : "ltr"
-  const switchLang = (l: Lang) => { setLang(l); try { localStorage.setItem("cod_admin_lang", l); document.documentElement.dir = l === "ar" ? "rtl" : "ltr" } catch {}; window.dispatchEvent(new CustomEvent("lamsa-lang", { detail: l })) }
+  useEffect(() => { const on = (e:any) => { if (["ar","fr","en"].includes(e.detail)) setLang(e.detail) }; window.addEventListener("lamsa-lang", on); return () => window.removeEventListener("lamsa-lang", on) }, [])
   const [data, setData] = useState<any>(null); const [err, setErr] = useState("")
   const [q, setQ] = useState(""); const [stageFilter, setStageFilter] = useState("all"); const [busy, setBusy] = useState("")
   const [checked, setChecked] = useState<Record<string,boolean>>({}); const [bulkStage, setBulkStage] = useState("confirmed")
@@ -142,14 +152,6 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
     w.document.write(`<html dir="rtl"><body style="font-family:sans-serif;padding:24px"><h1>LAMSA — #${o.display_id}</h1><h2>${o.name||""}</h2><p style="font-size:22px">${o.phone||""} · ${o.city||""}</p><p>${(o.items||[]).join("<br>")}</p><h2>الدفع عند الاستلام: ${money(o.total)}</h2><script>window.print()</script></body></html>`)
     w.document.close()
   }
-  const LangSwitch = () => (
-    <div style={{ display:"flex", gap:4 }}>
-      {([["ar","العربية"],["fr","Français"],["en","English"]] as [Lang,string][]).map(([l,label]) => (
-        <button key={l} onClick={() => switchLang(l)} style={{ cursor:"pointer", borderRadius:999, padding:"6px 14px", fontWeight:700,
-          border:"1px solid rgba(128,128,128,.45)", background: lang===l ? "#ccff00" : "transparent", color: lang===l ? "#111" : "inherit" }}>{label}</button>
-      ))}
-    </div>
-  )
   if (err && !data) return <Container dir={dir}><Heading>{t.error}</Heading><Text>{err}</Text><Button onClick={load}>{t.retry}</Button></Container>
   if (!data) return <Container dir={dir}><Text>{t.loading}</Text></Container>
   const today = new Date().toDateString()
@@ -167,28 +169,36 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
 
   return (
     <div dir={dir} style={{ display:"grid", gap:16, maxWidth:1280, margin:"0 auto" }}>
-      <Container>
-        <div style={{ display:"flex", justifyContent:"space-between", gap:12, flexWrap:"wrap", alignItems:"center" }}>
-          <div><Heading>{t.title}</Heading><Text size="small">{t.sub}</Text></div>
-          <div style={{ display:"flex", gap:8, alignItems:"center", flexWrap:"wrap" }}><LangSwitch />{!!data.alerts?.length && <Badge color="red">🔔 {data.alerts.length}</Badge>}<Button variant="secondary" onClick={load}>{t.refresh}</Button></div>
+      <div style={{ borderRadius:20, padding:"26px 28px", color:"#f5f5f0", background:"radial-gradient(600px 220px at 85% -40px, rgba(204,255,0,.28), transparent 60%), linear-gradient(135deg,#101014,#1b1b22 60%,#141a08)", border:"1px solid rgba(204,255,0,.35)", boxShadow:"0 18px 44px rgba(0,0,0,.35)" }}>
+        <div style={{ display:"flex", justifyContent:"space-between", gap:12, flexWrap:"wrap", alignItems:"flex-start" }}>
+          <div>
+            <div style={{ letterSpacing:3, fontSize:11, fontWeight:800, color:"#ccff00" }}>LAMSA · COD</div>
+            <div style={{ fontSize:30, fontWeight:900, lineHeight:1.25, marginTop:6 }}>{(SECTION[section]||SECTION.dashboard)[lang][0]}</div>
+            <div style={{ opacity:.78, marginTop:4, fontSize:14 }}>{(SECTION[section]||SECTION.dashboard)[lang][1]}</div>
+          </div>
+          <div style={{ display:"flex", gap:8, alignItems:"center", flexWrap:"wrap" }}>
+            {!!data.alerts?.length && <a href="/app/cod-alerts" style={{ textDecoration:"none" }}><Badge color="red">🔔 {data.alerts.length}</Badge></a>}
+            <Button variant="secondary" onClick={load}>{t.refresh}</Button>
+          </div>
         </div>
-        <div style={{ ...grid(170), marginTop:16 }}>
-          {kpis.map(k => (<div key={k.label} style={{ ...card, borderTop:"3px solid #ccff00" }}><Text size="small">{k.label}</Text><div style={{ fontSize:26, fontWeight:800, lineHeight:1.3 }}>{k.value}</div><Text size="small">{k.hint}</Text></div>))}
+        {section==="dashboard" && (<>
+        <div style={{ ...grid(180), marginTop:20 }}>
+          {kpis.map(k => (<div key={k.label} style={{ borderRadius:16, padding:"16px 18px", background:"rgba(255,255,255,.055)", border:"1px solid rgba(255,255,255,.12)", borderTop:"3px solid #ccff00" }}><div style={{ fontSize:12, opacity:.75 }}>{k.label}</div><div style={{ fontSize:30, fontWeight:900, lineHeight:1.3 }}>{k.value}</div><div style={{ fontSize:12, opacity:.65 }}>{k.hint}</div></div>))}
         </div>
-        <div style={{ display:"flex", gap:6, flexWrap:"wrap", marginTop:16 }}>
-          <button onClick={()=>setStageFilter("all")} style={{ cursor:"pointer", borderRadius:999, padding:"6px 12px", border:"1px solid rgba(128,128,128,.4)", background:stageFilter==="all"?"#ccff00":"transparent", color:stageFilter==="all"?"#111":"inherit", fontWeight:700 }}>{t.all} ({data.orders.length})</button>
-          {STAGES.map(s => (<button key={s} onClick={()=>setStageFilter(s)} style={{ cursor:"pointer", borderRadius:999, padding:"6px 12px", border:`1px solid ${COLOR[s]}`, background:stageFilter===s?COLOR[s]:"transparent", color:stageFilter===s?"#111":"inherit", fontWeight:700 }}>{STAGE[lang][s]} ({data.stage_counts[s]||0})</button>))}
+        <div style={{ display:"grid", gap:7, marginTop:18 }}>
+          {STAGES.map(st => { const n=data.stage_counts[st]||0; const pct=data.orders.length?Math.round(n/data.orders.length*100):0; return (
+            <a key={st} href="/app/cod-orders" style={{ display:"grid", gridTemplateColumns:"110px 1fr 44px", gap:10, alignItems:"center", color:"inherit", textDecoration:"none", fontSize:13 }}>
+              <span style={{ fontWeight:700 }}>{STAGE[lang][st]}</span>
+              <span style={{ height:9, borderRadius:99, background:"rgba(255,255,255,.12)", overflow:"hidden" }}><span style={{ display:"block", height:"100%", width:`${pct}%`, background:COLOR[st], borderRadius:99 }} /></span>
+              <strong>{n}</strong>
+            </a>)})}
         </div>
-      </Container>
-
-      <Container><div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
-        {[["cod","📊 لوحة القيادة"],["cod-orders","🧾 طلبات COD"],["cod-profits","💰 الأرباح"],["cod-alerts","🔔 التنبيهات"],["cod-sync","🔄 المزامنة"],["cod-analytics","📈 التحليلات"],["cod-customers","👥 الزبناء والإرجاع"],["cod-products","📦 المنتجات والستوك"],["store-settings","🎨 إعدادات الواجهة"],["pixels","🎯 البيكسلات"]].map(([href,label])=>(
-          <a key={href} href={`/app/${href}`} style={{ border:"1px solid rgba(128,128,128,.4)", borderRadius:999, padding:"7px 14px", fontWeight:700, background: section===href||(section==="dashboard"&&href==="cod")?"#ccff00":"transparent", color: section===href||(section==="dashboard"&&href==="cod")?"#111":"inherit", textDecoration:"none" }}>{label}</a>
-        ))}</div></Container>
+        </>)}
+      </div>
 
       {show("dashboard","analytics") && <LivePanel lang={lang} />}
 
-      {show("dashboard","alerts") && (<>
+      {show("alerts") && (<>
       <Container>
         <Heading level="h2">{t.alertsTitle} ({data.alerts?.length || 0})</Heading>
         <div style={{ display:"grid", gap:8, marginTop:12 }}>
@@ -208,7 +218,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
 
       </>)}
 
-      {show("dashboard","profits") && (<>
+      {show("profits") && (<>
       {!!data.affiliate && (
       <Container>
         <Heading level="h2">{t.affTitle}</Heading>
@@ -240,7 +250,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
 
       </>)}
 
-      {show("orders","alerts") && (<>
+      {show("alerts") && (<>
       <Container>
         <Heading level="h2">{t.remindersTitle} ({data.reminders?.length || 0})</Heading>
         <div style={{ display:"grid", gap:8, marginTop:12 }}>
@@ -326,6 +336,10 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
             <Button size="small" variant="secondary" onClick={exportCsv}>{t.exportCsv}</Button>
           </div>
         </div>
+        <div style={{ display:"flex", gap:6, flexWrap:"wrap", marginTop:14 }}>
+          <button onClick={()=>setStageFilter("all")} style={{ cursor:"pointer", borderRadius:999, padding:"6px 12px", border:"1px solid rgba(128,128,128,.4)", background:stageFilter==="all"?"#ccff00":"transparent", color:stageFilter==="all"?"#111":"inherit", fontWeight:700 }}>{t.all} ({data.orders.length})</button>
+          {STAGES.map(st => (<button key={st} onClick={()=>setStageFilter(st)} style={{ cursor:"pointer", borderRadius:999, padding:"6px 12px", border:`1px solid ${COLOR[st]}`, background:stageFilter===st?COLOR[st]:"transparent", color:stageFilter===st?"#111":"inherit", fontWeight:700 }}>{STAGE[lang][st]} ({data.stage_counts[st]||0})</button>))}
+        </div>
         <div style={{ display:"flex", gap:8, flexWrap:"wrap", alignItems:"center", marginTop:12 }}>
           <Text size="small"><strong>{t.bulk}:</strong> {selectedIds.length} {t.selected}</Text>
           <select value={bulkStage} onChange={e=>setBulkStage(e.target.value)} style={{ padding:"7px 10px", borderRadius:8, background:"transparent", color:"inherit", border:"1px solid rgba(128,128,128,.45)" }}>
@@ -375,85 +389,83 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
 
       </>)}
 
-      {show("customers","products","alerts","settings") && (<>
-      <div style={grid(340)}>
-        <Container>
-          <Heading level="h2">{t.customers} ({(data.customers||[]).length})</Heading>
-          <div style={{ display:"grid", gap:8, marginTop:12, maxHeight:420, overflowY:"auto" }}>
-            {(data.customers||[]).map((c:any,i:number)=>(
-              <div key={i} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
-                <div><strong>{c.name||t.customer}</strong><Text size="small">{c.phone} · {c.city}</Text></div>
-                <Text size="small">{c.orders} {t.custOrders} · {c.delivered} {t.custDelivered} · {t.spent} {money(c.spent)}</Text>
+      {show("customers") &&       <Container>
+        <Heading level="h2">{t.customers} ({(data.customers||[]).length})</Heading>
+        <div style={{ display:"grid", gap:8, marginTop:12, maxHeight:420, overflowY:"auto" }}>
+          {(data.customers||[]).map((c:any,i:number)=>(
+            <div key={i} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
+              <div><strong>{c.name||t.customer}</strong><Text size="small">{c.phone} · {c.city}</Text></div>
+              <Text size="small">{c.orders} {t.custOrders} · {c.delivered} {t.custDelivered} · {t.spent} {money(c.spent)}</Text>
+              {!!c.phone && <a href={wa(c.phone)} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
+            </div>
+          ))}
+        </div>
+        <Heading level="h2" style={{ marginTop:18 }}>{t.returns} ({returns.length})</Heading>
+        <div style={{ display:"grid", gap:8, marginTop:10 }}>
+          {returns.map((o:any)=>(<div key={o.id} style={{ ...card, padding:12 }}><Text size="small">#{o.display_id} · {o.name} · {o.city} · {money(o.total)} {o.notes?`· ${o.notes}`:""}</Text></div>))}
+          {!returns.length && <Text size="small">{t.noReturns}</Text>}
+        </div>
+      </Container>}
+
+      {show("products") &&       <Container>
+        <Heading level="h2">{t.products}</Heading>
+        {!!data.low_stock?.length && <Text size="small">⚠️ {t.lowStock}: {data.low_stock.map((p:any)=>`${p.title} (${p.stock})`).join("، ")}</Text>}
+        <div style={{ display:"grid", gap:8, marginTop:12, maxHeight:520, overflowY:"auto" }}>
+          {products.slice(0,60).map((p:any)=>(
+            <div key={p.id} style={{ ...card, padding:12 }}><strong>{p.title}</strong>
+              <Text size="small">{p.status==="published"?t.published:t.draft} · {t.photos} {p.photos}{p.photo_warning?` — ${t.needPhotos}`:""}
+              {p.price_mad?` · ${t.price} ${money(p.price_mad)}`:""}{p.cost_mad?` · ${t.cost} ${money(p.cost_mad)}`:""}
+              {p.margin_mad!=null?` · ${t.margin} ${money(p.margin_mad)}`:""}{p.commission_mad?` · ${t.commission} ${money(p.commission_mad)}`:""}
+              {p.stock!=null?` · ${t.stock} ${p.stock}`:""}{p.supplier?` · ${p.supplier}`:""}</Text>
+            </div>
+          ))}
+        </div>
+      </Container>}
+
+      {show("alerts") &&         <Container>
+          <Heading level="h2">{t.abandoned} ({data.abandoned_carts.length})</Heading>
+          <div style={{ display:"grid", gap:8, marginTop:12 }}>
+            {data.abandoned_carts.slice(0,12).map((c:any)=>(
+              <div key={c.id} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
+                <Text size="small">{c.phone||c.email||t.visitor} · {c.items} {t.product} · {new Date(c.created_at).toLocaleString("fr-MA")}</Text>
                 {!!c.phone && <a href={wa(c.phone)} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
               </div>
             ))}
+            {!data.abandoned_carts.length && <Text size="small">{t.noAbandoned}</Text>}
           </div>
-          <Heading level="h2" style={{ marginTop:18 }}>{t.returns} ({returns.length})</Heading>
-          <div style={{ display:"grid", gap:8, marginTop:10 }}>
-            {returns.map((o:any)=>(<div key={o.id} style={{ ...card, padding:12 }}><Text size="small">#{o.display_id} · {o.name} · {o.city} · {money(o.total)} {o.notes?`· ${o.notes}`:""}</Text></div>))}
-            {!returns.length && <Text size="small">{t.noReturns}</Text>}
-          </div>
-        </Container>
+        </Container>}
 
+      {show("dashboard") && (
+      <div style={grid(340)}>
         <Container>
-          <Heading level="h2">{t.products}</Heading>
-          {!!data.low_stock?.length && <Text size="small">⚠️ {t.lowStock}: {data.low_stock.map((p:any)=>`${p.title} (${p.stock})`).join("، ")}</Text>}
-          <div style={{ display:"grid", gap:8, marginTop:12, maxHeight:520, overflowY:"auto" }}>
-            {products.slice(0,60).map((p:any)=>(
-              <div key={p.id} style={{ ...card, padding:12 }}><strong>{p.title}</strong>
-                <Text size="small">{p.status==="published"?t.published:t.draft} · {t.photos} {p.photos}{p.photo_warning?` — ${t.needPhotos}`:""}
-                {p.price_mad?` · ${t.price} ${money(p.price_mad)}`:""}{p.cost_mad?` · ${t.cost} ${money(p.cost_mad)}`:""}
-                {p.margin_mad!=null?` · ${t.margin} ${money(p.margin_mad)}`:""}{p.commission_mad?` · ${t.commission} ${money(p.commission_mad)}`:""}
-                {p.stock!=null?` · ${t.stock} ${p.stock}`:""}{p.supplier?` · ${p.supplier}`:""}</Text>
-              </div>
+          <Heading level="h2">{t.tasks}</Heading>
+          <div style={{ display:"flex", gap:8, marginTop:12 }}>
+            <Input placeholder={t.addTask} value={newTask} onChange={(e:any)=>setNewTask(e.target.value)} />
+            <Button size="small" onClick={()=>{ if(newTask.trim()){ saveTasks([...tasks,{ text:newTask.trim(), done:false }]); setNewTask("") } }}>{t.add}</Button>
+          </div>
+          <div style={{ display:"grid", gap:6, marginTop:10 }}>
+            {tasks.map((task:any,i:number)=>(
+              <label key={i} style={{ display:"flex", gap:8, alignItems:"center", cursor:"pointer" }}>
+                <input type="checkbox" checked={task.done} onChange={()=>saveTasks(tasks.map((x:any,j:number)=>j===i?{...x,done:!x.done}:x))} />
+                <span style={{ textDecoration:task.done?"line-through":"none", opacity:task.done?.55:1 }}>{task.text}</span>
+              </label>
             ))}
           </div>
         </Container>
-
-        <div style={{ display:"grid", gap:16, alignContent:"start" }}>
-          <Container>
-            <Heading level="h2">{t.tasks}</Heading>
-            <div style={{ display:"flex", gap:8, marginTop:12 }}>
-              <Input placeholder={t.addTask} value={newTask} onChange={(e:any)=>setNewTask(e.target.value)} />
-              <Button size="small" onClick={()=>{ if(newTask.trim()){ saveTasks([...tasks,{ text:newTask.trim(), done:false }]); setNewTask("") } }}>{t.add}</Button>
-            </div>
-            <div style={{ display:"grid", gap:6, marginTop:10 }}>
-              {tasks.map((task:any,i:number)=>(
-                <label key={i} style={{ display:"flex", gap:8, alignItems:"center", cursor:"pointer" }}>
-                  <input type="checkbox" checked={task.done} onChange={()=>saveTasks(tasks.map((x:any,j:number)=>j===i?{...x,done:!x.done}:x))} />
-                  <span style={{ textDecoration:task.done?"line-through":"none", opacity:task.done?.55:1 }}>{task.text}</span>
-                </label>
-              ))}
-            </div>
-          </Container>
-          <Container>
-            <Heading level="h2">{t.abandoned} ({data.abandoned_carts.length})</Heading>
-            <div style={{ display:"grid", gap:8, marginTop:12 }}>
-              {data.abandoned_carts.slice(0,12).map((c:any)=>(
-                <div key={c.id} style={{ ...card, padding:12, display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap" }}>
-                  <Text size="small">{c.phone||c.email||t.visitor} · {c.items} {t.product} · {new Date(c.created_at).toLocaleString("fr-MA")}</Text>
-                  {!!c.phone && <a href={wa(c.phone)} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
-                </div>
-              ))}
-              {!data.abandoned_carts.length && <Text size="small">{t.noAbandoned}</Text>}
-            </div>
-          </Container>
-          <Container>
-            <Heading level="h2">{t.settings}</Heading>
-            <div style={{ display:"grid", gap:6, marginTop:12 }}>
-              {data.settings.zones.map((z:any)=>(<div key={z.code} style={{ display:"flex", justifyContent:"space-between" }}><Text size="small">{z.name}</Text><strong>{money(z.feeMad)}</strong></div>))}
-              <Text size="small">{t.freeOver} {money(data.settings.free_shipping_threshold_mad)} · {t.loyalty} {data.settings.loyalty.earnMadPerPoint} د.م.، {data.settings.loyalty.pointsPer10Mad} {t.loyalty2}</Text>
-              <Text size="small">{t.sdIncluded}</Text>
-              <Text size="small">{data.settings.promotions_note}</Text>
-            </div>
-          </Container>
-        </div>
-      </div>
-      </>)}
+        <Container>
+          <Heading level="h2">{t.settings}</Heading>
+          <div style={{ display:"grid", gap:6, marginTop:12 }}>
+            {data.settings.zones.map((z:any)=>(<div key={z.code} style={{ display:"flex", justifyContent:"space-between" }}><Text size="small">{z.name}</Text><strong>{money(z.feeMad)}</strong></div>))}
+            <Text size="small">{t.freeOver} {money(data.settings.free_shipping_threshold_mad)} · {t.loyalty} {data.settings.loyalty.earnMadPerPoint} د.م.، {data.settings.loyalty.pointsPer10Mad} {t.loyalty2}</Text>
+            <Text size="small">{t.sdIncluded}</Text>
+            <Text size="small">{data.settings.promotions_note}</Text>
+          </div>
+        </Container>
+      </div>)}
 
       {!!err && <Container><Text>{err}</Text></Container>}
     </div>
   )
 }
-export const config = defineRouteConfig({ label: "📊 لوحة قيادة COD" })
+export const config = defineRouteConfig({ label: "lamsaMenu.dashboard", rank: 1 })
 export default CodPage
