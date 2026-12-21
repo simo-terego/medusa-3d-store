@@ -1,5 +1,5 @@
 /**
- * LAMSA hero rotation (Simo 2026-12-19): 10 women's products on a hanging rail,
+ * LAMSA hero rotation (Simo 2026-12-19): 9 women's products on a hanging rail,
  * random start per refresh (Simo: women only in the hero). Every photo is the product's best real photo with
  * the background erased (rembg cutout, light WebP in /public). Products
  * whose cutout came out dirty (extra figures, poster text, artifacts)
@@ -79,19 +79,6 @@ export const HERO_PRODUCTS: HeroProduct[] = [
       ar: "كسوة طويلة خفيفة بقماش كيتنفس، مثالية لأيام الصيف. طلبي دابا وخلصي غير ملي توصلك.",
       fr: "Robe longue et légère en tissu respirant, parfaite pour l'été. Commandez, payez à la réception.",
       en: "Long, light dress in breathable fabric, perfect for summer days. Order now, pay on delivery.",
-    },
-  },
-  {
-    handle: "stockdyali-10000126",
-    img: "/hero-stockdyali-10000126.webp",
-    w: 556,
-    price: 179,
-    name: { ar: "شوميز نوڤا روز", fr: "Chemise Nova Rose", en: "Nova Rose Shirt" },
-    tagline: { ar: "كلاسيك ما كيخرجش من الموضة", fr: "Un classique intemporel", en: "A timeless classic" },
-    sub: {
-      ar: "شوميز مخططة بقصّة مريحة كتليق مع كلشي. التوصيل داخل في الثمن والدفع عند الاستلام.",
-      fr: "Chemise rayée à la coupe confortable, elle va avec tout. Livraison incluse, paiement à la livraison.",
-      en: "Striped shirt with a comfy fit that goes with everything. Delivery included, cash on delivery.",
     },
   },
   {
