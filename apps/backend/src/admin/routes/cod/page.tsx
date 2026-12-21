@@ -467,5 +467,5 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
     </div>
   )
 }
-export const config = defineRouteConfig({ label: "lamsaMenu.dashboard", rank: 1 })
+export const config = defineRouteConfig({ label: "lamsaMenu.dashboard", rank: 1, translationNs: "translation" })
 export default CodPage
