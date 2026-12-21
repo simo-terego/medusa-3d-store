@@ -44,8 +44,21 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const medusaById: Record<string, any> = {}
   try {
     const query: any = req.scope.resolve(ContainerRegistrationKeys.QUERY)
-    const { data } = await query.graph({ entity: "order", fields: ["id", "status", "payment_status", "fulfillment_status", "currency_code", "email", "sales_channel.name"], pagination: { take: 200 } })
-    for (const o of data || []) medusaById[o.id] = o
+    const { data } = await query.graph({ entity: "order", fields: ["id", "status", "currency_code", "email", "sales_channel.name", "payment_collections.status", "payment_collections.amount", "payment_collections.captured_amount", "fulfillments.packed_at", "fulfillments.shipped_at", "fulfillments.delivered_at", "fulfillments.canceled_at"], pagination: { take: 200 } })
+    for (const o of data || []) {
+      const pcs = o.payment_collections || []
+      const captured = pcs.reduce((a: number, x: any) => a + Number(x.captured_amount || 0), 0)
+      const due = pcs.reduce((a: number, x: any) => a + Number(x.amount || 0), 0)
+      o.payment_status = captured > 0 && due > 0 && captured >= due ? "paid"
+        : captured > 0 ? "partially_paid"
+        : pcs.some((x: any) => x.status === "authorized") ? "authorized"
+        : pcs.some((x: any) => x.status === "canceled") ? "canceled" : "not_paid"
+      const fs = (o.fulfillments || []).filter((x: any) => !x.canceled_at)
+      o.fulfillment_status = fs.some((x: any) => x.delivered_at) ? "delivered"
+        : fs.some((x: any) => x.shipped_at) ? "shipped"
+        : fs.length ? "fulfilled" : "not_fulfilled"
+      medusaById[o.id] = o
+    }
   } catch { /* Medusa fields optional */ }
   const stageCounts: Record<string, number> = Object.fromEntries(CONFIRMATION_STAGES.map(s => [s, 0]))
   let deliveredTotal = 0, deliveredShipping = 0, commissionTotal = 0, pendingCash = 0

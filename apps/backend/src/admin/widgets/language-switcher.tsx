@@ -10,7 +10,8 @@ const LANGS = [
 
 
 const SIDEBAR_CSS = `
-nav.py-3, nav.py-3 > div { display: flex; flex-direction: column; }
+nav.py-3 { display: flex; flex-direction: column; }
+nav.py-3 > div { display: contents; }
 nav.py-3 a svg { width: 18px; height: 18px; flex: none; }
 nav.py-3 div.w-full:has(> a[href="/app/orders"]) { display: none !important; }
 nav.py-3 div.w-full:has(> a[href="/app/cod"]) { order: 1; }
