@@ -652,3 +652,4 @@ html[data-theme="light"] .lamsa-footer {
 html[data-theme="light"] .lamsa-footer * { color: #3d3d46 !important; }
 html[data-theme="light"] .lamsa-footer a:hover { color: #5a7300 !important; }
 html[data-theme="light"] .lamsa-footer .text-\[\#ccff00\] { color: #5a7300 !important; }
+html[data-theme="light"] body .lamsa-announce { background-color: #eef3d8 !important; }
