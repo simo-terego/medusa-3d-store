@@ -19,7 +19,7 @@ const T: Record<Lang, any> = {
     products:"المنتجات — الربح والصور", published:"منشور", draft:"مسودة", photos:"صور", needPhotos:"خاص بزاف ديال الصور", price:"ثمن", cost:"كلفة", margin:"هامش", commission:"عمولة", stock:"ستوك", lowStock:"تنبيه ستوك قليل",
     abandoned:"سلال متروكة", visitor:"زائر", product:"منتج", noAbandoned:"حتى سلة متروكة ما كاينة.", settings:"إعدادات COD", freeOver:"توصيل مجاني فوق", sdIncluded:"منتجات الأفيلييت (Stock Dyali + COD Outfit): التوصيل داخل في الثمن (0) ديما", loyalty:"الولاء: نقطة لكل", loyalty2:"نقطة = 10 د.م.",
     bulk:"إجراءات جماعية", selected:"مختار", applyStage:"طبّق المرحلة", exportCsv:"تصدير CSV", printLabel:"اطبع ملصق", note:"ملاحظة", addNote:"زيد ملاحظة للطلب",
-    tasks:"مهام اليوم", addTask:"زيد مهمة…", add:"زيد", templates:"قوالب واتساب", tplConfirm:"تأكيد", tplShipped:"تصيفط", tplDelivered:"توصل",
+    tasks:"مهام اليوم", addTask:"زيد مهمة…", add:"زيد", templates:"قوالب واتساب", pay:"الدفع", fulfill:"التنفيذ", channel:"القناة", medusaDetails:"تفاصيل Medusa", codPay:"عند الاستلام", tplConfirm:"تأكيد", tplShipped:"تصيفط", tplDelivered:"توصل",
 affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)", affPending:"كنستنى يتصرف (تأكد/في الطريق)", affInConf:"في التأكيد", affLost:"ضاع في الإرجاع", affCancelled:"ضاع في الإلغاء", affBySource:"حسب المصدر", affByProduct:"حسب المنتج", affPerUnit:"ربح/قطعة", affUnits:"قطعة توصلات", affNote:"الربح كيتحسب غير ملي الطلب كيوصل. اللي تأكد ولا في الطريق هو اللي كنستناو يتصرف.", affUnknown:"قطع بلا عمولة معروفة",
     alertsTitle:"تنبيهات مباشرة", alertsNone:"حتى تنبيه ما كاين 🎉", alNew:"طلب جديد", alUnconf:"ما تأكدش", alOut:"سالا الستوك", alLow:"ستوك قليل", alCart:"سلة متروكة", hours:"ساعة", attempts:"محاولات",
     remindersTitle:"تذكير التأكيد — طلبات ما تأكداتش", remindersNone:"كلشي تأكد 🎉", age:"العمر", waStage:"واتساب حسب المرحلة",
@@ -33,7 +33,7 @@ affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)"
     products:"Produits — marge et photos", published:"Publié", draft:"Brouillon", photos:"photos", needPhotos:"il faut plus de photos", price:"Prix", cost:"Coût", margin:"Marge", commission:"Commission", stock:"Stock", lowStock:"Alerte stock faible",
     abandoned:"Paniers abandonnés", visitor:"Visiteur", product:"produit(s)", noAbandoned:"Aucun panier abandonné.", settings:"Réglages COD", freeOver:"Livraison gratuite dès", sdIncluded:"Affiliation (Stock Dyali + COD Outfit) : livraison incluse dans le prix (0)", loyalty:"Fidélité : 1 point par", loyalty2:"points = 10 DH",
     bulk:"Actions groupées", selected:"sélectionné(s)", applyStage:"Appliquer l'étape", exportCsv:"Exporter CSV", printLabel:"Imprimer étiquette", note:"Note", addNote:"Ajouter une note",
-    tasks:"Tâches du jour", addTask:"Ajouter une tâche…", add:"Ajouter", templates:"Modèles WhatsApp", tplConfirm:"Confirmation", tplShipped:"Expédié", tplDelivered:"Livré",
+    tasks:"Tâches du jour", addTask:"Ajouter une tâche…", add:"Ajouter", templates:"Modèles WhatsApp", pay:"Paiement", fulfill:"Expédition", channel:"Canal", medusaDetails:"Détails Medusa", codPay:"à la livraison", tplConfirm:"Confirmation", tplShipped:"Expédié", tplDelivered:"Livré",
     affTitle:"Gains affiliation", affEarned:"Gagné (livré)", affPending:"En attente de paiement (confirmé/en route)", affInConf:"En confirmation", affLost:"Perdu en retours", affCancelled:"Perdu en annulations", affBySource:"Par source", affByProduct:"Par produit", affPerUnit:"Gain/pièce", affUnits:"pièces livrées", affNote:"Le gain ne compte qu'à la livraison. Confirmé/en route = en attente de paiement.", affUnknown:"pièces sans commission connue",
     alertsTitle:"Alertes en direct", alertsNone:"Aucune alerte 🎉", alNew:"Nouvelle commande", alUnconf:"Non confirmée", alOut:"Rupture de stock", alLow:"Stock faible", alCart:"Panier abandonné", hours:"h", attempts:"tentatives",
     remindersTitle:"Rappels de confirmation", remindersNone:"Tout est confirmé 🎉", age:"Âge", waStage:"WhatsApp selon l'étape",
@@ -47,7 +47,7 @@ affTitle:"أرباح الأفيلييت", affEarned:"ربح مؤكد (توصل)"
     products:"Products — margin & photos", published:"Published", draft:"Draft", photos:"photos", needPhotos:"needs more photos", price:"Price", cost:"Cost", margin:"Margin", commission:"Commission", stock:"Stock", lowStock:"Low stock alert",
     abandoned:"Abandoned carts", visitor:"Visitor", product:"item(s)", noAbandoned:"No abandoned carts.", settings:"COD settings", freeOver:"Free shipping over", sdIncluded:"Affiliate (Stock Dyali + COD Outfit): delivery included in price (0)", loyalty:"Loyalty: 1 point per", loyalty2:"points = 10 MAD",
     bulk:"Bulk actions", selected:"selected", applyStage:"Apply stage", exportCsv:"Export CSV", printLabel:"Print label", note:"Note", addNote:"Add order note",
-    tasks:"Today's tasks", addTask:"Add a task…", add:"Add", templates:"WhatsApp templates", tplConfirm:"Confirm", tplShipped:"Shipped", tplDelivered:"Delivered",
+    tasks:"Today's tasks", addTask:"Add a task…", add:"Add", templates:"WhatsApp templates", pay:"Payment", fulfill:"Fulfillment", channel:"Channel", medusaDetails:"Medusa details", codPay:"cash on delivery", tplConfirm:"Confirm", tplShipped:"Shipped", tplDelivered:"Delivered",
     affTitle:"Affiliate profit", affEarned:"Earned (delivered)", affPending:"Awaiting payout (confirmed/on the way)", affInConf:"In confirmation", affLost:"Lost in returns", affCancelled:"Lost in cancellations", affBySource:"By source", affByProduct:"By product", affPerUnit:"Profit/unit", affUnits:"units delivered", affNote:"Profit counts only when delivered. Confirmed/on the way = awaiting payout.", affUnknown:"units with unknown commission",
     alertsTitle:"Live alerts", alertsNone:"No alerts 🎉", alNew:"New order", alUnconf:"Unconfirmed", alOut:"Out of stock", alLow:"Low stock", alCart:"Abandoned cart", hours:"h", attempts:"attempts",
     remindersTitle:"Confirmation reminders", remindersNone:"All confirmed 🎉", age:"Age", waStage:"WhatsApp by stage",
@@ -61,7 +61,7 @@ const card: React.CSSProperties = { border:"1px solid rgba(128,128,128,.25)", bo
 const grid = responsiveGrid
 const SECTION: Record<string, Record<Lang,[string,string]>> = {
   dashboard:{ar:["لوحة قيادة COD","نظرة وحدة على الطلبات والفلوس والمهام ديال اليوم."],fr:["Tableau COD","Commandes, argent et tâches du jour en un coup d'œil."],en:["COD Dashboard","Orders, money and today's tasks at a glance."]},
-  orders:{ar:["طلبات COD","أكّد بالتيليفون، بدّل المرحلة، وصيفط واتساب من نفس البلاصة."],fr:["Commandes COD","Confirmer, changer d'étape et écrire sur WhatsApp au même endroit."],en:["COD Orders","Confirm, move stages and message on WhatsApp in one place."]},
+  orders:{ar:["الطلبات","أكّد بالتيليفون، بدّل المرحلة، وصيفط واتساب من نفس البلاصة."],fr:["Commandes","Confirmer, changer d'étape et écrire sur WhatsApp au même endroit."],en:["Orders","Confirm, move stages and message on WhatsApp in one place."]},
   alerts:{ar:["التنبيهات والتذكير","شنو خاصو يتصلّح دابا: طلبات جديدة، تأكيدات متأخرة وسلال متروكة."],fr:["Alertes et rappels","À traiter maintenant : nouvelles commandes, confirmations en retard, paniers abandonnés."],en:["Alerts & reminders","Act now: new orders, late confirmations and abandoned carts."]},
   profits:{ar:["أرباح الأفيلييت","الربح المؤكد واللي كنستناو يتصرف، حسب المصدر والمنتج."],fr:["Gains affiliation","Gains confirmés et en attente, par source et par produit."],en:["Affiliate profit","Earned and awaiting payout, by source and product."]},
   sync:{ar:["مزامنة المنصات","طلبات تأكدات وجاهزة لـStock Dyali وCOD Outfit — تحضير فقط."],fr:["Synchro plateformes","Commandes confirmées prêtes pour Stock Dyali et COD Outfit — préparation seulement."],en:["Platform sync","Confirmed orders ready for Stock Dyali and COD Outfit — prepare only."]},
@@ -80,6 +80,12 @@ const stageMsg = (t:any, o:any) => {
   }
 }
 
+const STATUS_T: Record<Lang, Record<string,string>> = {
+  ar: { not_paid:"غير مدفوع", paid:"مدفوع", captured:"مقبوض", authorized:"مصرّح", partially_paid:"مدفوع جزئياً", partially_captured:"مقبوض جزئياً", refunded:"مرجوع", canceled:"ملغى", not_fulfilled:"ما تصيفطش", fulfilled:"تصيفط", partially_fulfilled:"تصيفط جزئياً", shipped:"في الطريق", partially_shipped:"تصيفط جزئياً", delivered:"توصل", partially_delivered:"توصل جزئياً", pending:"قيد الانتظار", completed:"كامل", draft:"مسودة", requires_action:"خاص إجراء", awaiting:"كنستناو" },
+  fr: { not_paid:"Non payé", paid:"Payé", captured:"Encaissé", authorized:"Autorisé", partially_paid:"Partiellement payé", refunded:"Remboursé", canceled:"Annulé", not_fulfilled:"Non expédié", fulfilled:"Expédié", partially_fulfilled:"Partiellement expédié", shipped:"En route", delivered:"Livré", pending:"En attente", completed:"Terminé", draft:"Brouillon", requires_action:"Action requise", awaiting:"En attente" },
+  en: { not_paid:"Not paid", paid:"Paid", captured:"Captured", authorized:"Authorized", partially_paid:"Partially paid", refunded:"Refunded", canceled:"Canceled", not_fulfilled:"Not fulfilled", fulfilled:"Fulfilled", partially_fulfilled:"Partially fulfilled", shipped:"Shipped", delivered:"Delivered", pending:"Pending", completed:"Completed", draft:"Draft", requires_action:"Requires action", awaiting:"Awaiting" },
+}
+const statusLabel = (lang: Lang, v: any) => v ? (STATUS_T[lang][String(v)] || String(v)) : "—"
 
 const LIVE_T: Record<Lang, any> = {
   ar: { title:"Node مباشرة — الزوار والبحث والخادم", viewers:"زوار دابا", views:"مشاهدات المنتجات", topViewed:"الأكثر مشاهدة", topSearches:"أكثر ما تقلب عليه", server:"الخادم", uptime:"مدة التشغيل", memory:"الذاكرة", index:"فهرس البحث", cache:"ذاكرة البحث", empty:"مازال حتى نشاط — افتح المتجر وتصفح" },
@@ -362,6 +368,7 @@ const CodPage = ({ section = "dashboard" }: { section?: string } = {}) => {
                 </div>
                 <Text size="small">{o.city} · {o.phone} · {new Date(o.created_at).toLocaleString("fr-MA")}</Text>
                 {!!o.items?.length && <Text size="small">{o.items.join("، ")}</Text>}
+                <Text size="small">{t.pay}: {t.codPay} ({statusLabel(lang, o.payment_status)}) · {t.fulfill}: {statusLabel(lang, o.fulfillment_status)}{o.channel ? ` · ${t.channel}: ${o.channel}` : ""}{o.email ? ` · ${o.email}` : ""} · <a href={`/app/orders/${o.id}`} style={{ textDecoration:"underline" }}>{t.medusaDetails}</a></Text>
                 {!!o.notes && <Text size="small">📝 {o.notes}</Text>}
               </div>
               <div style={{ textAlign:"center" }}><div style={{ fontSize:20, fontWeight:800 }}>{money(o.total)}</div><Text size="small">{t.shipping} {money(o.shipping)}</Text></div>

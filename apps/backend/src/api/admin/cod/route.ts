@@ -41,6 +41,12 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     }
   } catch { /* prices optional in admin */ }
 
+  const medusaById: Record<string, any> = {}
+  try {
+    const query: any = req.scope.resolve(ContainerRegistrationKeys.QUERY)
+    const { data } = await query.graph({ entity: "order", fields: ["id", "status", "payment_status", "fulfillment_status", "currency_code", "email", "sales_channel.name"], pagination: { take: 200 } })
+    for (const o of data || []) medusaById[o.id] = o
+  } catch { /* Medusa fields optional */ }
   const stageCounts: Record<string, number> = Object.fromEntries(CONFIRMATION_STAGES.map(s => [s, 0]))
   let deliveredTotal = 0, deliveredShipping = 0, commissionTotal = 0, pendingCash = 0
   const orderRows = orders.map((o: any) => {
@@ -51,6 +57,9 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     if (stage === "delivered") { deliveredTotal += total; deliveredShipping += shipping }
     if (["confirmed","ready_to_ship","dispatched"].includes(stage)) pendingCash += total
     return { id: o.id, display_id: o.display_id, stage, total, shipping,
+      status: medusaById[o.id]?.status || o.status || "", payment_status: medusaById[o.id]?.payment_status || "",
+      fulfillment_status: medusaById[o.id]?.fulfillment_status || "", currency_code: medusaById[o.id]?.currency_code || o.currency_code || "mad",
+      email: medusaById[o.id]?.email || o.email || "", channel: medusaById[o.id]?.sales_channel?.name || "",
       phone: o.metadata?.cod_phone || o.shipping_address?.phone || "",
       phone_risk: o.metadata?.cod_phone_risk || "ok",
       call_attempts: Number(o.metadata?.cod_call_attempts || 0),
