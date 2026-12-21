@@ -61,7 +61,20 @@ const fetchJson = async (url: string) => {
       signal: ctrl.signal,
       redirect: "follow",
     })
-    if (r.status === 429) throw new Error("rate_limited")
+    if (r.status === 429) {
+      // One polite retry after a pause, then stop (respect the limit).
+      await new Promise((res) => setTimeout(res, 2500))
+      const r2 = await fetch(url, {
+        headers: { "user-agent": UA, accept: "application/json" },
+        signal: ctrl.signal,
+        redirect: "follow",
+      })
+      if (r2.status === 429) throw new Error("rate_limited")
+      if (!r2.ok) return null
+      const text2 = await r2.text()
+      if (text2.length > 8_000_000) throw new Error("response_too_large")
+      try { return JSON.parse(text2) } catch { return null }
+    }
     if (!r.ok) return null
     const text = await r.text()
     if (text.length > 8_000_000) throw new Error("response_too_large")
@@ -128,6 +141,7 @@ async function fetchShopify(origin: string): Promise<ImportedProduct[] | null> {
       })
     }
     if (products.length < 250) break
+    await new Promise((res) => setTimeout(res, 600))
   }
   return out.length ? out : null
 }
@@ -177,6 +191,7 @@ async function fetchWoo(origin: string): Promise<ImportedProduct[] | null> {
       })
     }
     if (data.length < 100) break
+    await new Promise((res) => setTimeout(res, 600))
   }
   return out.length ? out : null
 }
