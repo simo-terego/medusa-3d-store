@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server"
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL
 const PUBLISHABLE_API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
-const DEFAULT_REGION = process.env.NEXT_PUBLIC_DEFAULT_REGION || "dk"
+const DEFAULT_REGION = process.env.NEXT_PUBLIC_DEFAULT_REGION || "ma"
 
 const regionMapCache = {
   regionMap: new Map<string, HttpTypes.StoreRegion>(),
@@ -14,9 +14,9 @@ async function getRegionMap(cacheId: string) {
   const { regionMap, regionMapUpdated } = regionMapCache
 
   if (!BACKEND_URL) {
-    throw new Error(
-      "Middleware.ts: Error fetching regions. Did you set up regions in your Medusa Admin and define a NEXT_PUBLIC_MEDUSA_BACKEND_URL environment variable."
-    )
+    // No backend configured: fall back to the default region instead of
+    // crashing every page with a runtime overlay.
+    return regionMap
   }
 
   if (
@@ -37,6 +37,8 @@ async function getRegionMap(cacheId: string) {
           tags: [`regions-${cacheId}`],
         },
         cache: "force-cache",
+        // Never hang a page on a booting/down backend.
+        signal: AbortSignal.timeout(5000),
       })
 
       if (!response.ok) {
@@ -44,13 +46,12 @@ async function getRegionMap(cacheId: string) {
       }
 
       ;({ regions } = await response.json())
-    } catch (error) {
-      // Keep using the regions we have until the backend is back, so an outage doesn't break every page
-      if (regionMap.size) {
-        return regionMap
-      }
-
-      throw error
+    } catch {
+      // Backend down or still booting (e.g. right after a PC restart):
+      // keep using the regions we have, or an empty map so the middleware
+      // falls back to the default region. Never throw: a thrown fetch here
+      // turns every page into a runtime-error overlay.
+      return regionMap
     }
 
     if (!regions?.length) {
