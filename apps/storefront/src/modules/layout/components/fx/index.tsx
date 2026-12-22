@@ -53,14 +53,16 @@ export default function Fx({ backTopLabel }: { backTopLabel: string }) {
           const r = card.getBoundingClientRect()
           const px = (e.clientX - r.left) / r.width - 0.5
           const py = (e.clientY - r.top) / r.height - 0.5
-          card.style.setProperty("--ry", `${(px * 9).toFixed(2)}deg`)
-          card.style.setProperty("--rx", `${(-py * 9).toFixed(2)}deg`)
+          card.style.setProperty("--ry", `${(px * 3).toFixed(2)}deg`)
+          card.style.setProperty("--rx", `${(-py * 3).toFixed(2)}deg`)
           card.style.setProperty("--mx", `${((px + 0.5) * 100).toFixed(1)}%`)
           card.style.setProperty("--my", `${((py + 0.5) * 100).toFixed(1)}%`)
           lastCard = card
         }
+        // Product-card buttons stay still (Simo 2026-12-22: calm hover
+        // only, no shake) — magnetic pull applies elsewhere only.
         const btn = (e.target as HTMLElement).closest?.(
-          ".cj-btn"
+          ".cj-btn:not(.cj-card .cj-btn)"
         ) as HTMLElement | null
         if (btn !== lastBtn) resetBtn()
         if (btn) {

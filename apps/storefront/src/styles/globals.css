@@ -251,6 +251,22 @@ footer { background: #121216 !important; border-color: #30303a !important; }
 }
 .cj-badge { animation: cj-badge-pulse 2.8s ease-in-out infinite; }
 
+/* Product-card buttons: calm hover only (Simo 2026-12-22 — the 3 buttons
+   shook too much). No pulse, no shine sweep, no grow/shrink: colour and
+   border ease in smoothly, the button itself never moves. */
+.cj-card .cj-btn {
+  animation: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    color 0.25s ease, filter 0.25s ease;
+}
+.cj-card .cj-btn::after { display: none; }
+.cj-card .cj-btn:hover:not(:disabled) {
+  transform: none;
+  filter: brightness(1.06);
+}
+.cj-card .cj-btn:active:not(:disabled) { transform: none; }
+.cj-card .cj-badge { animation: none; }
+
 @media (prefers-reduced-motion: reduce) {
   .cj-card, .cj-card img, .cj-reveal, .cj-btn, .cj-btn::after {
     transition: none !important;
