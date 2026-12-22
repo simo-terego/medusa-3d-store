@@ -2,6 +2,7 @@
 
 import DriveVideoFacade from "@modules/products/components/drive-video-facade"
 import { useState } from "react"
+import Image from "next/image"
 
 /**
  * Ad landing gallery: real product photos (first eager, rest lazy) +
@@ -50,14 +51,12 @@ export default function LpGallery({
         )
       ) : (
         current && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={current.src}
             alt={title}
             width={900}
             height={1125}
-            fetchPriority={selected === 0 ? "high" : "auto"}
-            loading={selected === 0 ? "eager" : "lazy"}
+            priority={selected === 0}
             className="aspect-[4/5] w-full rounded-3xl object-cover"
           />
         )
@@ -75,8 +74,7 @@ export default function LpGallery({
                 selected === i ? "border-[#ccff00]" : "border-transparent opacity-70"
               }`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={img.thumb}
                 alt=""
                 width={160}
