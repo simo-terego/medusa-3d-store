@@ -289,7 +289,8 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
   background: linear-gradient(90deg, #ccff00, #7CFC00); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
 [dir="rtl"] .cj-progress { transform-origin: 100% 50%; }
 .cj-cursor-glow { position: fixed; top: 0; left: 0; width: 520px; height: 520px; z-index: 1; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle, rgba(204,255,0,0.07) 0%, transparent 62%); transition: opacity 0.4s ease; will-change: transform; }
+  background: radial-gradient(circle, rgba(204,255,0,0.10) 0%, rgba(204,255,0,0.04) 38%, transparent 65%); transition: opacity 0.45s ease; will-change: transform; }
+html[data-theme="light"] .cj-cursor-glow { background: radial-gradient(circle, rgba(140,180,0,0.10) 0%, rgba(140,180,0,0.04) 38%, transparent 65%); }
 @media (pointer: coarse) { .cj-cursor-glow { display: none; } }
 .cj-back-top { position: fixed; bottom: 96px; inset-inline-end: 18px; z-index: 80; width: 46px; height: 46px; border-radius: 999px;
   background: #ccff00; color: #121216; font-size: 20px; font-weight: 900; box-shadow: 0 10px 28px rgba(0,0,0,.5);

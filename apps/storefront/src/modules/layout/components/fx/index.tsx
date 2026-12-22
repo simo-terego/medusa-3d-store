@@ -20,8 +20,41 @@ export default function Fx({ backTopLabel }: { backTopLabel: string }) {
     ).matches
     const fine = window.matchMedia("(pointer: fine)").matches
     let raf = 0
+    let glowRaf = 0
     let lastCard: HTMLElement | null = null
     let lastBtn: HTMLElement | null = null
+    // Smooth mouse-follow glow (Simo 2026-12-22): the glow lerps
+    // toward the cursor with a soft lag instead of snapping to it.
+    const glowPos = { x: -260, y: -260 }
+    const glowTarget = { x: -260, y: -260 }
+    let glowSeen = false
+
+    const glowLoop = () => {
+      glowRaf = 0
+      const dx = glowTarget.x - glowPos.x
+      const dy = glowTarget.y - glowPos.y
+      glowPos.x += dx * 0.085
+      glowPos.y += dy * 0.085
+      if (glowRef.current) {
+        glowRef.current.style.transform = `translate3d(${glowPos.x.toFixed(1)}px, ${glowPos.y.toFixed(1)}px, 0)`
+      }
+      // Keep animating only while still catching up (light on CPU).
+      if (Math.abs(dx) > 0.4 || Math.abs(dy) > 0.4) {
+        glowRaf = requestAnimationFrame(glowLoop)
+      }
+    }
+    const moveGlow = (clientX: number, clientY: number) => {
+      glowTarget.x = clientX - 260
+      glowTarget.y = clientY - 260
+      if (!glowSeen) {
+        // First sighting: start at the cursor, no sweep from corner.
+        glowSeen = true
+        glowPos.x = glowTarget.x
+        glowPos.y = glowTarget.y
+      }
+      if (glowRef.current) glowRef.current.style.opacity = "1"
+      if (!glowRaf) glowRaf = requestAnimationFrame(glowLoop)
+    }
 
     const resetCard = () => {
       if (lastCard) {
@@ -38,13 +71,10 @@ export default function Fx({ backTopLabel }: { backTopLabel: string }) {
     }
 
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") moveGlow(e.clientX, e.clientY)
       if (raf) return
       raf = requestAnimationFrame(() => {
         raf = 0
-        if (glowRef.current) {
-          glowRef.current.style.transform = `translate(${e.clientX - 260}px, ${e.clientY - 260}px)`
-          glowRef.current.style.opacity = "1"
-        }
         const card = (e.target as HTMLElement).closest?.(
           ".cj-card"
         ) as HTMLElement | null
@@ -97,6 +127,7 @@ export default function Fx({ backTopLabel }: { backTopLabel: string }) {
       removeEventListener("pointermove", onMove)
       document.documentElement.removeEventListener("pointerleave", onLeave)
       if (raf) cancelAnimationFrame(raf)
+      if (glowRaf) cancelAnimationFrame(glowRaf)
     }
   }, [])
 
