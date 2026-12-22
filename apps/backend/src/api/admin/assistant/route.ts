@@ -430,10 +430,15 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
         query.graph({ entity: "shipping_profile", fields: ["id"] }).catch(() => ({ data: [] })),
         query.graph({ entity: "sales_channel", fields: ["id"] }).catch(() => ({ data: [] })),
       ])
-      const handle =
-        "lamsa-" +
-        title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) +
-        "-" + Date.now().toString(36)
+      const slug = title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40)
+        .replace(/-+$/g, "")
+      const handle = ["lamsa", slug, Date.now().toString(36)]
+        .filter(Boolean)
+        .join("-")
       const { result } = await createProductsWorkflow(req.scope).run({
         input: {
           products: [
