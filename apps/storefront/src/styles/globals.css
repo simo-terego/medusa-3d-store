@@ -288,8 +288,9 @@ main, .cj-page-in { animation: cj-page-in 0.45s ease both; }
 .cj-progress { position: fixed; top: 0; inset-inline-start: 0; height: 3px; width: 100%; z-index: 90;
   background: linear-gradient(90deg, #ccff00, #7CFC00); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
 [dir="rtl"] .cj-progress { transform-origin: 100% 50%; }
-.cj-cursor-glow { position: fixed; top: 0; left: 0; width: 520px; height: 520px; z-index: 1; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle, rgba(204,255,0,0.10) 0%, rgba(204,255,0,0.04) 38%, transparent 65%); transition: opacity 0.45s ease; will-change: transform; }
+/* z-40: above hero/sections (opaque bgs hid it at z-1 on home), below header z-50 */
+.cj-cursor-glow { position: fixed; top: 0; left: 0; width: 520px; height: 520px; z-index: 40; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(204,255,0,0.13) 0%, rgba(204,255,0,0.05) 38%, transparent 65%); transition: opacity 0.45s ease; will-change: transform; }
 html[data-theme="light"] .cj-cursor-glow { background: radial-gradient(circle, rgba(140,180,0,0.10) 0%, rgba(140,180,0,0.04) 38%, transparent 65%); }
 @media (pointer: coarse) { .cj-cursor-glow { display: none; } }
 .cj-back-top { position: fixed; bottom: 96px; inset-inline-end: 18px; z-index: 80; width: 46px; height: 46px; border-radius: 999px;
