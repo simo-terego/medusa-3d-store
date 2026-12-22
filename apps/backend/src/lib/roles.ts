@@ -5,16 +5,16 @@ import { Modules } from "@medusajs/framework/utils"
 export const ROLE_MODULES = [
   "dashboard", "orders", "pos", "alerts", "profits", "ops", "products_stock", "customers",
   "store_settings", "roles",
-  "promotions",
+  "promotions", "assistant",
 ] as const
 export const SUPER_EMAIL = "admin@squidlux.local"
 const all = (level: number) => Object.fromEntries(ROLE_MODULES.map((m) => [m, level]))
 export const PRESET_ROLES = [
   { id: "preset_manager", name: "مدير", preset: true, perms: all(3) },
   { id: "preset_confirmer", name: "مؤكد طلبات", preset: true,
-    perms: { ...all(0), dashboard: 1, orders: 3, alerts: 2, customers: 1, ops: 2 } },
+    perms: { ...all(0), dashboard: 1, orders: 3, alerts: 2, customers: 1, ops: 2, assistant: 1 } },
   { id: "preset_cashier", name: "كاشير POS", preset: true,
-    perms: { ...all(0), pos: 2, orders: 1, products_stock: 1, ops: 1 } },
+    perms: { ...all(0), pos: 2, orders: 1, products_stock: 1, ops: 1, assistant: 1 } },
   { id: "preset_viewer", name: "مشاهد", preset: true, perms: all(1) },
 ]
 export async function getRolesState(scope: any) {

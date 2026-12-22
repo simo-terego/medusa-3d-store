@@ -5,11 +5,11 @@ import { useEffect, useState } from "react"
 import { FullWidthStyle, fullRoot } from "../../lib/full-width"
 
 type Lang = "ar" | "fr" | "en"
-const MODULES = ["dashboard","orders","pos","alerts","profits","ops","products_stock","customers","store_settings","promotions","roles"]
+const MODULES = ["dashboard","orders","pos","alerts","profits","ops","products_stock","customers","store_settings","promotions","roles","assistant"]
 const MOD: Record<Lang, Record<string,string>> = {
-  ar: { dashboard:"لوحة القيادة", orders:"الطلبات", pos:"نقطة البيع POS", alerts:"التنبيهات والتذكير", profits:"أرباح الأفيلييت", ops:"العمليات والفلوس", products_stock:"المنتجات", customers:"الزبناء والإرجاع", store_settings:"الإعدادات", roles:"الأدوار والصلاحيات", promotions:"العروض والأسعار" },
-  fr: { dashboard:"Tableau de bord", orders:"Commandes", pos:"Point de vente POS", alerts:"Alertes et rappels", profits:"Gains affiliation", ops:"Opérations et caisse", products_stock:"Produits", customers:"Clients et retours", store_settings:"Réglages", roles:"Rôles et permissions", promotions:"Promotions et prix" },
-  en: { dashboard:"Dashboard", orders:"Orders", pos:"Point of Sale POS", alerts:"Alerts & reminders", profits:"Affiliate profit", ops:"Operations & cash", products_stock:"Products", customers:"Customers & returns", store_settings:"Settings", roles:"Roles & permissions", promotions:"Promotions & prices" },
+  ar: { dashboard:"لوحة القيادة", orders:"الطلبات", pos:"نقطة البيع POS", alerts:"التنبيهات والتذكير", profits:"أرباح الأفيلييت", ops:"العمليات والفلوس", products_stock:"المنتجات", customers:"الزبناء والإرجاع", store_settings:"الإعدادات", roles:"الأدوار والصلاحيات", promotions:"العروض والأسعار", assistant:"مساعد لمسة" },
+  fr: { dashboard:"Tableau de bord", orders:"Commandes", pos:"Point de vente POS", alerts:"Alertes et rappels", profits:"Gains affiliation", ops:"Opérations et caisse", products_stock:"Produits", customers:"Clients et retours", store_settings:"Réglages", roles:"Rôles et permissions", promotions:"Promotions et prix", assistant:"Assistant LAMSA" },
+  en: { dashboard:"Dashboard", orders:"Orders", pos:"Point of Sale POS", alerts:"Alerts & reminders", profits:"Affiliate profit", ops:"Operations & cash", products_stock:"Products", customers:"Customers & returns", store_settings:"Settings", roles:"Roles & permissions", promotions:"Promotions & prices", assistant:"LAMSA Assistant" },
 }
 const T: Record<Lang, any> = {
   ar: { title:"الأدوار والصلاحيات", sub:"بحال Bagisto: صاوب دور، اختار لكل مودول شنو يقدر يدير، وعيّن الدور للمستخدم.", live:"مباشر", roles:"الأدوار", newRole:"دور جديد", name:"اسم الدور", save:"حفظ الدور", del:"حذف", all:"الكل", none:"حتى واحد", levels:["لا وصول","قراءة فقط","قراءة وكتابة","قراءة وكتابة وتعديل/حذف"], users:"تعيين الأدوار للمستخدمين", full:"وصول كامل (المالك)", noRole:"بلا دور — وصول كامل", preset:"جاهز", loading:"كنحمّل الأدوار…", err:"وقع مشكل", saved:"تحفظ", module:"المودول" },
