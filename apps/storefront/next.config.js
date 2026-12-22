@@ -23,6 +23,19 @@ const nextConfig = {
         source: "/:countryCode/products/:handle",
         headers: [{ key: "Vary", value: "Accept" }],
       },
+      {
+        // The SW itself must never be cached, or cache fixes never reach
+        // returning browsers and stale chunks keep being served.
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Service-Worker-Allowed", value: "/" },
+        ],
+      },
+      {
+        source: "/offline.html",
+        headers: [{ key: "Cache-Control", value: "no-cache" }],
+      },
     ]
   },
   async rewrites() {

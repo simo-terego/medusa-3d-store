@@ -14,7 +14,13 @@ export default function PowerBadge({ locale }: { locale?: string | null }) {
     window.addEventListener("load", measure)
     const iv = setInterval(measure, 1000)
     setTimeout(() => clearInterval(iv), 10000)
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {})
+    if ("serviceWorker" in navigator) {
+      // updateViaCache none: always check for a new SW so cache fixes land fast.
+      navigator.serviceWorker
+        .register("/sw.js", { updateViaCache: "none" })
+        .then((reg) => reg.update())
+        .catch(() => {})
+    }
     const onPrompt = (e: any) => { e.preventDefault(); setInstall(e) }
     window.addEventListener("beforeinstallprompt", onPrompt)
     return () => { window.removeEventListener("load", measure); window.removeEventListener("beforeinstallprompt", onPrompt) }
