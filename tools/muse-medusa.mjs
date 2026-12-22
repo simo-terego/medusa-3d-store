@@ -30,7 +30,7 @@ if (cmd === "products") {
   console.log("updated", product.id, product.status, product.title);
 } else if (cmd === "draft-test") {
   // Safe: create a draft, read it back, delete it.
-  const { product } = await api(`/admin/products`, { method: "POST", body: JSON.stringify({ title: "MUSE TEST DRAFT - delete me", status: "draft" }) });
+  const { product } = await api(`/admin/products`, { method: "POST", body: JSON.stringify({ title: "MUSE TEST DRAFT - delete me", status: "draft", options: [{ title: "Size", values: ["M"] }], variants: [{ title: "M", options: { Size: "M" }, prices: [{ amount: 1, currency_code: "mad" }] }] }) });
   console.log("created draft", product.id, product.status);
   const back = await api(`/admin/products/${product.id}`);
   console.log("read back", back.product.title);
