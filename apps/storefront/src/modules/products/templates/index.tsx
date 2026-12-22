@@ -16,6 +16,8 @@ import { HttpTypes } from "@medusajs/types"
 import { getLocale } from "@lib/data/locale-actions"
 import { t } from "@lib/i18n"
 import { RecordRecent } from "@modules/home/components/creative/client"
+import LpForm from "@modules/lp/lp-form"
+import { isFreeShippingProduct } from "@lib/cod"
 
 type ProductTemplateProps = {
   product: HttpTypes.StoreProduct
@@ -46,6 +48,18 @@ const ProductTemplate: React.FC<ProductTemplateProps> = async ({
   const { cheapestPrice } = getProductPrice({ product, locale })
   const defaultVariant =
     product.variants?.find(isVariantInStock) ?? product.variants?.[0]
+  const formVariants = (product.variants || [])
+    .map((v: any) => ({
+      id: v.id,
+      title:
+        (v.options || []).map((o: any) => o.value).filter(Boolean).join(" / ") ||
+        v.title ||
+        "",
+      price: Number(v.calculated_price?.calculated_amount || 0),
+      available: isVariantInStock(v),
+    }))
+    .filter((v) => v.price > 0)
+  const formLocale = locale.startsWith("fr") ? "fr" : locale.startsWith("en") ? "en" : "ar" 
 
   return (
     <>
@@ -107,6 +121,21 @@ const ProductTemplate: React.FC<ProductTemplateProps> = async ({
               region={region}
               currentLocale={locale}
             />
+            {formVariants.length > 0 && (
+              <section
+                aria-label={formLocale === "fr" ? "Commande directe" : "طلب مباشر"}
+                className="rounded-3xl border border-[#30303a] bg-[#1a1a20] p-4 small:p-5"
+              >
+                <LpForm
+                  embedded
+                  variants={formVariants}
+                  countryCode={countryCode}
+                  freeShipping={isFreeShippingProduct(product)}
+                  initialLocale={formLocale}
+                  handle={product.handle}
+                />
+              </section>
+            )}
           </div>
         </div>
 

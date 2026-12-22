@@ -26,6 +26,8 @@ const T = {
     soldOut: "سالا",
     error: "وقع مشكل، تأكد من المعلومات وعاود المحاولة",
     sending: "كنصيفط الطلب…",
+    heading: "اطلب مباشرة من هنا",
+    sub: "عمّر المعلومات وكنتصلو بيك للتأكيد، الدفع عند الاستلام",
   },
   fr: {
     order: "Commander — paiement à la livraison",
@@ -47,6 +49,8 @@ const T = {
     soldOut: "Épuisé",
     error: "Un problème est survenu, vérifiez et réessayez",
     sending: "Envoi de la commande…",
+    heading: "Commandez directement ici",
+    sub: "Remplissez le formulaire, appel de confirmation, paiement à la livraison",
   },
   en: {
     order: "Order now — cash on delivery",
@@ -68,6 +72,8 @@ const T = {
     soldOut: "Sold out",
     error: "Something went wrong, check and retry",
     sending: "Sending order…",
+    heading: "Order directly here",
+    sub: "Fill in the form, confirmation call, cash on delivery",
   },
 }
 
@@ -86,6 +92,7 @@ export default function LpForm({
   initialLocale,
   attribution,
   handle,
+  embedded = false,
 }: {
   variants: LpVariant[]
   countryCode: string
@@ -95,6 +102,8 @@ export default function LpForm({
   /** Sanitized UTM params from the ad URL, stored on cart -> order metadata. */
   attribution?: Record<string, string>
   handle?: string
+  /** Product-page embed: heading shown, no fixed sticky bar (page has its own). */
+  embedded?: boolean
 }) {
   const cookieLocale = useStoreLocale()
   const locale = initialLocale ?? cookieLocale
@@ -118,11 +127,18 @@ export default function LpForm({
     "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-white/40 outline-none focus:border-[#ccff00]"
 
   return (
-    <form action={formAction} className="grid gap-3" id="lp-order-form">
+    <form action={formAction} className="lamsa-cod-form grid gap-3" id={embedded ? "product-order-form" : "lp-order-form"}>
       <input type="hidden" name="variant_id" value={variantId} />
       <input type="hidden" name="country_code" value={countryCode} />
       <input type="hidden" name="locale" value={locale} />
       {handle && <input type="hidden" name="lp_handle" value={handle} />}
+      {embedded && <input type="hidden" name="order_source" value="product" />}
+      {embedded && (
+        <div>
+          <h2 className="text-xl font-black text-white">{t.heading}</h2>
+          <p className="mt-1 text-sm text-white/60">{t.sub}</p>
+        </div>
+      )}
       {Object.entries(attribution || {}).map(([k, v]) => (
         <input key={k} type="hidden" name={k} value={v} />
       ))}
@@ -166,6 +182,7 @@ export default function LpForm({
         inputMode="tel"
         autoComplete="tel"
         title={t.phone}
+        pattern="[+0-9][0-9 .\-]{8,14}"
         placeholder={t.phone}
         className={input}
       />
@@ -244,6 +261,7 @@ export default function LpForm({
       </div>
 
       {/* Sticky order bar: price + submit always reachable on ad traffic. */}
+      {!embedded && (
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#121216]/95 px-4 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <div className="min-w-0">
@@ -262,6 +280,7 @@ export default function LpForm({
           </button>
         </div>
       </div>
+      )}
     </form>
   )
 }

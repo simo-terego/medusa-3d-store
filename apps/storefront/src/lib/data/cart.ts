@@ -623,7 +623,7 @@ export async function placeLpOrder(currentState: unknown, formData: FormData) {
   const quantity = Math.max(1, Number(formData.get("quantity") || 1))
   const countryCode = String(formData.get("country_code") || "ma")
   if (!variantId) return "generic"
-  const metadata: Record<string, string> = { source: "lp" }
+  const metadata: Record<string, string> = { source: formData.get("order_source") === "product" ? "product" : "lp" }
   for (const key of [
     "utm_source",
     "utm_medium",

@@ -738,3 +738,15 @@ input:focus ~ label { left: auto; inset-inline-start: 0; }
 /* Visible keyboard focus everywhere (volt ring, darkened in light). */
 :focus-visible { outline: 2px solid #ccff00; outline-offset: 2px; }
 html[data-theme="light"] :focus-visible { outline-color: #5a7300; }
+
+/* Product-page COD form light mode: readable on white card. */
+html[data-theme="light"] .lamsa-cod-form .text-white { color: #17171c !important; }
+html[data-theme="light"] .lamsa-cod-form .text-white\/70,
+html[data-theme="light"] .lamsa-cod-form .text-white\/60,
+html[data-theme="light"] .lamsa-cod-form .text-white\/80 { color: #4b4b55 !important; }
+html[data-theme="light"] .lamsa-cod-form .bg-white\/5 { background-color: #f4f4ee !important; }
+html[data-theme="light"] .lamsa-cod-form .border-white\/15,
+html[data-theme="light"] .lamsa-cod-form .border-white\/20,
+html[data-theme="light"] .lamsa-cod-form .border-white\/10 { border-color: #dcdcd2 !important; }
+html[data-theme="light"] .lamsa-cod-form input::placeholder { color: #8a8a94 !important; }
+html[data-theme="light"] .lamsa-cod-form .text-\[\#ccff00\] { color: #5a7300 !important; }
